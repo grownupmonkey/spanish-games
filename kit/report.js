@@ -32,7 +32,8 @@
     33: ['30-3Y', '¡Fallas!', 'Juego 3 · Valencia'],
     34: ['30-3Y', 'Radio Habana', 'Juego 4 · La Habana'],
     35: ['30-3Y', 'Se me rompió', 'Juego 5 · Medellín'],
-    36: ['30-3Y', 'Se busca', 'Juego 6 · Barcelona']
+    36: ['30-3Y', 'Se busca', 'Juego 6 · Barcelona'],
+    37: ['30-3Y', 'El examen de manejo', 'Juego 7 · Santiago de Chile']
   };
   const LEVELS = ['10-3Y', '20-3Y', '30-3Y'];
   const B32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ'; // Crockford base 32 (no I, L, O, U)
