@@ -5,7 +5,7 @@ Interactive Spanish games for the Alberta Spanish classes (10-3Y, 20-3Y, 30-3Y).
 ## Layout
 
 - `10-3y/`, `20-3y/`, `30-3y/`: built game pages, one file per game.
-- `kit/`: the starter kit and design guide (`README.md`), the 10-3Y/20-3Y source bundles, the 20-3Y final's source (`kit/20-3y-final/`, see its `NOTES.md`), the 30-3Y build folders (`kit/30-3y/<game>/`, run `python3 assemble.py`), and the shared end-of-session report (`report.js`, `report.css`, `report_inject.py`; games 1–9, 21–29 and 31–37).
+- `kit/`: the starter kit and design guide (`README.md`), the 10-3Y/20-3Y source bundles, the 20-3Y final's source (`kit/20-3y-final/`, see its `NOTES.md`), the 30-3Y build folders (`kit/30-3y/<game>/`, run `python3 assemble.py`), and the shared end-of-session report (`report.js`, `report.css`, `report_inject.py`; games 1–9, 21–29 and 31–38).
 - `index.html`: the hub page that links every game.
 
 ## Games
@@ -49,6 +49,7 @@ Interactive Spanish games for the Alberta Spanish classes (10-3Y, 20-3Y, 30-3Y).
 | Se me rompió (Medellín, 2D · PixiJS) | `30-3y/se-me-rompio.html` | GitHub Pages only |
 | Se busca (Barcelona, phone app) | `30-3y/se-busca.html` | GitHub Pages only |
 | El examen de manejo (Santiago de Chile, 3D) | `30-3y/el-examen-de-manejo.html` | GitHub Pages only |
+| Voluntarios (Galápagos, 2D) | `30-3y/voluntarios.html` | GitHub Pages only |
 
 ## Rebuilding
 

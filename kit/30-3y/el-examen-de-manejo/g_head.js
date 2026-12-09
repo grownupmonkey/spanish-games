@@ -86,6 +86,6 @@ function showLine(t) { state.lastLine = t; $id('lineEs').textContent = t; }
 function setText(on, reason) {
   SETTINGS.text = on; document.body.classList.toggle('show-text', on);
   const cb = $id('optText'); if (cb) cb.checked = on;
-  if (on) { session.textShown = true; session.textReason = session.textReason || reason || 'student'; }
+  if (on && session) { session.textShown = true; session.textReason = session.textReason || reason || 'student'; }
 }
 

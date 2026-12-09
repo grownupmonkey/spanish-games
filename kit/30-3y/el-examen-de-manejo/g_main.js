@@ -5,7 +5,7 @@ function finishMission(id, stars) { stars = Math.max(1, Math.min(3, stars)); ses
 function renderVocab() { $id('vocabList').innerHTML = VOCAB.map(w => `<li class="wb"><button type="button" class="aplay small" data-w="${esc(w)}">▶</button><span>${esc(w)}</span></li>`).join(''); $id('vocabList').querySelectorAll('[data-w]').forEach(b => b.addEventListener('click', () => talk([b.dataset.w], CAST.patricio, { replay: true }))); }
 const found = new Set();
 function renderGems() { $id('gemCount').textContent = `${found.size}/6`; $id('gemList').innerHTML = GEMS.map(g => `<li class="${found.has(g.id) ? 'on' : ''}">${found.has(g.id) ? '✦' : '·'} ${found.has(g.id) ? esc(g.t) : '???'}</li>`).join(''); Drive.markGems(found); }
-function openGem(id) { const g = GEMS.find(x => x.id === id); if (!g) return; found.add(id); renderGems(); $id('gemEs').textContent = g.es; $id('gemEn').textContent = g.en; $id('gemCard').hidden = false; if (!Drive.DR.active) talk([g.es], CAST.lucia); try { SFX.play('star'); } catch (e) {} }
+function openGem(id) { const g = GEMS.find(x => x.id === id); if (!g) return; found.add(id); renderGems(); $id('gemEs').textContent = g.es; $id('gemEn').textContent = g.en; $id('gemCard').hidden = false; if (!Drive.DR.active) talk([g.es], CAST.lucia, { replay: true }); try { SFX.play('star'); } catch (e) {} }
 window.onGem = openGem;
 function onSpeak(who, on) { if (who.wit !== undefined) document.querySelectorAll(`.wit[data-w="${who.wit}"]`).forEach(n => n.classList.toggle('playing', on)); }
 const place = t => { $id('place').textContent = t; };
@@ -33,11 +33,12 @@ async function missionTeoria() {
   setTask('While you listen, the camera tours the city: <b>click the sparkles</b> ✦ to find the <i>Datos de Chile</i>.', 'La clase teórica');
   setHelp(lvl => ['Listen for colours (roja, amarilla, azul, blanco), shapes (ocho lados, triángulo, círculo) and what is on the sign (un número, una flecha, dos niños, una letra E).', 'Press ⟲ Repetir to hear the description again, or 🐢 Lento to hear it slowly.'][Math.min(lvl, 1)]);
   const asked = shuffle(SIGNS).slice(0, 6), got = new Set(); let misses = 0;
-  const grid = () => ia(`<div class="signgrid">${SIGNS.map(s => `<button type="button" class="signbtn${got.has(s.id) ? ' got' : ''}" data-s="${s.id}">${signSVG(s.id, 70)}<small>${got.has(s.id) ? esc(s.name) : ''}</small></button>`).join('')}</div>`);
+  const grid = () => ia(`<div class="row"><button class="btn ghost small askrep" type="button" id="askRep">🔁 ¿Puede repetir, Don Patricio?</button></div><div class="signgrid">${SIGNS.map(s => `<button type="button" class="signbtn${got.has(s.id) ? ' got' : ''}" data-s="${s.id}">${signSVG(s.id, 70)}<small>${got.has(s.id) ? esc(s.name) : ''}</small></button>`).join('')}</div>`);
   for (const [n, S] of asked.entries()) {
     setTask(`Listen to Don Patricio and <b>tap the sign</b> he describes. <span class="cnt">${n + 1}/6</span>`, 'La clase teórica');
     grid(); window.__sign = S.id;
     const said = talk([S.say], CAST.patricio);
+    $id('askRep').addEventListener('click', () => { session.stats.replays++; talk([S.say], CAST.patricio, { replay: true }); });
     await new Promise(resolve => {
       $id('ia').querySelectorAll('[data-s]').forEach(b => b.addEventListener('click', async () => {
         if (b.dataset.s === S.id) { got.add(S.id); b.classList.add('got'); b.querySelector('small').textContent = S.name; fb('ok', '¡Eso!', S.name); try { SFX.play('correct'); } catch (e) {} await said; await wait(400); resolve(); }
