@@ -37,6 +37,7 @@ Interactive Spanish games for the Alberta Spanish classes (10-3Y, 20-3Y, 30-3Y).
 | Conexión perdida | Lima | `20-3y/conexion-perdida.html` | https://claude.ai/artifact/WZkdHmGafPrrF6ZAE8ncmd |
 | Mismo idioma, otro mundo | Lethbridge | `20-3y/mismo-idioma.html` | https://claude.ai/artifact/WxJEoQgXyXwUTLW3YcxNCy |
 | Las siete ciudades de oro (final, 60–90 min) | 7 cities + Granada | `20-3y/las-siete-ciudades.html` | https://claude.ai/artifact/87LwUa78nQXpZrLEvBVTu3 |
+| La historieta del verano (extra; ported from the French site; source in `kit/20-3y-historieta`, report id 30) | Ciudad de México | `20-3y/la-historieta-del-verano.html` | GitHub Pages only |
 
 ### Spanish 30-3Y
 

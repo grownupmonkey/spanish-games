@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>/*TITLE*/</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap">
+<style>
+/*BASE_CSS*/
+/*GAME_CSS*/
+/*THEME_CSS*/
+</style></head><body>
+<!--DEFS-->
+<div class="band" aria-hidden="true"><svg viewBox="0 0 1200 90" preserveAspectRatio="xMidYMax slice"><!--BAND--></svg></div>
+<div class="wrap">
+ <header class="top">
+  <div><p class="eyebrow" id="eyebrow"></p><h1 id="title"></h1></div>
+  <div class="toolbar">
+   <a class="pill" href="../index.html#n20">← Los juegos</a>
+   <label class="pill"><input type="checkbox" id="optEn"> English help</label>
+   <label class="pill voicepill"><input type="checkbox" id="optVoice" checked> Voz</label>
+   <button class="pill" id="btnCarnet" type="button">Mi libreta <span class="count" id="carnetCount">0</span></button>
+  </div>
+ </header>
+ <section id="scrCreate" hidden></section>
+ <section id="scrMap" hidden>
+  <div class="mapgrid">
+   <div class="card stage"><div class="stagebox"><svg viewBox="0 0 960 540" id="mapSvg" role="img" aria-label="Mapa"></svg><div class="overlay" id="mapOverlay"></div></div></div>
+   <div class="card missions"><h2>Tu misión</h2><p class="mlede" id="mapLede"></p><ol id="missionList"></ol><div id="mapAction"></div></div>
+  </div>
+ </section>
+ <section id="scrStop" hidden>
+  <div class="game">
+   <div class="card stage"><div class="stagebox"><svg viewBox="0 0 960 540" id="stageSvg" role="img"></svg><div class="overlay" id="stageOverlay"></div></div>
+    <div class="stagecap"><b id="stopName"></b><span id="stopSub"></span><span class="stars" id="stopStars"></span></div></div>
+   <div class="card chat">
+    <div class="chathead"><div class="face" id="npcFace"></div><div><b id="npcName"></b><span id="npcRole"></span></div></div>
+    <div class="log" id="log" aria-live="polite"></div>
+    <div class="act" id="act"></div>
+   </div>
+  </div>
+ </section>
+ <section id="scrEnd" hidden><div class="card endcard"><div class="endart"></div><div id="summary" hidden></div></div></section>
+ <details class="teacher">
+  <summary>Para el profe: how this game works</summary>
+  <ul>
+   <li><b>The story:</b> the student's summer job at a taquería in Mexico City becomes a comic. Diego, an art student, needs help with four pages before he meets an editor: the taquería, street murals at lunchtime, the Museo del Estanquillo, and the Zócalo at night. The student creates a character, who stars in every panel and on the cover.</li>
+   <li><b>Reading (arrange the page):</b> each page shows four captions. Students drag or tap each picture into the frame whose caption it shows. The captions use object pronouns (<i>Tú la pones en sus tacos. Diego los paga.</i>), so who does what to whom decides the frame. One extra picture per page is a decoy where the wrong person does the action. Indirect object pronouns (<i>le, les</i>) appear in captions as models only.</li>
+   <li><b>Grammar checked (word tiles):</b> students rewrite each speech bubble, replacing a repeated noun with <i>lo, la, los, las</i>. Feedback names the error: gender (<i>historieta</i> is feminine), number, a mixed group (<i>los turistas</i>), a dropped personal <i>a</i>, placement before a conjugated verb, attached to an infinitive (<i>voy a leerla / la voy a leer</i>; <i>hay que terminarla</i> only) or to a gerund (<i>están viéndola / la están viendo</i>), using the pronoun twice, verb conjugation, usted vs. tú, and the opening ¿ ¡.</li>
+   <li><b>Culture:</b> Mexican Spanish words with tap-to-see glosses (<i>¿qué onda?, chamba, padre, ahorita</i>), cards on Mexican Spanish and Nahuatl loanwords, tacos al pastor, the muralists, elotes and esquites, <i>La familia Burrón</i> and the Zócalo.</li>
+   <li><b>Stars and report:</b> each page earns 1 to 3 stars from the number of mistakes. The summary has the student's comic (downloadable as an image) and the end-of-session report with its code.</li>
+   <li><b>Where it comes from:</b> ported from the French 20-3Y game <i>La BD de l'été</i> (Brussels), moved to Mexico City and rewritten for Spanish pronouns.</li>
+  </ul>
+ </details>
+</div>
+<div class="drawer" id="carnet" hidden role="dialog" aria-modal="true" aria-labelledby="carnetTitle">
+ <div class="drawer-in card">
+  <div class="drawer-head"><h2 id="carnetTitle">Mi libreta</h2><button class="btn" id="closeCarnet" type="button">Cerrar</button></div>
+  <h3>Notas</h3><ol id="clueList" class="clues"></ol>
+  <h3>Palabras mexicanas</h3><p class="note">Toca una palabra subrayada en la conversación para ver qué quiere decir. (Tap an underlined word to see what it means.)</p><dl id="qcList" class="qclist"></dl>
+ </div>
+</div>
+<div class="pop" id="pop" hidden role="tooltip"></div>
+<div class="toast" id="toast" hidden></div>
+<div id="printArea"></div>
+<script>
+/*ART*/
+/*PROFILE*/
+/*SCENES*/
+/*DATA*/
+/*ENGINE*/
+</script>
+</body></html>

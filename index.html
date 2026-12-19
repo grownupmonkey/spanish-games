@@ -193,7 +193,7 @@ const LEVELS = [
     ] },
   { id: 'n20', label: '20-3Y', title: 'Un viaje por el mundo hispano', c: '#C88BE6', pal: 1,
     blurb: 'One city per game, from Bogotá to Lima and home to Lethbridge. Look for the hidden Datos: the final game remembers them.',
-    colors: ['#D36AA8', '#BA7CCE', '#9A8EE2', '#82A3E8', '#FFC27A', '#C873BD', '#AA85DA', '#8C98E6', '#7AAFE8'],
+    colors: ['#D36AA8', '#BA7CCE', '#9A8EE2', '#82A3E8', '#FFC27A', '#C873BD', '#AA85DA', '#8C98E6', '#E3417A', '#7AAFE8'],
     games: [
       { s: 'tarde', href: '20-3y/otra-vez-tarde.html', title: 'Otra vez tarde', spine: 'Otra vez tarde', where: 'Bogotá · La rutina', teaser: 'Mateo keeps missing the school bus, and the morning keeps repeating. Give him the right commands to break the loop.', tags: ['Bucle'] },
       { s: 'chat', href: '20-3y/quedamos.html', title: '¿Quedamos?', spine: '¿Quedamos?', where: 'San Juan · La vida social', teaser: 'A group chat, four busy friends and one weekend. Find a plan that works for everyone, then deal with the cancellations.', tags: ['Chat'] },
@@ -203,6 +203,7 @@ const LEVELS = [
       { s: 'farmacia', href: '20-3y/la-farmacia.html', title: 'La farmacia de guardia', spine: 'La farmacia', where: 'Puerto Viejo · La salud', teaser: 'The night shift at a beach-town pharmacy in Costa Rica. Ask about symptoms, give advice and know when to send someone to the doctor.', tags: ['Pura vida'] },
       { s: 'avion', href: '20-3y/conexion-perdida.html', title: 'Conexión perdida', spine: 'Conexión perdida', where: 'Lima · Los viajes', teaser: 'A cancelled flight, a lost bag and a surprise gate change. Talk your way through Lima’s airport and still reach Lucía in Cusco.', tags: ['Aeropuerto'] },
       { s: 'video', href: '20-3y/mismo-idioma.html', title: 'Mismo idioma, otro mundo', spine: 'Mismo idioma', where: 'Lethbridge · La diversidad', teaser: 'Back home, friends from the trip video-call you. Guess where each caller is from by their words and customs.', tags: ['Videollamada'] },
+      { s: 'historieta', href: '20-3y/la-historieta-del-verano.html', title: 'La historieta del verano', spine: 'La historieta', where: 'Ciudad de México · Extra', teaser: 'Your summer job at a taco stand becomes a comic. Put Diego’s drawings in order, then fix his speech bubbles with lo, la, los and las.', tags: ['Extra', 'Pronombres'] },
       { s: 'siete', href: '20-3y/las-siete-ciudades.html', title: 'Las siete ciudades de oro', spine: 'Siete ciudades', where: 'Final · El misterio de Cíbola', teaser: 'The final chase. A thief is one city ahead, and seven seals hide a family secret. Race the clock across the Spanish-speaking world.', tags: ['Final', '60–90 min'] }
     ] },
   { id: 'n30', label: '30-3Y', title: 'Solo con el oído', c: '#5FE0C8', pal: 2,
@@ -297,6 +298,10 @@ const SCENES = {
   video: `<rect x="24" y="16" width="108" height="76" rx="5"/><rect x="30" y="22" width="96" height="64" rx="2" fill="${H}"/>
     ${[[33, 25], [79, 25], [33, 55], [79, 55]].map(([x, y]) => `<rect x="${x}" y="${y}" width="44" height="28" rx="2"/><circle cx="${x + 22}" cy="${y + 11}" r="6" fill="${H}"/><path d="M${x + 11} ${y + 28} a11 9 0 0 1 22 0z" fill="${H}"/>`).join('')}
     <path d="M14 96h128l8 12H6z"/>`,
+  historieta: `<rect x="20" y="10" width="116" height="108" rx="3"/><g fill="${H}"><rect x="26" y="16" width="50" height="46"/><rect x="80" y="16" width="50" height="46"/><rect x="26" y="66" width="50" height="46"/><rect x="80" y="66" width="50" height="46"/></g>
+    <rect x="32" y="22" width="38" height="18" rx="8"/><path d="M42 38 l-4 10 l10 -8z"/><text x="51" y="35" font-size="11" font-weight="800" text-anchor="middle" fill="${H}">¡Ja!</text>
+    <path d="M86 56 A19 19 0 0 1 124 56 Z"/><path d="M92 54 q4 -10 13 -12 q9 2 13 12" fill="${H}"/><circle cx="100" cy="46" r="2"/><circle cx="110" cy="45" r="2"/>
+    <polygon points="${star(51, 89, 16, 7, 8)}"/><path d="M90 104 V80 L96 74 H112 L118 80 V104z"/><rect x="102" y="66" width="4" height="8"/><g fill="${H}"><rect x="96" y="84" width="5" height="7" rx="2"/><rect x="107" y="84" width="5" height="7" rx="2"/><path d="M100 104 v-6 a4 4 0 0 1 8 0 v6z"/></g>`,
   siete: `<circle cx="78" cy="68" r="38"/><circle cx="78" cy="68" r="32" fill="${H}"/><polygon points="${star(78, 68, 30, 8, 8)}"/><circle cx="78" cy="68" r="5" fill="${H}"/>
     ${Array.from({ length: 7 }, (_, i) => { const a = Math.PI * (1.08 + i * 0.14); return `<polygon points="${star(78 + 58 * Math.cos(a), 74 + 58 * Math.sin(a), 6.5, 2.8, 5)}"/>`; }).join('')}`,
   leyendas: `<path d="M4 118 L56 34 L70 30 L84 36 L130 118z"/><path d="M60 40 L70 34 L80 40 L74 46 L66 44z" fill="${H}"/>

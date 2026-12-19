@@ -1,0 +1,1676 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La historieta del verano · Español 20-3Y</title>
+<meta name="sg-game" content="30">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap">
+<style>
+:root{
+ color-scheme:light;
+ --page:#E8EDF1;--paper:#FFFFFF;--ink:#1F2433;--muted:#5A6172;--line:#DDE3EA;--soft:#F2F5F8;
+ --accent:#9B2F2F;--accent-deep:#6E1F1F;--teal:#2C5E67;--teal-deep:#1B3E45;--gold:#C9952F;--gold-soft:#F6E7C4;
+ --ok-bg:#E1F2EA;--ok-fg:#1D6247;--err-bg:#FBE6E3;--err-fg:#8E2A22;--info-bg:#E6EEF5;--info-fg:#244B6B;
+ --font-display:"Fraunces",Georgia,"Times New Roman",serif;
+ --font-body:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+ --radius:14px;--shadow:0 1px 2px rgba(20,24,40,.08),0 8px 24px rgba(20,24,40,.08);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--page);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-left)) 48px}
+.eyebrow{margin:0 0 4px;font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+h1{margin:0;font-family:var(--font-display);font-weight:700;font-size:clamp(28px,4.4vw,44px);line-height:1.05}
+h2{margin:0 0 10px;font-family:var(--font-display);font-weight:600;font-size:22px;line-height:1.2}
+.card{background:var(--paper);border-radius:var(--radius);box-shadow:var(--shadow)}
+.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--paper);font-weight:600;font-size:15px;transition:background .15s,transform .05s}
+.btn:hover{background:var(--soft)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.accent,.btn.primary{color:#fff}
+.btn.primary:hover{background:var(--teal-deep)}
+.btn.accent{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.accent:hover{background:var(--accent-deep)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:14px;font-weight:600}
+.pill input{accent-color:var(--teal);width:16px;height:16px;margin:0}
+.svgdefs{position:absolute;width:0;height:0;overflow:hidden}
+
+/* character creator */
+.creator{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:24px;padding:22px;align-items:start}
+@media (max-width:720px){.creator{grid-template-columns:1fr}}
+.creator .preview{background:linear-gradient(#AFC0D3,#E8D5C2 70%,#F4F6F8 70%);border-radius:12px;overflow:hidden}
+.creator .preview svg{display:block;width:100%;height:auto}
+.field{margin:0 0 16px;border:0;padding:0}
+.field legend,.field label.lab{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.field input[type=text]{width:100%;max-width:340px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;font-size:17px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choices label{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-weight:600;font-size:15px;cursor:pointer;background:var(--paper)}
+.choices input{position:absolute;opacity:0;pointer-events:none}
+.choices label:has(input:checked){border-color:var(--teal);background:#E5F0F1;color:var(--teal-deep);box-shadow:inset 0 0 0 1px var(--teal)}
+.choices label:has(input:focus-visible){outline:3px solid var(--teal);outline-offset:2px}
+.swatch{width:40px;height:40px;padding:0!important;justify-content:center}
+.swatch span{width:28px;height:28px;border-radius:50%;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.note{font-size:13px;color:var(--muted);margin:6px 0 0}
+
+header.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:18px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px}
+a.pill{text-decoration:none;color:inherit}
+.pill .count{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--gold-soft);color:#6B4A0E;font-size:12px}
+.game{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:start}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:900px){.game,.mapgrid{grid-template-columns:1fr}}
+.stage{overflow:hidden}
+.stagebox{position:relative;container-type:inline-size}
+.stagebox svg{display:block;width:100%;height:auto}
+.overlay{position:absolute;inset:0;pointer-events:none}
+.overlay>*{pointer-events:auto}
+.sign{position:absolute;display:grid;place-items:center;font-family:var(--font-display);font-weight:600;color:#E9C77B;font-size:1.85cqw;letter-spacing:.03em;white-space:nowrap;pointer-events:none}
+.stagecap{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;padding:10px 16px 14px;color:var(--muted);font-size:14px;font-weight:600}
+.stagecap b{font-family:var(--font-display);font-size:19px;color:var(--ink)}
+.stars{margin-left:auto;color:var(--gold);letter-spacing:2px;font-size:16px}
+@media (prefers-reduced-motion:no-preference){.flake{animation:fall linear infinite}}
+@keyframes fall{from{transform:translateY(-40px)}to{transform:translateY(580px)}}
+
+/* map */
+.pin{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;padding:0;font-weight:700;font-size:max(10px,1.45cqw);color:var(--ink)}
+.pin .dot{width:clamp(22px,3vw,34px);height:clamp(22px,3vw,34px);border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:grid;place-items:center;background:#9AA3AE;box-shadow:0 3px 6px rgba(20,24,40,.3);border:2px solid #fff}
+.pin .dot i{transform:rotate(45deg);font-style:normal;color:#fff;font-size:clamp(10px,1.3vw,14px)}
+.pin .lbl{background:rgba(255,255,255,.92);border-radius:6px;padding:1px 7px;box-shadow:0 1px 3px rgba(20,24,40,.2);white-space:nowrap}
+.pin.done .dot{background:var(--teal)}
+.pin.next .dot{background:var(--accent)}
+.pin.next{cursor:pointer}
+@media (prefers-reduced-motion:no-preference){.pin.next .dot{animation:bob 1.4s ease-in-out infinite}}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -5px}}
+.pin:disabled{cursor:default}
+.maplabel{position:absolute;font-family:var(--font-display);font-weight:600;color:#3A4A5E;font-size:2.2cqw;pointer-events:none;letter-spacing:.03em}
+.maplabel.river{color:#E9F2F8;font-style:italic;transform:rotate(-14deg)}
+.missions{padding:18px 20px}
+.mlede{margin:0 0 12px;color:var(--muted)}
+.missions ol{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-direction:column;gap:6px}
+.missions li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;color:var(--muted);font-weight:600}
+.missions li .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-size:14px}
+.missions li small{display:block;font-weight:500;font-size:13px}
+.missions li.next{background:#FBEDEA;color:var(--ink)}
+.missions li.next .n{background:var(--accent);color:#fff}
+.missions li.done{color:var(--ink)}
+.missions li.done .n{background:var(--teal);color:#fff}
+.missions li .st{color:var(--gold);letter-spacing:1px}
+
+/* chat */
+.chat{display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.chathead{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.chathead .face{width:46px;height:46px;border-radius:50%;overflow:hidden;flex:none;background:#C9D6E3}
+.chathead .face svg{display:block;width:100%;height:100%}
+.chathead b{display:block;font-family:var(--font-display);font-size:19px;line-height:1.1}
+.chathead span{font-size:13px;color:var(--muted);font-weight:600}
+.log{padding:16px;display:flex;flex-direction:column;gap:12px;min-height:240px;max-height:440px;overflow-y:auto;scroll-behavior:smooth}
+@media (max-width:900px){.log{max-height:48vh;min-height:180px}}
+@media (prefers-reduced-motion:reduce){.log{scroll-behavior:auto}}
+.row{display:flex;gap:8px;align-items:flex-end;max-width:92%}
+.row.npc{align-self:flex-start}
+.row.me{align-self:flex-end;flex-direction:row-reverse}
+.mini{width:32px;height:32px;border-radius:50%;overflow:hidden;flex:none;background:#C9D6E3}
+.mini svg{display:block;width:100%;height:100%}
+.bubble{padding:10px 14px;border-radius:14px;font-size:17px;line-height:1.4;min-width:0;overflow-wrap:anywhere}
+.row.npc .bubble{background:var(--soft);border-bottom-left-radius:4px}
+.row.me .bubble{background:var(--teal);color:#fff;border-bottom-right-radius:4px}
+.bubble .who{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+.bubble .en{display:none;margin-top:6px;font-size:14px;color:var(--muted);font-style:italic}
+body.showEn .bubble .en,body.showEn .act .en{display:block}
+.say{border:0;background:none;padding:2px;margin-left:4px;vertical-align:-4px;color:var(--muted);border-radius:6px}
+.say svg{width:18px;height:18px;display:block}
+.qc{border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px;cursor:help}
+.qc:hover{background:var(--gold-soft)}
+.culture{align-self:stretch;border:1px solid #E9D9B6;background:linear-gradient(#FFFBF1,#FBF3E1);border-radius:12px;padding:14px 16px}
+.culture .k{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8A6416}
+.culture h3{margin:2px 0 6px;font-family:var(--font-display);font-size:19px}
+.culture p{margin:0;font-size:16px}
+.culture .en{display:none;margin-top:8px;font-size:14px;color:var(--muted);font-style:italic}
+body.showEn .culture .en{display:block}
+.act{border-top:1px solid var(--line);padding:14px 16px 16px;background:#FAFBFC}
+.act .prompt{margin:0 0 10px;font-weight:700}
+.act .en{display:none;margin:-6px 0 10px;font-size:14px;color:var(--muted);font-style:italic}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:16px;font-weight:500;min-height:44px}
+.opt:hover:not(:disabled){border-color:var(--teal);background:#F1F7F8}
+.opt.wrong{border-color:#E3B2AB;background:var(--err-bg);color:var(--err-fg);text-decoration:line-through;text-decoration-thickness:1px}
+.opt.right{border-color:#9CCDB6;background:var(--ok-bg);color:var(--ok-fg)}
+.optrow{display:flex;flex-wrap:wrap;gap:8px}
+.optrow .opt{min-width:84px;text-align:center;font-weight:700}
+.sentence{font-size:18px;margin:0 0 12px;line-height:1.6}
+.blank{display:inline-block;min-width:70px;border-bottom:2px solid var(--teal);text-align:center;color:var(--teal);font-weight:700;padding:0 4px}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:15px}
+.fb.err{background:var(--err-bg);color:var(--err-fg)}
+.fb.ok{background:var(--ok-bg);color:var(--ok-fg);font-weight:600}
+.fb .en{display:none;margin-top:4px;font-style:italic}
+body.showEn .fb .en{display:block}
+.cont{margin-top:4px}
+table.board{width:100%;border-collapse:collapse;margin:0 0 12px;background:#1E2433;color:#F6E7C4;border-radius:8px;overflow:hidden;font-variant-numeric:tabular-nums}
+table.board caption{caption-side:top;text-align:left;font-weight:700;margin-bottom:6px;color:var(--ink)}
+table.board th,table.board td{padding:7px 10px;text-align:left;font-size:15px;border-bottom:1px solid #333B4F}
+table.board th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#AEB7C7}
+table.board td.gone{color:#E38A7E}
+table.board td.ontime{color:#8FD3A8}
+.clock{display:inline-block;background:#1E2433;color:#F6E7C4;padding:2px 10px;border-radius:6px;font-weight:700;font-variant-numeric:tabular-nums}
+.orderBuilt{list-style:decimal;margin:0 0 10px;padding-left:22px;min-height:24px}
+.orderBuilt li{padding:3px 0;color:var(--ok-fg);font-weight:600}
+.shake{animation:shake .35s}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+
+/* drawer, popover, toast */
+.drawer{position:fixed;inset:0;background:rgba(20,24,40,.45);display:flex;justify-content:flex-end;z-index:20}
+.drawer-in{width:min(440px,100%);height:100%;border-radius:0;overflow-y:auto;padding:20px}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.drawer h3{margin:18px 0 8px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.clues{margin:0;padding-left:20px}.clues li{margin-bottom:6px}
+.qclist{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 14px}
+.qclist dt{font-weight:700}.qclist dd{margin:0;color:var(--muted)}
+.pop{position:fixed;z-index:30;max-width:260px;background:#1F2433;color:#fff;padding:8px 12px;border-radius:10px;font-size:14px;box-shadow:var(--shadow)}
+.pop b{color:#F2C46D}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:25;background:#1F2433;color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;box-shadow:var(--shadow)}
+
+/* end */
+.endcard{padding:28px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:center}
+@media (max-width:640px){.endcard{grid-template-columns:1fr;text-align:center}.endcard .stampwrap{margin:0 auto}}
+.stampwrap{width:200px;height:200px}
+.stampwrap svg{width:100%;height:100%}
+@media (prefers-reduced-motion:no-preference){.stampwrap.go{animation:stampIn .5s cubic-bezier(.3,1.6,.6,1)}}
+@keyframes stampIn{from{transform:scale(2.2);opacity:0}to{transform:scale(1);opacity:1}}
+.endcard p{color:var(--muted);font-size:17px}
+.endcard .bigstars{font-size:32px;color:var(--gold);letter-spacing:4px}
+.endbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+
+.endbtns .btn{white-space:nowrap}
+.hint{font-size:14px;color:var(--muted);margin-top:14px}
+
+/* ===== newer step types ===== */
+.muted{color:var(--muted);font-size:14px}
+.row2{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.linkbtn{background:none;border:0;padding:0;color:var(--teal);text-decoration:underline;font:inherit;font-size:14px;cursor:pointer}
+.doclink{margin:-4px 0 8px}
+.doc{align-self:stretch;border:1px solid #C9D6E3;background:linear-gradient(#FBFDFF,#EEF4F9);border-radius:12px;padding:14px 16px}
+.doc .k{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--info-fg)}
+.doc h3{margin:2px 0 8px;font-family:var(--font-display);font-size:19px}
+.doc ul{margin:0;padding-left:18px}.doc li{margin:3px 0;font-size:15.5px}
+.doc .en{display:none;margin-top:8px;font-size:14px;color:var(--muted);font-style:italic}body.showEn .doc .en{display:block}
+.tablewrap{overflow-x:auto}
+table.doctable{margin:0;font-size:13px}table.doctable th,table.doctable td{font-size:13px;padding:6px 8px;white-space:nowrap}
+table.doctable tbody th{color:#F2C46D;font-size:12px;letter-spacing:0;text-transform:none}
+/* plan */
+.plan{display:grid;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;min-height:44px;align-items:center}
+.chip{padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:15px;min-height:42px;cursor:pointer}
+.chip.sel{background:var(--teal);color:#fff;border-color:var(--teal);box-shadow:0 0 0 3px rgba(44,94,103,.2)}
+.slots{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.slots li{display:grid;grid-template-columns:minmax(84px,auto) 1fr;gap:10px;align-items:center}
+.slab{font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);font-size:15px}
+.slot{min-height:42px;border-radius:10px;border:1.5px dashed #C3CCD6;background:var(--soft);text-align:left;padding:8px 12px;font-size:15px;color:var(--muted);cursor:pointer}
+.slot.ready{border-color:var(--teal);color:var(--teal);background:#EAF3F4}
+.slot.full{border-style:solid;border-color:#BFD3D6;background:#fff;color:var(--ink);font-weight:600}
+.slot.bad{border-color:#E3B2AB;background:var(--err-bg);color:var(--err-fg)}
+/* tiles */
+.built{min-height:52px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px;border-radius:10px;background:var(--soft);border:1px solid var(--line)}
+.tilebank{display:flex;flex-wrap:wrap;gap:8px}
+.tile{padding:8px 12px;border-radius:8px;border:1px solid #CBD3DC;background:#fff;font-size:16px;font-weight:600;min-height:42px;cursor:pointer;box-shadow:0 1px 0 #CBD3DC}
+.tile:disabled{opacity:.25;cursor:default}
+.tile.on{background:#EAF3F4;border-color:#9CC3C8}
+/* pack */
+.packgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.pack{padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;text-align:left;font-size:15px;font-weight:500;min-height:46px;cursor:pointer}
+.pack.on{background:#EAF3F4;border-color:var(--teal);font-weight:700}
+.pack.on::before{content:"✓ ";color:var(--teal)}
+/* numbers */
+.numgrid{display:grid;gap:8px}
+.numrow{display:grid;grid-template-columns:1fr 110px 40px;gap:10px;align-items:center;font-size:15.5px}
+.numrow input{font:inherit;font-size:17px;padding:8px 10px;border-radius:8px;border:1px solid #C3CCD6;text-align:right;font-variant-numeric:tabular-nums}
+.numrow input.bad{border-color:#D98A80;background:var(--err-bg)}.numrow input.good{border-color:#8CC7AA;background:var(--ok-bg)}
+.numrow .unit{color:var(--muted);font-weight:600}
+/* letter */
+.lettergrid{display:grid;gap:12px}
+.lsec{display:grid;gap:4px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#fff}
+.lsec .lt{font-weight:700}.lsec .lp{font-size:14.5px;color:var(--muted)}.lsec .en{display:none;font-size:13.5px;font-style:italic;color:var(--muted)}body.showEn .lsec .en{display:block}
+.lsec textarea{font:inherit;font-size:16px;line-height:1.5;padding:8px 10px;border-radius:8px;border:1px solid #C3CCD6;resize:vertical;min-height:84px}
+.lsec.bad{border-color:#E3B2AB;background:#FFF8F7}.lsec.good{border-color:#9CCDB6;background:#F6FCF9}
+.lerr{font-size:14px;color:var(--err-fg)}
+.letter,.printLetter{align-self:stretch;background:#FFFDF7;border:1px solid #E9D9B6;border-radius:6px;padding:20px 22px;font-family:Georgia,serif;font-size:16.5px;line-height:1.6;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.letter p,.printLetter p{margin:0 0 10px}.lplace{text-align:right;font-style:italic}.lsign{font-weight:700}
+@media print{ .printLetter{border:0;box-shadow:none;font-size:13pt;padding:0} }
+@media (max-width:640px){ .numrow{grid-template-columns:1fr 90px 30px} }
+/* comic arrange */
+.caps{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:8px}
+.caps li{display:grid;grid-template-columns:28px 1fr 120px;gap:10px;align-items:center;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.capn{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#FFE98A;border:2px solid var(--ink);font-weight:700;font-size:13px}
+.capt{font-size:15px;line-height:1.35}
+.capslot{min-height:64px;padding:2px;display:grid;place-items:center;font-size:13px;text-align:center}
+.capslot svg,.thumb svg{display:block;width:100%;height:auto}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:6px 0}
+.thumb{padding:3px;border-radius:8px;border:2px solid var(--line);background:#fff;cursor:grab}
+.thumb.sel{border-color:var(--teal);box-shadow:0 0 0 3px rgba(44,94,103,.25)}
+.thumb:active{cursor:grabbing}
+@media (max-width:640px){ .caps li{grid-template-columns:24px 1fr 90px} }
+
+/* ===== Atardecer theme for the ported comic game (Spanish site look: dusk, glass cards, Unbounded + Manrope). ===== */
+:root{
+ color-scheme:dark;
+ --page:#17122E;--paper:#221B44;--ink:#F5F1FF;--muted:#BDB4DD;--line:#3E3570;--soft:#2C2454;
+ --accent:#FFC27A;--accent-deep:#F0A850;--teal:#5FE0C8;--teal-deep:#3CC7AE;--gold:#FFC27A;--gold-soft:rgba(255,194,122,.18);
+ --ok-bg:rgba(95,224,200,.14);--ok-fg:#8FF0DA;--err-bg:rgba(255,120,135,.15);--err-fg:#FFB3BB;--info-bg:#2C2454;--info-fg:#BDB4DD;
+ --font-display:"Unbounded","Segoe UI",system-ui,sans-serif;
+ --font-body:"Manrope","Segoe UI",system-ui,sans-serif;
+ --radius:22px;--shadow:0 10px 30px rgba(5,3,20,.45);
+}
+body{background:radial-gradient(1200px 500px at 50% -120px,#2A2152,transparent 70%),var(--page)}
+:focus-visible{outline-color:var(--accent)}
+.band{height:90px;overflow:hidden;background:linear-gradient(#3B2A6B,#7A3E6E 55%,#E07A5F)}
+.band svg{display:block;width:100%;height:90px}
+.wrap{padding-top:14px}
+h1{font-weight:800;letter-spacing:-.01em;font-size:clamp(26px,3.6vw,40px)}
+h2{font-weight:700;font-size:20px}
+.eyebrow{color:var(--teal);font-weight:700}
+.card{background:linear-gradient(180deg,rgba(44,36,84,.92),rgba(34,27,68,.92));border:1px solid rgba(255,255,255,.07);backdrop-filter:blur(6px)}
+.btn{border-radius:999px;background:var(--soft);border-color:var(--line);color:var(--ink)}
+.btn:hover{background:#372D66}
+.btn.primary,.btn.accent{background:var(--accent);border-color:var(--accent);color:#1D1438}
+.btn.primary:hover,.btn.accent:hover{background:var(--accent-deep)}
+.pill{background:rgba(44,36,84,.8);border-color:var(--line);color:var(--ink)}
+.pill input{accent-color:var(--teal)}
+.pill .count{background:var(--teal);color:#14102A}
+body.no-tts .voicepill,body.no-tts .say{display:none}
+.stagebox{border-radius:22px 22px 0 0;overflow:hidden}
+.stagecap b{color:var(--ink)}
+.creator .preview{background:linear-gradient(#3B2A6B,#B65E73 62%,#2C2454 62%)}
+.field input[type=text]{background:#1B1538;border-color:var(--line);color:var(--ink)}
+.choices label{background:var(--soft);border-color:var(--line)}
+.choices label:has(input:checked){background:rgba(95,224,200,.16);color:var(--teal);border-color:var(--teal)}
+.pin .lbl{background:rgba(23,18,46,.88);color:#F5F1FF}
+.pin .dot{background:#6E6596}
+.pin.next .dot{background:#E3417A}
+.maplabel{color:#5A4A3A}
+.missions li.next{background:rgba(255,194,122,.12)}
+.missions li.next .n{background:var(--accent);color:#1D1438}
+.missions li.done .n{background:var(--teal);color:#14102A}
+.chathead .face,.mini{background:#3B2F6A}
+.row.npc .bubble{background:#2F2759}
+.row.me .bubble{background:var(--teal);color:#14102A}
+.bubble .who{color:var(--accent)}
+.row.me .bubble .en{color:#14504A}
+.qc:hover{background:var(--gold-soft)}
+.culture{border-color:rgba(255,194,122,.35);background:linear-gradient(rgba(255,194,122,.12),rgba(255,194,122,.05))}
+.culture .k{color:var(--accent)}
+.act{background:rgba(20,15,42,.55)}
+.built{background:#1B1538}
+.tile{background:#2F2759;border-color:#4B4185;color:var(--ink);box-shadow:0 2px 0 #14102A}
+.tile.on{background:rgba(95,224,200,.18);border-color:var(--teal)}
+.caps li{background:#251E4A}
+.capn{background:#FFE98A;color:#1F2433;border-color:#1F2433}
+.slot{background:#1B1538;border-color:#4B4185;color:var(--muted)}
+.slot.ready{background:rgba(95,224,200,.1);border-color:var(--teal);color:var(--teal)}
+.slot.full{background:#F4F1E8;border-color:#BFD3D6}
+.thumb{background:#F4F1E8;border-color:#4B4185}
+.thumb.sel{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,194,122,.3)}
+.drawer{background:rgba(8,5,22,.6)}
+.drawer-in{background:var(--paper)}
+.pop,.toast{background:#0E0B1E;border:1px solid var(--line)}
+/* end screen */
+.endcard{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}
+@media (max-width:900px){.endcard{grid-template-columns:1fr;text-align:left}}
+.endart svg{display:block;width:100%;height:auto;border-radius:14px;box-shadow:var(--shadow)}
+#summary h2{font-size:26px;margin-top:4px}
+#summary .en{display:none;font-size:15px;font-style:italic}
+body.showEn #summary .en{display:block}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.stat{background:var(--soft);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column}
+.stat .v{font-family:var(--font-display);font-size:22px;color:var(--accent)}
+.stat .k{font-size:13px;color:var(--muted);font-weight:600}
+.mrows{display:grid;gap:4px;margin:8px 0}
+.mrow{display:flex;justify-content:space-between;gap:10px;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.03)}
+.mrow span:last-child{color:var(--accent);letter-spacing:2px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.badge{padding:5px 12px;border-radius:999px;background:rgba(95,224,200,.16);color:var(--teal);font-weight:700;font-size:13px}
+.badge.off{background:var(--soft);color:#7C739F}
+.outcomes{font-size:13.5px!important;color:var(--muted)}
+/* Para el profe */
+details.teacher{margin-top:28px;padding:14px 18px;border-radius:18px;background:rgba(34,27,68,.7);border:1px solid var(--line);color:var(--muted);font-size:15px}
+details.teacher summary{cursor:pointer;font-weight:700;color:var(--ink)}
+details.teacher li{margin:6px 0}
+details.teacher b{color:var(--ink)}
+.mlede .en{display:none;margin-top:6px;font-size:14px;font-style:italic}body.showEn .mlede .en{display:block}
+
+</style></head><body>
+<svg class="svgdefs" aria-hidden="true" focusable="false"><defs><linearGradient id="skin0" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#F6D9C4"/><stop offset="0.50" stop-color="#E9BC9E"/><stop offset="1.00" stop-color="#CB967C"/></linearGradient><linearGradient id="skin1" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#F0C9A8"/><stop offset="0.50" stop-color="#DDA884"/><stop offset="1.00" stop-color="#C08966"/></linearGradient><linearGradient id="skin2" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#DCA77F"/><stop offset="0.50" stop-color="#C38862"/><stop offset="1.00" stop-color="#A06A49"/></linearGradient><linearGradient id="skin3" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#BC8762"/><stop offset="0.50" stop-color="#9C6946"/><stop offset="1.00" stop-color="#7C4F32"/></linearGradient><linearGradient id="skin4" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#92603F"/><stop offset="0.50" stop-color="#77492D"/><stop offset="1.00" stop-color="#58341F"/></linearGradient><linearGradient id="skin5" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#6C4532"/><stop offset="0.50" stop-color="#543424"/><stop offset="1.00" stop-color="#3B2318"/></linearGradient><linearGradient id="coat-teal" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#3F7D86"/><stop offset="0.50" stop-color="#2C5E67"/><stop offset="1.00" stop-color="#1B3E45"/></linearGradient><linearGradient id="coat-rust" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#8C4A3A"/><stop offset="0.50" stop-color="#6E3428"/><stop offset="1.00" stop-color="#4A2119"/></linearGradient><linearGradient id="coat-navy" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#4A5C8A"/><stop offset="0.50" stop-color="#33436A"/><stop offset="1.00" stop-color="#202B47"/></linearGradient><linearGradient id="coat-plum" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#7A4E6E"/><stop offset="0.50" stop-color="#5C3753"/><stop offset="1.00" stop-color="#3C2236"/></linearGradient><linearGradient id="coat-olive" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#77804F"/><stop offset="0.50" stop-color="#5A633A"/><stop offset="1.00" stop-color="#3C4226"/></linearGradient><linearGradient id="coat-grey" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#7D8590"/><stop offset="0.50" stop-color="#5D646E"/><stop offset="1.00" stop-color="#3D434B"/></linearGradient><linearGradient id="coat-cream" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#EFE6D6"/><stop offset="0.50" stop-color="#D8CCB8"/><stop offset="1.00" stop-color="#B3A58E"/></linearGradient><linearGradient id="coat-yellow" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#F2C94C"/><stop offset="0.50" stop-color="#D9A82B"/><stop offset="1.00" stop-color="#9C7414"/></linearGradient><linearGradient id="coat-blue" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#4E7FB8"/><stop offset="0.50" stop-color="#355E91"/><stop offset="1.00" stop-color="#223F66"/></linearGradient><linearGradient id="coat-saffron" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#F2B84B"/><stop offset="0.50" stop-color="#D9922A"/><stop offset="1.00" stop-color="#9C6414"/></linearGradient><linearGradient id="coat-emerald" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#3FA36B"/><stop offset="0.50" stop-color="#2A7A4E"/><stop offset="1.00" stop-color="#1B5233"/></linearGradient><linearGradient id="coat-magenta" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#C2477A"/><stop offset="0.50" stop-color="#9A2F5C"/><stop offset="1.00" stop-color="#6A1E3E"/></linearGradient><linearGradient id="coat-trench" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#C8A878"/><stop offset="0.50" stop-color="#A6875A"/><stop offset="1.00" stop-color="#6F5838"/></linearGradient><linearGradient id="coat-police" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#3F5078"/><stop offset="0.50" stop-color="#2C3A5C"/><stop offset="1.00" stop-color="#18213A"/></linearGradient><linearGradient id="hat-mustard" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#D9A84A"/><stop offset="1.00" stop-color="#A97A26"/></linearGradient><linearGradient id="hat-slate" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#5B6680"/><stop offset="1.00" stop-color="#363E52"/></linearGradient><linearGradient id="hat-red" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#B8443A"/><stop offset="1.00" stop-color="#7E2620"/></linearGradient><linearGradient id="hat-cream" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#EFE6D4"/><stop offset="1.00" stop-color="#C9BEA8"/></linearGradient><linearGradient id="hat-green" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#5E8C6A"/><stop offset="1.00" stop-color="#3B5E45"/></linearGradient><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0.00" stop-color="#5E7CA3"/><stop offset="0.33" stop-color="#8FA6C2"/><stop offset="0.67" stop-color="#C9D1DC"/><stop offset="1.00" stop-color="#EAD7C3"/></linearGradient><linearGradient id="skyNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0.00" stop-color="#0E1630"/><stop offset="0.33" stop-color="#1D2B52"/><stop offset="0.67" stop-color="#34497A"/><stop offset="1.00" stop-color="#4E5F8E"/></linearGradient><linearGradient id="skyDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0.00" stop-color="#7FA3C9"/><stop offset="0.50" stop-color="#AFC6DC"/><stop offset="1.00" stop-color="#DCE6EE"/></linearGradient><linearGradient id="snowG" x1="0" y1="0" x2="0" y2="1"><stop offset="0.00" stop-color="#F4F6F8"/><stop offset="1.00" stop-color="#C9D5E1"/></linearGradient><linearGradient id="snowNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0.00" stop-color="#9AA9C6"/><stop offset="1.00" stop-color="#5F6F93"/></linearGradient><linearGradient id="snowTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBFCFD"/><stop offset="1" stop-color="#C7D3E0"/></linearGradient><linearGradient id="chWall" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#B98B80"/><stop offset="1.00" stop-color="#93695F"/></linearGradient><linearGradient id="chRoof" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#8DB3A6"/><stop offset="1.00" stop-color="#5F8A7D"/></linearGradient><linearGradient id="stone" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#D3C8B8"/><stop offset="1.00" stop-color="#A99B88"/></linearGradient><linearGradient id="ochre" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#D8C29A"/><stop offset="1.00" stop-color="#B09670"/></linearGradient><linearGradient id="greyStone" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#BFC5C9"/><stop offset="1.00" stop-color="#8E979E"/></linearGradient><linearGradient id="slate" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#4E5568"/><stop offset="1.00" stop-color="#2C3140"/></linearGradient><linearGradient id="redRoof" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#8A4238"/><stop offset="1.00" stop-color="#5E2B25"/></linearGradient><linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0.00" stop-color="#FFE3A3"/><stop offset="1.00" stop-color="#E9A54E"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#FFD98A" stop-opacity=".55"/><stop offset="1" stop-color="#FFD98A" stop-opacity="0"/></radialGradient><radialGradient id="glowStrong"><stop offset="0" stop-color="#FFE7B0" stop-opacity=".9"/><stop offset="1" stop-color="#FFD98A" stop-opacity="0"/></radialGradient><linearGradient id="logGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0.00" stop-color="#9C6E46"/><stop offset="0.50" stop-color="#7E5534"/><stop offset="1.00" stop-color="#5A3A20"/></linearGradient><pattern id="logs" width="40" height="17" patternUnits="userSpaceOnUse"><rect width="40" height="17" fill="url(#logGrad)"/><rect y="15.8" width="40" height="1.2" fill="#3B2412" opacity=".6"/><path d="M8,6 h10 M26,10 h7" stroke="#3B2412" stroke-width=".7" opacity=".3"/></pattern><pattern id="brick" width="12" height="6" patternUnits="userSpaceOnUse"><path d="M0,6 H12 M6,0 V3 M0,3 H12 M0,3 V6" stroke="#7E5A51" stroke-width=".6" opacity=".35" fill="none"/></pattern><pattern id="blocks" width="28" height="14" patternUnits="userSpaceOnUse"><path d="M0,14 H28 M0,7 H28 M14,0 V7 M0,7 V14 M28,7 V14" stroke="#5E5446" stroke-width=".7" opacity=".22" fill="none"/></pattern><pattern id="planks" width="60" height="12" patternUnits="userSpaceOnUse"><rect width="60" height="12" fill="#A4794F"/><rect y="11" width="60" height="1" fill="#5E4129" opacity=".5"/><rect x="38" width="1" height="12" fill="#5E4129" opacity=".35"/></pattern><linearGradient id="interior" x1="0" y1="0" x2="0" y2="1"><stop offset="0.00" stop-color="#2E1E14"/><stop offset="1.00" stop-color="#4E3423"/></linearGradient><linearGradient id="counterTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0.00" stop-color="#D3A475"/><stop offset="1.00" stop-color="#AD7F52"/></linearGradient><linearGradient id="counterFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0.00" stop-color="#7F532F"/><stop offset="1.00" stop-color="#58371C"/></linearGradient><linearGradient id="pastry" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EDC67E"/><stop offset=".55" stop-color="#C98A3D"/><stop offset="1" stop-color="#93591E"/></linearGradient><linearGradient id="cup" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#FAF7F1"/><stop offset="0.50" stop-color="#E3DCCF"/><stop offset="1.00" stop-color="#B9AF9E"/></linearGradient><linearGradient id="sleeve" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#A36D3F"/><stop offset="1.00" stop-color="#6E4524"/></linearGradient><linearGradient id="syrup" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DE9C46"/><stop offset=".5" stop-color="#B66A1F"/><stop offset="1" stop-color="#7A410F"/></linearGradient><linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0.00" stop-color="#906340"/><stop offset="1.00" stop-color="#5F3D22"/></linearGradient><linearGradient id="woodH" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#B07F55"/><stop offset="1.00" stop-color="#7A5233"/></linearGradient><linearGradient id="pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#4A5060"/><stop offset="1.00" stop-color="#1A1D26"/></linearGradient><linearGradient id="pantsDark" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#3B3F4C"/><stop offset="1.00" stop-color="#22252E"/></linearGradient><linearGradient id="pantsDenim" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#4D6286"/><stop offset="1.00" stop-color="#2D3B57"/></linearGradient><linearGradient id="boot" x1="0" y1="0" x2="0" y2="1"><stop offset="0.00" stop-color="#6B4A30"/><stop offset="1.00" stop-color="#36251A"/></linearGradient><linearGradient id="river" x1="0" y1="0" x2="0" y2="1"><stop offset="0.00" stop-color="#5F8FB0"/><stop offset="0.50" stop-color="#3D6A8C"/><stop offset="1.00" stop-color="#2C5070"/></linearGradient><linearGradient id="riverNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0.00" stop-color="#2B4166"/><stop offset="1.00" stop-color="#1A2A47"/></linearGradient><linearGradient id="ice" x1="0" y1="0" x2="1" y2="1"><stop offset="0.00" stop-color="#F5F8FA"/><stop offset="1.00" stop-color="#C9D8E4"/></linearGradient><linearGradient id="hull" x1="0" y1="0" x2="0" y2="1"><stop offset="0.00" stop-color="#FFFFFF"/><stop offset="0.50" stop-color="#DCE2E8"/><stop offset="1.00" stop-color="#AEB8C2"/></linearGradient><linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#9BA4AE"/><stop offset="1.00" stop-color="#5E6772"/></linearGradient><linearGradient id="sash" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#B3322B"/><stop offset="1.00" stop-color="#7E211C"/></linearGradient><linearGradient id="sled" x1="0" y1="0" x2="0" y2="1"><stop offset="0.00" stop-color="#C99A62"/><stop offset="1.00" stop-color="#8F6236"/></linearGradient><linearGradient id="trunk" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#6E5A4A"/><stop offset="1.00" stop-color="#3E3128"/></linearGradient><linearGradient id="float" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#2F5DA8"/><stop offset="1.00" stop-color="#1C3A70"/></linearGradient><filter id="blur" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="4"/></filter><filter id="blurS" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="1.4"/></filter><filter id="blurL" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter></defs></svg>
+<div class="band" aria-hidden="true"><svg viewBox="0 0 1200 90" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="bandSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B2A6B"/><stop offset=".6" stop-color="#8A4373"/><stop offset="1" stop-color="#E9866A"/></linearGradient></defs><rect width="1200" height="90" fill="url(#bandSky)"/><circle cx="930" cy="78" r="26" fill="#FFC27A" opacity=".9"/><rect x="0" y="72" width="48" height="18" fill="#1E1840"/><rect x="4" y="78" width="4" height="5" fill="#FFC27A" opacity=".7"/><rect x="13" y="78" width="4" height="5" fill="#FFC27A" opacity=".7"/><rect x="22" y="78" width="4" height="5" fill="#FFC27A" opacity=".7"/><rect x="53" y="74" width="31" height="16" fill="#1E1840"/><rect x="86" y="60" width="31" height="30" fill="#1E1840"/><rect x="90" y="66" width="4" height="5" fill="#FFC27A" opacity=".7"/><rect x="117" y="63" width="33" height="27" fill="#1E1840"/><rect x="121" y="69" width="4" height="5" fill="#FFC27A" opacity=".7"/><rect x="130" y="69" width="4" height="5" fill="#FFC27A" opacity=".7"/><rect x="139" y="69" width="4" height="5" fill="#FFC27A" opacity=".7"/><rect x="150" y="74" width="43" height="16" fill="#1E1840"/><rect x="154" y="80" width="4" height="5" fill="#FFC27A" opacity=".7"/><rect x="163" y="80" width="4" height="5" fill="#FFC27A" opacity=".7"/><rect x="172" y="80" width="4" height="5" fill="#FFC27A" opacity=".7"/><rect x="193" y="69" width="35" height="21" fill="#1E1840"/><rect x="232" y="75" width="53" height="15" fill="#1E1840"/><rect x="236" y="81" width="4" height="5" fill="#FFC27A" opacity=".7"/><rect x="285" y="67" width="36" height="23" fill="#1E1840"/><rect x="289" y="73" width="4" height="5" fill="#FFC27A" opacity=".7"/><rect x="298" y="73" width="4" height="5" fill="#FFC27A" opacity=".7"/><rect x="307" y="73" width="4" height="5" fill="#FFC27A" opacity=".7"/><rect x="322" y="58" width="35" height="32" fill="#1E1840"/><rect x="326" y="64" width="4" height="5" fill="#FFC27A" opacity=".7"/><rect x="335" y="64" width="4" height="5" fill="#FFC27A" opacity=".7"/><rect x="361" y="73" width="39" height="17" fill="#1E1840"/><rect x="365" y="79" width="4" height="5" fill="#FFC27A" opacity=".7"/><rect x="402" y="59" width="34" height="31" fill="#1E1840"/><rect x="440" y="57" width="31" height="33" fill="#1E1840"/><rect x="444" y="63" width="4" height="5" fill="#FFC27A" opacity=".7"/><rect x="474" y="52" width="55" height="38" fill="#1E1840"/><rect x="478" y="58" width="4" height="5" fill="#FFC27A" opacity=".7"/><rect x="487" y="58" width="4" height="5" fill="#FFC27A" opacity=".7"/><rect x="532" y="65" width="57" height="25" fill="#1E1840"/><rect x="536" y="71" width="4" height="5" fill="#FFC27A" opacity=".7"/><rect x="545" y="71" width="4" height="5" fill="#FFC27A" opacity=".7"/><rect x="590" y="54" width="39" height="36" fill="#1E1840"/><rect x="594" y="60" width="4" height="5" fill="#FFC27A" opacity=".7"/><rect x="629" y="60" width="47" height="30" fill="#1E1840"/><rect x="633" y="66" width="4" height="5" fill="#FFC27A" opacity=".7"/><rect x="642" y="66" width="4" height="5" fill="#FFC27A" opacity=".7"/><rect x="651" y="66" width="4" height="5" fill="#FFC27A" opacity=".7"/><rect x="678" y="67" width="56" height="23" fill="#1E1840"/><rect x="734" y="63" width="60" height="27" fill="#1E1840"/><rect x="738" y="69" width="4" height="5" fill="#FFC27A" opacity=".7"/><rect x="800" y="72" width="49" height="18" fill="#1E1840"/><rect x="804" y="78" width="4" height="5" fill="#FFC27A" opacity=".7"/><rect x="813" y="78" width="4" height="5" fill="#FFC27A" opacity=".7"/><rect x="822" y="78" width="4" height="5" fill="#FFC27A" opacity=".7"/><rect x="852" y="55" width="30" height="35" fill="#1E1840"/><rect x="888" y="66" width="48" height="24" fill="#1E1840"/><rect x="892" y="72" width="4" height="5" fill="#FFC27A" opacity=".7"/><rect x="901" y="72" width="4" height="5" fill="#FFC27A" opacity=".7"/><rect x="940" y="58" width="59" height="32" fill="#1E1840"/><rect x="944" y="64" width="4" height="5" fill="#FFC27A" opacity=".7"/><rect x="953" y="64" width="4" height="5" fill="#FFC27A" opacity=".7"/><rect x="962" y="64" width="4" height="5" fill="#FFC27A" opacity=".7"/><rect x="999" y="68" width="33" height="22" fill="#1E1840"/><rect x="1003" y="74" width="4" height="5" fill="#FFC27A" opacity=".7"/><rect x="1012" y="74" width="4" height="5" fill="#FFC27A" opacity=".7"/><rect x="1021" y="74" width="4" height="5" fill="#FFC27A" opacity=".7"/><rect x="1037" y="75" width="32" height="15" fill="#1E1840"/><rect x="1041" y="81" width="4" height="5" fill="#FFC27A" opacity=".7"/><rect x="1050" y="81" width="4" height="5" fill="#FFC27A" opacity=".7"/><rect x="1074" y="67" width="56" height="23" fill="#1E1840"/><rect x="1078" y="73" width="4" height="5" fill="#FFC27A" opacity=".7"/><rect x="1087" y="73" width="4" height="5" fill="#FFC27A" opacity=".7"/><rect x="1096" y="73" width="4" height="5" fill="#FFC27A" opacity=".7"/><rect x="1135" y="76" width="50" height="14" fill="#1E1840"/><rect x="1139" y="82" width="4" height="5" fill="#FFC27A" opacity=".7"/><rect x="1148" y="82" width="4" height="5" fill="#FFC27A" opacity=".7"/><rect x="1157" y="82" width="4" height="5" fill="#FFC27A" opacity=".7"/><rect x="1187" y="57" width="38" height="33" fill="#1E1840"/><path d="M300,90 V26 L306,20 H322 L328,26 V90 Z" fill="#17122E"/><rect x="312" y="6" width="4" height="14" fill="#17122E"/><rect x="304" y="30" width="20" height="1.5" fill="#5FE0C8" opacity=".5"/><rect x="304" y="36" width="20" height="1.5" fill="#5FE0C8" opacity=".5"/><rect x="304" y="42" width="20" height="1.5" fill="#5FE0C8" opacity=".5"/><rect x="304" y="48" width="20" height="1.5" fill="#5FE0C8" opacity=".5"/><rect x="304" y="54" width="20" height="1.5" fill="#5FE0C8" opacity=".5"/><rect x="304" y="60" width="20" height="1.5" fill="#5FE0C8" opacity=".5"/><rect x="304" y="66" width="20" height="1.5" fill="#5FE0C8" opacity=".5"/><rect x="304" y="72" width="20" height="1.5" fill="#5FE0C8" opacity=".5"/><rect x="304" y="78" width="20" height="1.5" fill="#5FE0C8" opacity=".5"/><rect x="304" y="84" width="20" height="1.5" fill="#5FE0C8" opacity=".5"/><path d="M560,90 V52 H572 V40 Q578,30 584,40 V52 H632 V40 Q638,30 644,40 V52 H656 V90 Z" fill="#17122E"/><path d="M596,52 Q608,34 620,52 Z" fill="#17122E"/><rect x="1060" y="34" width="8" height="56" fill="#17122E"/><rect x="1054" y="84" width="20" height="6" fill="#17122E"/><path d="M1064,34 l-10,-8 l10,2 l10,-2 Z" fill="#FFC27A"/><circle cx="1064" cy="24" r="3" fill="#FFC27A"/><path d="M0,6 Q300,18 600,8 T1200,8" stroke="#F5F1FF" stroke-width="1" fill="none" opacity=".6"/><path d="M10,8.0 h22 v14 l-4,3 l-3,-3 l-4,3 l-4,-3 l-3,3 l-4,-3 Z" fill="#E3417A" opacity=".9"/><path d="M50,9.2 h22 v14 l-4,3 l-3,-3 l-4,3 l-4,-3 l-3,3 l-4,-3 Z" fill="#FFC27A" opacity=".9"/><path d="M90,10.4 h22 v14 l-4,3 l-3,-3 l-4,3 l-4,-3 l-3,3 l-4,-3 Z" fill="#5FE0C8" opacity=".9"/><path d="M130,11.5 h22 v14 l-4,3 l-3,-3 l-4,3 l-4,-3 l-3,3 l-4,-3 Z" fill="#8E5FC9" opacity=".9"/><path d="M170,12.4 h22 v14 l-4,3 l-3,-3 l-4,3 l-4,-3 l-3,3 l-4,-3 Z" fill="#4FA34A" opacity=".9"/><path d="M210,13.2 h22 v14 l-4,3 l-3,-3 l-4,3 l-4,-3 l-3,3 l-4,-3 Z" fill="#E3417A" opacity=".9"/><path d="M250,13.7 h22 v14 l-4,3 l-3,-3 l-4,3 l-4,-3 l-3,3 l-4,-3 Z" fill="#FFC27A" opacity=".9"/><path d="M290,14.0 h22 v14 l-4,3 l-3,-3 l-4,3 l-4,-3 l-3,3 l-4,-3 Z" fill="#5FE0C8" opacity=".9"/><path d="M330,14.0 h22 v14 l-4,3 l-3,-3 l-4,3 l-4,-3 l-3,3 l-4,-3 Z" fill="#8E5FC9" opacity=".9"/><path d="M370,13.7 h22 v14 l-4,3 l-3,-3 l-4,3 l-4,-3 l-3,3 l-4,-3 Z" fill="#4FA34A" opacity=".9"/><path d="M410,13.2 h22 v14 l-4,3 l-3,-3 l-4,3 l-4,-3 l-3,3 l-4,-3 Z" fill="#E3417A" opacity=".9"/><path d="M450,12.5 h22 v14 l-4,3 l-3,-3 l-4,3 l-4,-3 l-3,3 l-4,-3 Z" fill="#FFC27A" opacity=".9"/><path d="M490,11.6 h22 v14 l-4,3 l-3,-3 l-4,3 l-4,-3 l-3,3 l-4,-3 Z" fill="#5FE0C8" opacity=".9"/><path d="M530,10.5 h22 v14 l-4,3 l-3,-3 l-4,3 l-4,-3 l-3,3 l-4,-3 Z" fill="#8E5FC9" opacity=".9"/><path d="M570,9.3 h22 v14 l-4,3 l-3,-3 l-4,3 l-4,-3 l-3,3 l-4,-3 Z" fill="#4FA34A" opacity=".9"/><path d="M610,8.1 h22 v14 l-4,3 l-3,-3 l-4,3 l-4,-3 l-3,3 l-4,-3 Z" fill="#E3417A" opacity=".9"/><path d="M650,6.9 h22 v14 l-4,3 l-3,-3 l-4,3 l-4,-3 l-3,3 l-4,-3 Z" fill="#FFC27A" opacity=".9"/><path d="M690,5.7 h22 v14 l-4,3 l-3,-3 l-4,3 l-4,-3 l-3,3 l-4,-3 Z" fill="#5FE0C8" opacity=".9"/><path d="M730,4.6 h22 v14 l-4,3 l-3,-3 l-4,3 l-4,-3 l-3,3 l-4,-3 Z" fill="#8E5FC9" opacity=".9"/><path d="M770,3.6 h22 v14 l-4,3 l-3,-3 l-4,3 l-4,-3 l-3,3 l-4,-3 Z" fill="#4FA34A" opacity=".9"/><path d="M810,2.9 h22 v14 l-4,3 l-3,-3 l-4,3 l-4,-3 l-3,3 l-4,-3 Z" fill="#E3417A" opacity=".9"/><path d="M850,2.3 h22 v14 l-4,3 l-3,-3 l-4,3 l-4,-3 l-3,3 l-4,-3 Z" fill="#FFC27A" opacity=".9"/><path d="M890,2.0 h22 v14 l-4,3 l-3,-3 l-4,3 l-4,-3 l-3,3 l-4,-3 Z" fill="#5FE0C8" opacity=".9"/><path d="M930,2.0 h22 v14 l-4,3 l-3,-3 l-4,3 l-4,-3 l-3,3 l-4,-3 Z" fill="#8E5FC9" opacity=".9"/><path d="M970,2.2 h22 v14 l-4,3 l-3,-3 l-4,3 l-4,-3 l-3,3 l-4,-3 Z" fill="#4FA34A" opacity=".9"/><path d="M1010,2.7 h22 v14 l-4,3 l-3,-3 l-4,3 l-4,-3 l-3,3 l-4,-3 Z" fill="#E3417A" opacity=".9"/><path d="M1050,3.4 h22 v14 l-4,3 l-3,-3 l-4,3 l-4,-3 l-3,3 l-4,-3 Z" fill="#FFC27A" opacity=".9"/><path d="M1090,4.3 h22 v14 l-4,3 l-3,-3 l-4,3 l-4,-3 l-3,3 l-4,-3 Z" fill="#5FE0C8" opacity=".9"/><path d="M1130,5.4 h22 v14 l-4,3 l-3,-3 l-4,3 l-4,-3 l-3,3 l-4,-3 Z" fill="#8E5FC9" opacity=".9"/><path d="M1170,6.6 h22 v14 l-4,3 l-3,-3 l-4,3 l-4,-3 l-3,3 l-4,-3 Z" fill="#4FA34A" opacity=".9"/></svg></div>
+<div class="wrap">
+ <header class="top">
+  <div><p class="eyebrow" id="eyebrow"></p><h1 id="title"></h1></div>
+  <div class="toolbar">
+   <a class="pill" href="../index.html#n20">← Los juegos</a>
+   <label class="pill"><input type="checkbox" id="optEn"> English help</label>
+   <label class="pill voicepill"><input type="checkbox" id="optVoice" checked> Voz</label>
+   <button class="pill" id="btnCarnet" type="button">Mi libreta <span class="count" id="carnetCount">0</span></button>
+  </div>
+ </header>
+ <section id="scrCreate" hidden></section>
+ <section id="scrMap" hidden>
+  <div class="mapgrid">
+   <div class="card stage"><div class="stagebox"><svg viewBox="0 0 960 540" id="mapSvg" role="img" aria-label="Mapa"></svg><div class="overlay" id="mapOverlay"></div></div></div>
+   <div class="card missions"><h2>Tu misión</h2><p class="mlede" id="mapLede"></p><ol id="missionList"></ol><div id="mapAction"></div></div>
+  </div>
+ </section>
+ <section id="scrStop" hidden>
+  <div class="game">
+   <div class="card stage"><div class="stagebox"><svg viewBox="0 0 960 540" id="stageSvg" role="img"></svg><div class="overlay" id="stageOverlay"></div></div>
+    <div class="stagecap"><b id="stopName"></b><span id="stopSub"></span><span class="stars" id="stopStars"></span></div></div>
+   <div class="card chat">
+    <div class="chathead"><div class="face" id="npcFace"></div><div><b id="npcName"></b><span id="npcRole"></span></div></div>
+    <div class="log" id="log" aria-live="polite"></div>
+    <div class="act" id="act"></div>
+   </div>
+  </div>
+ </section>
+ <section id="scrEnd" hidden><div class="card endcard"><div class="endart"></div><div id="summary" hidden></div></div></section>
+ <details class="teacher">
+  <summary>Para el profe: how this game works</summary>
+  <ul>
+   <li><b>The story:</b> the student's summer job at a taquería in Mexico City becomes a comic. Diego, an art student, needs help with four pages before he meets an editor: the taquería, street murals at lunchtime, the Museo del Estanquillo, and the Zócalo at night. The student creates a character, who stars in every panel and on the cover.</li>
+   <li><b>Reading (arrange the page):</b> each page shows four captions. Students drag or tap each picture into the frame whose caption it shows. The captions use object pronouns (<i>Tú la pones en sus tacos. Diego los paga.</i>), so who does what to whom decides the frame. One extra picture per page is a decoy where the wrong person does the action. Indirect object pronouns (<i>le, les</i>) appear in captions as models only.</li>
+   <li><b>Grammar checked (word tiles):</b> students rewrite each speech bubble, replacing a repeated noun with <i>lo, la, los, las</i>. Feedback names the error: gender (<i>historieta</i> is feminine), number, a mixed group (<i>los turistas</i>), a dropped personal <i>a</i>, placement before a conjugated verb, attached to an infinitive (<i>voy a leerla / la voy a leer</i>; <i>hay que terminarla</i> only) or to a gerund (<i>están viéndola / la están viendo</i>), using the pronoun twice, verb conjugation, usted vs. tú, and the opening ¿ ¡.</li>
+   <li><b>Culture:</b> Mexican Spanish words with tap-to-see glosses (<i>¿qué onda?, chamba, padre, ahorita</i>), cards on Mexican Spanish and Nahuatl loanwords, tacos al pastor, the muralists, elotes and esquites, <i>La familia Burrón</i> and the Zócalo.</li>
+   <li><b>Stars and report:</b> each page earns 1 to 3 stars from the number of mistakes. The summary has the student's comic (downloadable as an image) and the end-of-session report with its code.</li>
+   <li><b>Where it comes from:</b> ported from the French 20-3Y game <i>La BD de l'été</i> (Brussels), moved to Mexico City and rewritten for Spanish pronouns.</li>
+  </ul>
+ </details>
+</div>
+<div class="drawer" id="carnet" hidden role="dialog" aria-modal="true" aria-labelledby="carnetTitle">
+ <div class="drawer-in card">
+  <div class="drawer-head"><h2 id="carnetTitle">Mi libreta</h2><button class="btn" id="closeCarnet" type="button">Cerrar</button></div>
+  <h3>Notas</h3><ol id="clueList" class="clues"></ol>
+  <h3>Palabras mexicanas</h3><p class="note">Toca una palabra subrayada en la conversación para ver qué quiere decir. (Tap an underlined word to see what it means.)</p><dl id="qcList" class="qclist"></dl>
+ </div>
+</div>
+<div class="pop" id="pop" hidden role="tooltip"></div>
+<div class="toast" id="toast" hidden></div>
+<div id="printArea"></div>
+<script>
+/* ===== Shared art: one light from the top left, three tones per object, soft contact shadows. ===== */
+const SKIN = [
+ {name:'Très claire', l:'#F6D9C4', m:'#E9BC9E', d:'#CB967C'},
+ {name:'Claire',      l:'#F0C9A8', m:'#DDA884', d:'#C08966'},
+ {name:'Moyenne',     l:'#DCA77F', m:'#C38862', d:'#A06A49'},
+ {name:'Mate',        l:'#BC8762', m:'#9C6946', d:'#7C4F32'},
+ {name:'Foncée',      l:'#92603F', m:'#77492D', d:'#58341F'},
+ {name:'Très foncée', l:'#6C4532', m:'#543424', d:'#3B2318'}
+];
+const HAIR = [
+ {name:'Noir', c:'#1E1612'}, {name:'Brun', c:'#3A2418'}, {name:'Châtain', c:'#6B4428'},
+ {name:'Roux', c:'#A2502B'}, {name:'Blond', c:'#C7A160'}
+];
+const COATS = {
+ teal:['#3F7D86','#2C5E67','#1B3E45'], rust:['#8C4A3A','#6E3428','#4A2119'], navy:['#4A5C8A','#33436A','#202B47'],
+ plum:['#7A4E6E','#5C3753','#3C2236'], olive:['#77804F','#5A633A','#3C4226'], grey:['#7D8590','#5D646E','#3D434B'],
+ cream:['#EFE6D6','#D8CCB8','#B3A58E'], yellow:['#F2C94C','#D9A82B','#9C7414'], blue:['#4E7FB8','#355E91','#223F66'], saffron:['#F2B84B','#D9922A','#9C6414'], emerald:['#3FA36B','#2A7A4E','#1B5233'], magenta:['#C2477A','#9A2F5C','#6A1E3E'],
+ trench:['#C8A878','#A6875A','#6F5838'], police:['#3F5078','#2C3A5C','#18213A']
+};
+const HATS = { mustard:['#D9A84A','#A97A26'], slate:['#5B6680','#363E52'], red:['#B8443A','#7E2620'], cream:['#EFE6D4','#C9BEA8'], green:['#5E8C6A','#3B5E45'] };
+
+function svgDefs(){
+ const lg=(id,stops,x2=1,y2=0)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}">${stops.map((c,i)=>`<stop offset="${(i/(stops.length-1)).toFixed(2)}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+ let d='';
+ SKIN.forEach((s,i)=>{ d+=lg('skin'+i,[s.l,s.m,s.d]); });
+ for(const k in COATS) d+=lg('coat-'+k,COATS[k]);
+ for(const k in HATS) d+=lg('hat-'+k,HATS[k]);
+ d+=lg('sky',['#5E7CA3','#8FA6C2','#C9D1DC','#EAD7C3'],0,1)
+  +lg('skyNight',['#0E1630','#1D2B52','#34497A','#4E5F8E'],0,1)
+  +lg('skyDay',['#7FA3C9','#AFC6DC','#DCE6EE'],0,1)
+  +lg('snowG',['#F4F6F8','#C9D5E1'],0,1)
+  +lg('snowNight',['#9AA9C6','#5F6F93'],0,1)
+  +`<linearGradient id="snowTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBFCFD"/><stop offset="1" stop-color="#C7D3E0"/></linearGradient>`
+  +lg('chWall',['#B98B80','#93695F'])+lg('chRoof',['#8DB3A6','#5F8A7D'])
+  +lg('stone',['#D3C8B8','#A99B88'])+lg('ochre',['#D8C29A','#B09670'])+lg('greyStone',['#BFC5C9','#8E979E'])
+  +lg('slate',['#4E5568','#2C3140'])+lg('redRoof',['#8A4238','#5E2B25'])
+  +lg('win',['#FFE3A3','#E9A54E'],0,1)
+  +`<radialGradient id="glow"><stop offset="0" stop-color="#FFD98A" stop-opacity=".55"/><stop offset="1" stop-color="#FFD98A" stop-opacity="0"/></radialGradient>`
+  +`<radialGradient id="glowStrong"><stop offset="0" stop-color="#FFE7B0" stop-opacity=".9"/><stop offset="1" stop-color="#FFD98A" stop-opacity="0"/></radialGradient>`
+  +lg('logGrad',['#9C6E46','#7E5534','#5A3A20'],0,1)
+  +`<pattern id="logs" width="40" height="17" patternUnits="userSpaceOnUse"><rect width="40" height="17" fill="url(#logGrad)"/><rect y="15.8" width="40" height="1.2" fill="#3B2412" opacity=".6"/><path d="M8,6 h10 M26,10 h7" stroke="#3B2412" stroke-width=".7" opacity=".3"/></pattern>`
+  +`<pattern id="brick" width="12" height="6" patternUnits="userSpaceOnUse"><path d="M0,6 H12 M6,0 V3 M0,3 H12 M0,3 V6" stroke="#7E5A51" stroke-width=".6" opacity=".35" fill="none"/></pattern>`
+  +`<pattern id="blocks" width="28" height="14" patternUnits="userSpaceOnUse"><path d="M0,14 H28 M0,7 H28 M14,0 V7 M0,7 V14 M28,7 V14" stroke="#5E5446" stroke-width=".7" opacity=".22" fill="none"/></pattern>`
+  +`<pattern id="planks" width="60" height="12" patternUnits="userSpaceOnUse"><rect width="60" height="12" fill="#A4794F"/><rect y="11" width="60" height="1" fill="#5E4129" opacity=".5"/><rect x="38" width="1" height="12" fill="#5E4129" opacity=".35"/></pattern>`
+  +lg('interior',['#2E1E14','#4E3423'],0,1)
+  +lg('counterTop',['#D3A475','#AD7F52'],0,1)+lg('counterFront',['#7F532F','#58371C'],0,1)
+  +`<linearGradient id="pastry" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EDC67E"/><stop offset=".55" stop-color="#C98A3D"/><stop offset="1" stop-color="#93591E"/></linearGradient>`
+  +lg('cup',['#FAF7F1','#E3DCCF','#B9AF9E'])+lg('sleeve',['#A36D3F','#6E4524'])
+  +`<linearGradient id="syrup" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DE9C46"/><stop offset=".5" stop-color="#B66A1F"/><stop offset="1" stop-color="#7A410F"/></linearGradient>`
+  +lg('wood',['#906340','#5F3D22'],0,1)+lg('woodH',['#B07F55','#7A5233'])
+  +lg('pole',['#4A5060','#1A1D26'])
+  +lg('pantsDark',['#3B3F4C','#22252E'])+lg('pantsDenim',['#4D6286','#2D3B57'])
+  +lg('boot',['#6B4A30','#36251A'],0,1)
+  +lg('river',['#5F8FB0','#3D6A8C','#2C5070'],0,1)
+  +lg('riverNight',['#2B4166','#1A2A47'],0,1)
+  +lg('ice',['#F5F8FA','#C9D8E4'],1,1)
+  +lg('hull',['#FFFFFF','#DCE2E8','#AEB8C2'],0,1)
+  +lg('metal',['#9BA4AE','#5E6772'])
+  +lg('sash',['#B3322B','#7E211C'])
+  +lg('sled',['#C99A62','#8F6236'],0,1)
+  +lg('trunk',['#6E5A4A','#3E3128'])
+  +lg('float',['#2F5DA8','#1C3A70'])
+  +`<filter id="blur" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="4"/></filter>`
+  +`<filter id="blurS" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="1.4"/></filter>`
+  +`<filter id="blurL" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>`;
+ return `<svg class="svgdefs" aria-hidden="true" focusable="false"><defs>${d}</defs></svg>`;
+}
+
+const shadow=(cx,cy,rx,ry,op=.3,f='blur')=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#1F2A40" opacity="${op}" filter="url(#${f})"/>`;
+
+/* A person. Feet at (0,0), about 232 tall at scale 1. o: skin (0-5), hair colour, style long|mid|short,
+   coat key, hat key, pants id, plus extras: scarf, sash (worn), holdSash, map, headset, apron, noShadow, noHat. */
+function person(o){
+ const sk=SKIN[o.skin||0], skinG=`url(#skin${o.skin||0})`, h=o.hair||'#3A2418';
+ const C=COATS[o.coat||'teal'], coatG=`url(#coat-${o.coat||'teal'})`, H=HATS[o.hat||'mustard'];
+ const pants=o.pants||'url(#pantsDark)', glove=o.glove||'#2B2E38', style=o.style||'short';
+ let hairBack='';
+ if(style==='long') hairBack=`<path d="M-15,-206 C-19,-190 -20,-176 -18,-160 C-10,-156 10,-156 18,-160 C20,-176 19,-190 15,-206 Z" fill="${h}"/><path d="M8,-200 C14,-186 16,-172 16,-160 L18,-160 C20,-176 19,-190 15,-206 Z" fill="#000" opacity=".2"/>`;
+ else if(style==='mid') hairBack=`<path d="M-15,-206 C-17,-195 -17,-184 -15,-176 C-8,-173 8,-173 15,-176 C17,-184 17,-195 15,-206 Z" fill="${h}"/><path d="M9,-200 C13,-192 14,-182 13,-176 L15,-176 C17,-184 17,-195 15,-206 Z" fill="#000" opacity=".2"/>`;
+ else hairBack=`<path d="M-13.5,-206 C-14.5,-198 -14,-192 -13,-189 L13,-189 C14,-192 14.5,-198 13.5,-206 Z" fill="${h}"/>`;
+ const fringe = style==='short'
+  ? `<path d="M-13,-203 C-13,-211 -6,-214 0,-214 C6,-214 13,-211 13,-203 C9,-206 -5,-207 -13,-203 Z" fill="${h}"/>`
+  : `<path d="M-12.8,-202 C-13,-212 -6,-214 0,-214 C6,-214 13,-212 12.8,-202 C8,-207 -4,-208 -12.8,-202 Z" fill="${h}"/>`;
+ const sash = o.sash ? `
+  <path d="M-25,-110 Q0,-104 25,-110 L25.5,-100 Q0,-94 -25.5,-100 Z" fill="url(#sash)"/>
+  <path d="M-24,-107 l5,3.5 l5,-3.5 l5,3.5 l5,-3.5 l5,3.5 l5,-3.5 l5,3.5 l5,-3.5 l5,3.5 l4,-2.5" fill="none" stroke="#E2B860" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M-24,-102 l5,3.5 l5,-3.5 l5,3.5 l5,-3.5 l5,3.5 l5,-3.5 l5,3.5 l5,-3.5 l5,3.5 l4,-2.5" fill="none" stroke="#2F4F86" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M25,-104 L26,-100 L31,-62 L24,-62 L21,-98 Z" fill="#8C2420"/>
+  <path d="M24,-90 l3,2.5 l3,-2.5 M24.5,-80 l3,2.5 l3,-2.5 M25,-70 l3,2.5 l3,-2.5" stroke="#E2B860" stroke-width="1.1" fill="none"/>
+  <g stroke="#8C2420" stroke-width="1" stroke-linecap="round"><path d="M25,-62 v6"/><path d="M27,-62 v7"/><path d="M29,-62 v6"/><path d="M31,-62 v7"/></g>` : '';
+ const apron = o.apron ? `<path d="M-16,-150 H16 L19,-96 Q0,-92 -19,-96 Z" fill="${o.apron}"/><path d="M-16,-150 H16 L16.6,-142 H-16.6 Z" fill="#000" opacity=".12"/><path d="M-10,-120 h20" stroke="#000" stroke-width="1" opacity=".15"/>` : '';
+ let right;
+ if(o.map) right=`<path d="M19,-170 C30,-166 31,-150 30,-138 C29,-130 24,-126 16,-122 L10,-124 L9,-131 L19,-136 C20,-146 20,-156 19,-170 Z" fill="${C[2]}"/>
+   <g transform="translate(-6 -134) rotate(-6)"><polygon points="0,0 22,-2 24,14 2,16" fill="#F4EDE0"/><polygon points="11,-1 13,15 2,16 0,0" fill="#E4DACA"/><path d="M4,5 L19,4 M5,10 L13,9" stroke="#2C5E67" stroke-width="1.1" opacity=".7"/><path d="M15,7 l3,0" stroke="#9B2F2F" stroke-width="2" stroke-linecap="round"/></g>
+   <ellipse cx="12" cy="-124" rx="5.5" ry="4.5" fill="${glove}"/>`;
+ else if(o.holdSash) right=`<path d="M19,-170 C30,-166 31,-150 30,-138 C29,-130 24,-126 16,-122 L10,-124 L9,-131 L19,-136 C20,-146 20,-156 19,-170 Z" fill="${C[2]}"/>
+   <path d="M2,-134 C10,-138 18,-132 22,-124 L26,-70 L18,-70 L15,-120 C12,-126 6,-126 2,-126 Z" fill="url(#sash)"/>
+   <path d="M17,-118 l3,2.5 l3,-2.5 M18,-106 l3,2.5 l3,-2.5 M19,-94 l3,2.5 l3,-2.5 M19.5,-82 l3,2.5 l3,-2.5" stroke="#E2B860" stroke-width="1.2" fill="none"/>
+   <g stroke="#8C2420" stroke-width="1.1" stroke-linecap="round"><path d="M19,-70 v6"/><path d="M21.5,-70 v7"/><path d="M24,-70 v6"/></g>
+   <ellipse cx="12" cy="-126" rx="5.5" ry="4.5" fill="${glove}"/>`;
+ else if(o.wave) right=`<path d="M19,-170 C28,-170 34,-180 36,-196 L42,-214 C44,-218 38,-220 36,-216 L28,-198 C26,-188 22,-182 18,-180 Z" fill="${C[2]}"/><ellipse cx="40" cy="-218" rx="5" ry="6" fill="${glove}"/>`;
+ else right=`<path d="M19,-170 C29,-166 31,-150 30,-128 L29,-104 C26,-100 22,-100 20,-104 L18,-150 Z" fill="${C[2]}"/><ellipse cx="24.5" cy="-100" rx="5" ry="6" fill="${glove}" opacity=".95"/>`;
+ const scarf = o.scarf ? `<path d="M-14,-178 C-6,-172 6,-172 14,-178 L15,-170 C6,-165 -6,-165 -15,-170 Z" fill="${o.scarf}"/><path d="M6,-170 L9,-142 L2,-142 L0,-168 Z" fill="${o.scarf}"/><path d="M6,-170 L9,-142 L6,-142 Z" fill="#000" opacity=".2"/><g stroke="${o.scarf}" stroke-width="1.2"><path d="M3,-142 v4"/><path d="M5.5,-142 v5"/><path d="M8,-142 v4"/></g>` : '';
+ const headset = o.headset ? `<path d="M-13.5,-204 C-14,-222 14,-222 13.5,-204" fill="none" stroke="#22252E" stroke-width="2.2"/><rect x="-16" y="-206" width="5" height="9" rx="2" fill="#22252E"/><path d="M-14,-198 C-14,-190 -9,-188 -4,-188" stroke="#22252E" stroke-width="1.4" fill="none"/>` : '';
+ const hat = o.noHat ? '' : `
+  <path d="M-13.5,-207 C-13.5,-222 -6,-226 0,-226 C6,-226 13.5,-222 13.5,-207 Z" fill="url(#hat-${o.hat||'mustard'})"/>
+  <path d="M-7,-208 V-222 M-2.3,-208 V-225 M2.3,-208 V-225 M7,-208 V-222" stroke="#000" stroke-width=".8" opacity=".15"/>
+  <rect x="-14.5" y="-211" width="29" height="7" rx="3" fill="${o.band||'#EFE6D4'}"/><rect x="-14.5" y="-207" width="29" height="3" rx="1.5" fill="#000" opacity=".15"/>
+  ${o.pompom===false?'':`<circle cx="0" cy="-228" r="5" fill="${o.band||'#EFE6D4'}"/><circle cx="-1.6" cy="-229.6" r="2" fill="#fff" opacity=".6"/>`}`;
+ return `<g transform="translate(${o.x} ${o.y}) scale(${o.sc||1})">
+  ${o.noShadow?'':shadow(0,1,38,7,.3)}
+  ${hairBack}
+  <rect x="-13" y="-98" width="11.5" height="88" rx="5" fill="${pants}"/>
+  <rect x="1.5" y="-98" width="11.5" height="88" rx="5" fill="${pants}"/><rect x="8" y="-96" width="5" height="84" rx="2.5" fill="#000" opacity=".22"/>
+  <path d="M-15,-16 C-15,-20 -13,-22 -10,-22 H-1 V0 H-19 C-20,-8 -17,-12 -15,-16 Z" fill="url(#boot)"/>
+  <path d="M1,-22 H10 C13,-22 15,-20 15,-16 C17,-12 20,-8 19,0 H1 Z" fill="url(#boot)"/>
+  <rect x="-19" y="-2" width="18" height="3" rx="1" fill="#1E140C"/><rect x="1" y="-2" width="18.5" height="3" rx="1" fill="#1E140C"/>
+  <path d="M-14,-24 h13 v4 h-13z" fill="#D9D2C6"/><path d="M1,-24 h13 v4 h-13z" fill="#B9B1A4"/>
+  <path d="M-19,-170 C-29,-166 -31,-150 -30,-128 L-29,-104 C-26,-100 -22,-100 -20,-104 L-18,-150 Z" fill="${C[0]}"/>
+  <ellipse cx="-24.5" cy="-100" rx="5" ry="6" fill="${glove}"/>
+  <path d="M-21,-172 C-8,-177 8,-177 21,-172 L26,-96 C10,-91 -10,-91 -26,-96 Z" fill="${coatG}"/>
+  <path d="M0,-174 V-93" stroke="#000" stroke-width="1.2" opacity=".35"/>
+  <path d="M-20,-150 C-22,-130 -22,-115 -21,-100" stroke="#fff" stroke-width="2" opacity=".15" fill="none" stroke-linecap="round"/>
+  ${apron}${sash}${right}
+  <rect x="-5" y="-188" width="10" height="12" fill="${sk.d}"/>
+  <path d="M-15,-176 C-8,-170 8,-170 15,-176 C12,-182 -12,-182 -15,-176 Z" fill="${o.collar||'#E9E3D8'}"/>
+  ${scarf}
+  <ellipse cx="0" cy="-200" rx="12.5" ry="15" fill="${skinG}"/>
+  <ellipse cx="-12.2" cy="-199" rx="2" ry="3.2" fill="${sk.d}"/>
+  <path d="M-8.5,-204.5 Q-5.5,-206 -2.5,-204.8 M2.5,-204.8 Q5.5,-206 8.5,-204.5" stroke="${o.brow||h}" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+  <ellipse cx="-5.2" cy="-200.5" rx="1.5" ry="1.9" fill="#1F2433"/><ellipse cx="5.2" cy="-200.5" rx="1.5" ry="1.9" fill="#1F2433"/>
+  <circle cx="-4.7" cy="-201.1" r=".5" fill="#fff"/><circle cx="5.7" cy="-201.1" r=".5" fill="#fff"/>
+  <path d="M0.5,-199 L1.8,-194.2 L-0.4,-193.7" stroke="${sk.d}" stroke-width="1.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M-3.2,-189.6 Q0,-187.2 3.2,-189.6" stroke="#7A3E30" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+  ${o.glasses?`<g fill="none" stroke="#2A2A30" stroke-width="1"><circle cx="-5.2" cy="-200.5" r="3.6"/><circle cx="5.2" cy="-200.5" r="3.6"/><path d="M-1.6,-200.8 h3.2"/></g>`:''}
+  ${o.grey?`<path d="M-12.8,-202 C-13,-212 -6,-214 0,-214 C6,-214 13,-212 12.8,-202 C8,-207 -4,-208 -12.8,-202 Z" fill="${h}"/>`:fringe}
+  ${hat}${headset}
+ </g>`;
+}
+
+/* the player's look, from the saved profile */
+function playerLook(p, extra){
+ const style = p.style || (p.gender==='fille'?'long':p.gender==='garcon'?'short':'mid');
+ return Object.assign({skin:p.skin??1, hair:(HAIR[p.hair??1]||HAIR[1]).c, style, coat:'teal', hat:'mustard', scarf:'#9B2F2F', pants:'url(#pantsDark)'}, extra||{});
+}
+
+/* ---------- scene pieces ---------- */
+function snowfall(n, seed, night){
+ let s=seed||7; const r=()=>(s=(s*9301+49297)%233280)/233280; let g='';
+ for(let i=0;i<n;i++) g+=`<circle class="flake" cx="${(r()*960).toFixed(1)}" cy="${(r()*520).toFixed(1)}" r="${(.9+r()*1.9).toFixed(1)}" opacity="${((night?.35:.5)+r()*.45).toFixed(2)}" style="animation-duration:${(9+r()*9).toFixed(1)}s;animation-delay:${(-r()*18).toFixed(1)}s"/>`;
+ return `<g fill="#fff">${g}</g>`;
+}
+function chateau(x,y,s,op){
+ return `<g transform="translate(${x} ${y}) scale(${s})" opacity="${op??.82}">
+ <rect x="-154" y="52" width="308" height="130" fill="url(#chWall)"/><rect x="-154" y="52" width="308" height="130" fill="url(#brick)"/>
+ <polygon points="-162,54 162,54 142,24 -142,24" fill="url(#chRoof)"/>
+ <rect x="-48" y="0" width="96" height="182" fill="url(#chWall)"/><rect x="-48" y="0" width="96" height="182" fill="url(#brick)"/>
+ <polygon points="-58,2 58,2 24,-60 -24,-60" fill="url(#chRoof)"/>
+ <g fill="url(#chRoof)"><polygon points="-34,-14 -20,-14 -27,-28"/><polygon points="-7,-20 7,-20 0,-36"/><polygon points="20,-14 34,-14 27,-28"/></g>
+ <rect x="-1" y="-66" width="2" height="8" fill="#5F8A7D"/>
+ <rect x="-138" y="32" width="38" height="150" fill="url(#chWall)"/><polygon points="-142,34 -96,34 -119,-14" fill="url(#chRoof)"/>
+ <rect x="100" y="32" width="38" height="150" fill="url(#chWall)"/><polygon points="96,34 142,34 119,-14" fill="url(#chRoof)"/>
+ <g fill="#F5D394" opacity=".78">
+  <rect x="-34" y="20" width="7" height="11" rx="1"/><rect x="-16" y="20" width="7" height="11" rx="1"/><rect x="2" y="20" width="7" height="11" rx="1"/><rect x="20" y="20" width="7" height="11" rx="1"/>
+  <rect x="-34" y="44" width="7" height="11" rx="1"/><rect x="2" y="44" width="7" height="11" rx="1"/><rect x="20" y="44" width="7" height="11" rx="1"/>
+  <rect x="-88" y="66" width="6" height="10" rx="1"/><rect x="-72" y="66" width="6" height="10" rx="1"/><rect x="66" y="66" width="6" height="10" rx="1"/><rect x="82" y="66" width="6" height="10" rx="1"/>
+  <rect x="-126" y="52" width="6" height="10" rx="1"/><rect x="114" y="52" width="6" height="10" rx="1"/>
+  <rect x="-88" y="96" width="6" height="10" rx="1"/><rect x="-72" y="96" width="6" height="10" rx="1"/><rect x="66" y="96" width="6" height="10" rx="1"/><rect x="82" y="96" width="6" height="10" rx="1"/>
+ </g></g>`;
+}
+function snowCap(x1,x2,yTop,peakX,peakY){ /* scalloped snow on a gable roof */
+ const steps=7, w=(x2-x1)/steps; let p=`M${x1},${yTop} L${peakX},${peakY} L${x2},${yTop}`;
+ for(let i=steps;i>0;i--){const a=x1+i*w, b=a-w; p+=` C${a-w*.3},${yTop+6} ${b+w*.3},${yTop+4} ${b},${yTop+(i%2?5:2)}`;}
+ return `<path d="${p} Z" fill="url(#snowTop)"/>`;
+}
+function oldHouse(x,y,w,h,wall,roof,shutter,seed){
+ const peak=y-w*.48, cx=x+w/2;
+ let wins='';
+ const cols=w>140?2:1;
+ for(let r=0;r<2;r++) for(let c=0;c<cols;c++){
+  const wx= cols===1? cx-15 : x+w*.2+c*(w*.6-30)/(cols-1||1), wy=y+30+r*80;
+  if(wy+46>y+h-10) continue;
+  wins+=`<rect x="${wx}" y="${wy}" width="30" height="44" fill="url(#win)"/><path d="M${wx+15},${wy} V${wy+44} M${wx},${wy+22} H${wx+30}" stroke="#3A3226" stroke-width="2"/><rect x="${wx-2}" y="${wy-2}" width="34" height="48" fill="none" stroke="#EFE7DA" stroke-width="3"/><rect x="${wx-5}" y="${wy+45}" width="40" height="5" rx="1" fill="#F4F6F8"/>`
+   +(shutter?`<path d="M${wx-6},${wy} h6 v44 h-6z M${wx+30},${wy} h6 v44 h-6z" fill="${shutter}"/>`:'');
+ }
+ return `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${wall})"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#blocks)"/>
+ <rect x="${x+w-10}" y="${y}" width="10" height="${h}" fill="#000" opacity=".1"/>
+ <polygon points="${x-12},${y+4} ${cx},${peak} ${x+w+12},${y+4}" fill="url(#${roof})"/><polygon points="${cx},${peak} ${x+w+12},${y+4} ${cx+w*.3},${y+4}" fill="#000" opacity=".18"/>
+ ${snowCap(x-6,x+w+6,y,cx,peak+5)}${wins}</g>`;
+}
+function lampPost(x,y,night){
+ return `${shadow(x,y+2,24,5,.3,'blurS')}<rect x="${x-5}" y="${y-266}" width="10" height="268" rx="3" fill="url(#pole)"/>
+ <rect x="${x-13}" y="${y-300}" width="26" height="38" rx="3" fill="#1F2230"/><rect x="${x-9}" y="${y-295}" width="18" height="28" rx="2" fill="url(#win)"/>
+ <path d="M${x-17},${y-298} L${x},${y-314} L${x+17},${y-298} Z" fill="#1F2230"/><path d="M${x-15},${y-301} L${x},${y-316} L${x+15},${y-301} Q${x},${y-305} ${x-15},${y-301}Z" fill="#F4F6F8"/>
+ <circle cx="${x}" cy="${y-280}" r="${night?70:40}" fill="url(#${night?'glowStrong':'glow'})"/>`;
+}
+function snowGround(y,night){ return `<path d="M0,${y} Q240,${y-12} 480,${y-4} T960,${y-8} V540 H0 Z" fill="url(#${night?'snowNight':'snowG'})"/>`; }
+function mapleTree(x,y,s){
+ return `<g transform="translate(${x} ${y}) scale(${s})">${shadow(0,2,30,5,.22,'blurS')}
+ <path d="M-6,0 L-4,-90 L-20,-140 M-4,-90 L10,-150 M-4,-60 L-30,-96 M4,-70 L26,-110 M-14,-120 L-26,-150 M10,-150 L2,-176" stroke="url(#trunk)" stroke-width="8" stroke-linecap="round" fill="none"/>
+ <path d="M-7,0 L-5,-92 L5,-92 L7,0 Z" fill="url(#trunk)"/>
+ <path d="M-30,-96 q4,-3 8,0 M26,-110 q-4,-3 -8,0 M-20,-140 q4,-3 8,0 M10,-150 q4,-3 8,0" stroke="#F4F6F8" stroke-width="3" stroke-linecap="round" fill="none"/>
+ <path d="M-4,-150 L2,-176" stroke="#F4F6F8" stroke-width="2" opacity=".7"/></g>`;
+}
+function bucket(x,y){ /* sap bucket on a tree */
+ return `<g transform="translate(${x} ${y})"><path d="M-7,0 L7,0 L6,14 L-6,14 Z" fill="url(#metal)"/><path d="M-8,0 Q0,-4 8,0" fill="#C9D2DA"/><path d="M-8,-2 L8,-2 L4,-7 L-4,-7Z" fill="#7C8792"/><rect x="-1" y="-10" width="2" height="5" fill="#5E6772"/></g>`;
+}
+
+/* ===== Player profile for La historieta del verano (Spanish). No passport on the Spanish site, so the game asks for a name and a look. ===== */
+const STORE_KEY='sgHistorieta.v1';
+const Store={
+ get(){ try{ return JSON.parse(localStorage.getItem(STORE_KEY))||null; }catch(e){ return Store._mem||null; } },
+ set(p){ Store._mem=p; try{ localStorage.setItem(STORE_KEY, JSON.stringify(p)); }catch(e){} },
+ clear(){ Store._mem=null; try{ localStorage.removeItem(STORE_KEY); }catch(e){} }
+};
+/* agreement helper: {m|f} picks the masculine or feminine form for the player */
+function agree(p){ return p && (p.agree||(p.gender==='fille'?'f':'m')); }
+function fmt(text,p){
+ const a=agree(p);
+ return String(text).replace(/\{([^{}|]*)\|([^{}]*)\}/g,(m,mm,ff)=>a==='f'?ff:mm).replace(/\[nom\]/g,(p&&p.name)||'amigo');
+}
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+const SKIN_ES=['Muy clara','Clara','Media','Morena clara','Morena','Muy morena'], HAIR_ES=['Negro','Castaño oscuro','Castaño','Pelirrojo','Rubio'];
+
+/* Character creator. host: element; onDone(profile). */
+function mountCreator(host, onDone, existing){
+ const p=Object.assign({name:'',gender:'fille',agree:'f',skin:2,hair:0,style:null}, existing||{});
+ const opt=(name,val,label,checked,extra='')=>`<label ${extra}><input type="radio" name="${name}" value="${val}" ${checked?'checked':''}>${label}</label>`;
+ host.innerHTML=`<form class="card creator" novalidate>
+  <div class="preview"><svg viewBox="-70 -250 140 262" role="img" aria-label="Tu personaje"><g class="pv"></g></svg></div>
+  <div>
+   <h2>Crea tu personaje</h2>
+   <p class="note" style="margin:0 0 14px">You'll star in Diego's comic. Choose your name and your look.</p>
+   <div class="field"><label class="lab" for="cr-name">¿Cómo te llamas?</label>
+    <input type="text" id="cr-name" maxlength="20" autocomplete="off" value="${esc(p.name)}" placeholder="Tu nombre"></div>
+   <fieldset class="field"><legend>Eres…</legend><div class="choices">
+    ${opt('gender','fille','una chica',p.gender==='fille')}${opt('gender','garcon','un chico',p.gender==='garcon')}${opt('gender','nb','no binario',p.gender==='nb')}</div></fieldset>
+   <fieldset class="field agreeRow" ${p.gender==='nb'?'':'hidden'}><legend>Para la concordancia (bienvenido / bienvenida), usa:</legend><div class="choices">
+    ${opt('agree','m','el masculino',p.agree==='m')}${opt('agree','f','el femenino',p.agree==='f')}</div></fieldset>
+   <fieldset class="field"><legend>Piel</legend><div class="choices">
+    ${SKIN.map((s,i)=>opt('skin',i,`<span style="background:${s.m}"></span>`,p.skin===i,`class="swatch" title="${SKIN_ES[i]}" aria-label="${SKIN_ES[i]}"`)).join('')}</div></fieldset>
+   <fieldset class="field"><legend>Pelo</legend><div class="choices">
+    ${HAIR.map((s,i)=>opt('hair',i,`<span style="background:${s.c}"></span>`,p.hair===i,`class="swatch" title="${HAIR_ES[i]}" aria-label="${HAIR_ES[i]}"`)).join('')}</div>
+    <div class="choices" style="margin-top:8px">${opt('style','long','largo',p.style==='long')}${opt('style','mid','mediano',p.style==='mid')}${opt('style','short','corto',p.style==='short')}</div></fieldset>
+   <button class="btn primary" type="submit">¡Listo! Vamos</button>
+   <p class="note err" hidden>Escribe tu nombre para continuar. (Write your name to continue.)</p>
+  </div></form>`;
+ const f=host.querySelector('form'), pv=host.querySelector('.pv');
+ const read=()=>{
+  const g=f.gender.value; p.gender=g; p.name=f.querySelector('#cr-name').value.trim();
+  p.agree = g==='fille'?'f': g==='garcon'?'m': (f.agree.value||'m');
+  p.skin=+f.skin.value; p.hair=+f.hair.value;
+  p.style = f.style.value || (g==='fille'?'long':g==='garcon'?'short':'mid');
+  f.querySelector('.agreeRow').hidden = g!=='nb';
+  pv.innerHTML = person(Object.assign(playerLook(p),{x:0,y:0,noShadow:false}));
+ };
+ if(!p.style){ p.style = p.gender==='fille'?'long':p.gender==='garcon'?'short':'mid'; f.querySelector(`input[name=style][value=${p.style}]`).checked=true; }
+ f.addEventListener('input', e=>{
+  if(e.target.name==='gender'){ const d=e.target.value==='fille'?'long':e.target.value==='garcon'?'short':'mid'; f.querySelector(`input[name=style][value=${d}]`).checked=true; }
+  read();
+ });
+ f.addEventListener('submit', e=>{ e.preventDefault(); read();
+  if(!p.name){ f.querySelector('.err').hidden=false; f.querySelector('#cr-name').focus(); return; }
+  p.name=p.name.charAt(0).toUpperCase()+p.name.slice(1);
+  Store.set(p); onDone(p);
+ });
+ read();
+}
+
+/* ===== Ciudad de México: comic panel art (450 x 240 each), animated album finale, map. (Art adapted from the French Bruxelles game.) ===== */
+const NPC={
+ diego:{name:'Diego', role:'Estudiante de artes visuales', look:{skin:4,hair:'#1E1612',style:'short',coat:'olive',noHat:true,scarf:''}},
+ lupe:{name:'Tía Lupe', role:'Dueña de la taquería', look:{skin:3,hair:'#2A1A12',style:'mid',coat:'rust',noHat:true,apron:'#EFE6D6'}},
+ ortega:{name:'Sra. Ortega', role:'Editora de historietas', pitch:.95, look:{skin:5,hair:'#B9B4AC',style:'mid',grey:true,coat:'navy',noHat:true,glasses:true,collar:'#F2EFE8'}}
+};
+const XTRA={client:{skin:1,hair:'#C7A160',style:'short',coat:'blue',noHat:true}, t1:{skin:0,hair:'#A2502B',style:'long',coat:'yellow',noHat:true}, t2:{skin:3,hair:'#1E1612',style:'short',coat:'magenta',noHat:true}};
+function npcFig(id,o){ return person(Object.assign({},NPC[id].look,o)); }
+function faceSVG(look){ return `<svg viewBox="-19 -232 38 46" aria-hidden="true"><rect x="-19" y="-232" width="38" height="46" fill="#C9D6E3"/>${person(Object.assign({},look,{x:0,y:0,noShadow:true}))}</svg>`; }
+const ME=(pl,o)=>person(Object.assign(playerLook(pl,GAME.playerExtra),o));
+const F=(look,x,y,sc,o)=>person(Object.assign({},look,{x,y,sc:sc||.66},o||{}));
+
+const BX_DEFS=(()=>{
+ const lg=(id,stops,x2=1,y2=0)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}">${stops.map((c,i)=>`<stop offset="${(i/(stops.length-1)).toFixed(2)}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+ return `<defs><pattern id="bdDots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="#C9C1B0"/></pattern>
+ <pattern id="bxTiles" width="30" height="30" patternUnits="userSpaceOnUse"><rect width="30" height="30" fill="#F6F7F5"/><path d="M30,0 V30 H0" stroke="#D9DEDF" stroke-width="1.5" fill="none"/></pattern>
+ <pattern id="bxBrick" width="36" height="18" patternUnits="userSpaceOnUse"><rect width="36" height="18" fill="#B8664A"/><path d="M0,9 H36 M0,18 H36 M18,0 V9 M0,9 V18 M36,9 V18" stroke="#8E4A34" stroke-width="1.2"/></pattern>
+ <pattern id="bxCobble" width="22" height="14" patternUnits="userSpaceOnUse"><rect width="22" height="14" fill="#6E6A70"/><rect x="1" y="1" width="9" height="5" rx="2" fill="#86818A"/><rect x="12" y="1" width="9" height="5" rx="2" fill="#7E7A82"/><rect x="6" y="8" width="9" height="5" rx="2" fill="#8A858E"/></pattern>
+ <pattern id="bxStripe" width="24" height="10" patternUnits="userSpaceOnUse"><rect width="12" height="10" fill="#C8282E"/><rect x="12" width="12" height="10" fill="#F4F1E8"/></pattern>
+ <pattern id="bxKernel" width="6" height="5" patternUnits="userSpaceOnUse"><rect width="6" height="5" fill="#E8B832"/><rect x=".6" y=".6" width="4.6" height="3.6" rx="1.6" fill="#F7D658"/></pattern>
+ <pattern id="bxPave" width="40" height="20" patternUnits="userSpaceOnUse"><rect width="40" height="20" fill="#8E8579"/><path d="M0,20 H40 M20,0 V10 M0,10 H40 M0,10 V20 M40,10 V20" stroke="#6F675D" stroke-width="1.4"/></pattern>
+ <pattern id="bxCantera" width="40" height="22" patternUnits="userSpaceOnUse"><rect width="40" height="22" fill="#C9A98A"/><path d="M0,22 H40 M20,0 V11 M0,11 H40" stroke="#A9876A" stroke-width="1.2"/></pattern>
+ ${lg('bxSky',['#7FB0DA','#CFE3F0'],0,1)}${lg('bxEve',['#1E2A52','#3E4F86','#7A6F9E'],0,1)}${lg('bxCounter',['#E3417A','#A82558'],0,1)}${lg('bxMeat',['#C8562A','#8E3418'],1,0)}${lg('bxSteel',['#E3E7EC','#9AA3AE'],0,1)}
+ ${lg('bxGold',['#F2D27A','#C9952F'],0,1)}${lg('bxStone',['#D9CDB4','#B3A586'],0,1)}${lg('bxCream',['#F6EEDC','#E6D8BA'],0,1)}${lg('bxGlass',['#CFE6F2','#A3C8DD'],0,1)}${lg('bxFries',['#F7D56A','#E2A93A'],0,1)}${lg('bxChurro',['#D9963F','#A5652A'],0,1)}${lg('bxTortilla',['#F4E3B5','#E3C686'],0,1)}</defs>`;
+})();
+document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute" aria-hidden="true">${BX_DEFS}</svg>`);
+
+/* ---------- props ---------- */
+function cornet(x,y,s){ s=s||1; /* a plate of three tacos al pastor */
+ const t=(dx,r)=>`<g transform="rotate(${r} ${x+dx*s} ${y-4*s})"><path d="M${x+dx*s-13*s},${y-2*s} A13 13 0 0 1 ${x+dx*s+13*s},${y-2*s} Z" transform="" fill="url(#bxTortilla)" stroke="#C9A55E" stroke-width="${.8*s}"/>
+  <path d="M${x+dx*s-10*s},${y-4*s} q4,${-7*s} ${10*s},${-8*s} q6,${1*s} ${10*s},${8*s}" fill="url(#bxMeat)"/><circle cx="${x+dx*s-3*s}" cy="${y-9*s}" r="${2.2*s}" fill="#F2C94C"/><circle cx="${x+dx*s+4*s}" cy="${y-8*s}" r="${1.6*s}" fill="#4FA34A"/><circle cx="${x+dx*s+1*s}" cy="${y-11*s}" r="${1.4*s}" fill="#F4F1E8"/></g>`;
+ return `<ellipse cx="${x}" cy="${y+2*s}" rx="${30*s}" ry="${7*s}" fill="#F4F1E8" stroke="#9AA3AE" stroke-width="${1*s}"/>${t(-14,-8)}${t(0,0)}${t(14,8)}`; }
+function churros(x,y){ return `<rect x="${x-46}" y="${y+16}" width="92" height="8" rx="2" fill="#8A5E3A"/>${[-30,-12,6,24].map((d,i)=>`<rect x="${x+d}" y="${y-18}" width="8" height="36" rx="4" fill="url(#bxChurro)" transform="rotate(${(i-1.5)*9} ${x+d+4} ${y+16})"/><path d="M${x+d+2},${y-14} v28 M${x+d+6},${y-14} v28" stroke="#7E4A1E" stroke-width=".8" opacity=".6" transform="rotate(${(i-1.5)*9} ${x+d+4} ${y+16})"/>`).join('')}<rect x="${x+30}" y="${y+2}" width="16" height="16" rx="3" fill="#5A2E1A"/><ellipse cx="${x+38}" cy="${y+3}" rx="8" ry="2.5" fill="#7A3E22"/>`; }
+function elote(x,y,rot){ return `<g transform="rotate(${rot||0} ${x} ${y})"><rect x="${x-1.5}" y="${y}" width="3" height="16" fill="#C9A577"/><ellipse cx="${x}" cy="${y-12}" rx="7" ry="15" fill="url(#bxKernel)" stroke="#C99A1F" stroke-width="1"/><path d="M${x-6},${y-16} q6,4 12,0 M${x-6},${y-8} q6,4 12,0" stroke="#F4F1E8" stroke-width="2.4" fill="none"/><path d="M${x-4},${y-20} l2,3 l2,-3 l2,3" stroke="#C8282E" stroke-width="1.2" fill="none"/></g>`; }
+function sauce(x,y,rot){ return `<g transform="rotate(${rot||0} ${x} ${y})"><rect x="${x-6}" y="${y-30}" width="12" height="30" rx="3" fill="#F2F2EE"/><rect x="${x-6}" y="${y-22}" width="12" height="12" fill="#3E9B4A"/><path d="M${x-3},${y} L${x},${y+8} L${x+3},${y} Z" fill="#3E9B4A"/></g>`; }
+function apronProp(x,y){ return `<path d="M${x-12},${y-20} H${x+12} L${x+16},${y+22} Q${x},${y+26} ${x-16},${y+22} Z" fill="#2B3A5E"/><path d="M${x-12},${y-20} q-6,-10 0,-16 M${x+12},${y-20} q6,-10 0,-16" stroke="#2B3A5E" stroke-width="2" fill="none"/><rect x="${x-7}" y="${y}" width="14" height="8" rx="1" fill="#3E5384"/>`; }
+function coins(x,y){ return [0,6,12].map(d=>`<ellipse cx="${x+d}" cy="${y-d*.2}" rx="5" ry="2.2" fill="url(#bxGold)" stroke="#9C6A1C" stroke-width=".6"/>`).join(''); }
+function phone(x,y,s,rot){ s=s||1; return `<g transform="rotate(${rot||0} ${x} ${y})"><rect x="${x-7*s}" y="${y-12*s}" width="${14*s}" height="${24*s}" rx="${2.5*s}" fill="#22252E"/><rect x="${x-5.5*s}" y="${y-10*s}" width="${11*s}" height="${19*s}" rx="${1.2*s}" fill="#7FB8E0"/></g>`; }
+function sheets(x,y){ return `<g transform="rotate(-6 ${x} ${y})"><rect x="${x-22}" y="${y-28}" width="44" height="56" fill="#FBFAF6" stroke="#1F2433" stroke-width="1.2"/><path d="M${x-18},${y-24} h36 v22 h-36 z M${x-18},${y+2} h17 v22 h-17 z M${x+1},${y+2} h17 v22 h-17 z" fill="none" stroke="#5A6172" stroke-width="1"/><circle cx="${x-6}" cy="${y-14}" r="4" fill="#E9A93A"/></g>`; }
+function boom(x,y,txt,c){ return `<g transform="translate(${x} ${y}) rotate(-8)"><path d="M0,-30 L9,-12 L30,-18 L18,-2 L32,12 L12,12 L8,32 L-4,15 L-24,24 L-16,4 L-32,-6 L-12,-10 Z" fill="${c||'#FFE98A'}" stroke="#1F2433" stroke-width="2"/><text y="6" text-anchor="middle" font-family="'Comic Neue','Comic Sans MS',Inter,sans-serif" font-weight="800" font-size="14" fill="#C8282E">${txt}</text></g>`; }
+
+/* ---------- backgrounds ---------- */
+function papel(y,cols){ cols=cols||['#E3417A','#F2A93A','#3E9BC9','#4FA34A','#8E5FC9']; let o=`<path d="M0,${y} Q225,${y+8} 450,${y}" stroke="#5A6172" stroke-width="1" fill="none"/>`;
+ for(let i=0;i<11;i++){ const x=8+i*40, c=cols[i%cols.length]; o+=`<path d="M${x},${y+2} h30 v20 l-5,4 l-5,-4 l-5,4 l-5,-4 l-5,4 l-5,-4 Z" fill="${c}" opacity=".92"/><circle cx="${x+9}" cy="${y+10}" r="2.6" fill="#F4F1E8"/><circle cx="${x+21}" cy="${y+10}" r="2.6" fill="#F4F1E8"/><path d="M${x+13},${y+15} h4" stroke="#F4F1E8" stroke-width="2.4"/>`; } return o; }
+function trompo(x,y){ return `<rect x="${x-2}" y="${y-92}" width="4" height="104" fill="#7A7F88"/><path d="M${x-20},${y-70} L${x+20},${y-70} L${x+12},${y} L${x-12},${y} Z" fill="url(#bxMeat)"/>${[-58,-44,-30,-16].map(d=>`<path d="M${x-18+((d+70)/70)*6},${y+d} H${x+18-((d+70)/70)*6}" stroke="#7A2A10" stroke-width="2" opacity=".55"/>`).join('')}
+ <ellipse cx="${x}" cy="${y-78}" rx="11" ry="9" fill="#F2C94C" stroke="#C99A1F" stroke-width="1.4"/><path d="M${x-6},${y-86} L${x-9},${y-98} L${x-2},${y-90} L${x},${y-102} L${x+2},${y-90} L${x+9},${y-98} L${x+6},${y-86} Z" fill="#4FA34A"/>
+ <rect x="${x+24}" y="${y-74}" width="10" height="78" rx="3" fill="#C8562A" opacity=".5"/><rect x="${x+26}" y="${y-70}" width="6" height="70" rx="2" fill="#F2A93A" opacity=".55"/>`; }
+function bgFrit(){ return `<rect width="450" height="240" fill="url(#bxTiles)"/><rect y="96" width="450" height="10" fill="#2F8F6B"/>
+ <rect x="258" y="40" width="176" height="56" rx="3" fill="#2B2D42"/><text x="346" y="60" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#F2C46D">TACOS · AL PASTOR</text>
+ <text x="300" y="80" font-family="Georgia,serif" font-size="11" fill="#E8E2D6" opacity=".85">pastor $18</text><text x="372" y="80" font-family="Georgia,serif" font-size="11" fill="#E8E2D6" opacity=".85">suadero $18</text><text x="300" y="92" font-family="Georgia,serif" font-size="11" fill="#E8E2D6" opacity=".85">gringa $45</text><text x="372" y="92" font-family="Georgia,serif" font-size="11" fill="#E8E2D6" opacity=".85">agua $25</text>
+ ${trompo(70,200)}${papel(4)}`; }
+function counterFrit(){ return `<polygon points="0,202 450,202 450,210 0,210" fill="#E6E9ED"/><rect y="210" width="450" height="30" fill="url(#bxCounter)"/><rect y="210" width="450" height="5" fill="#000" opacity=".15"/>`; }
+function bgMural(){ return `<rect width="450" height="240" fill="url(#bxSky)"/><rect x="0" y="16" width="450" height="190" fill="url(#bxBrick)"/>
+ <rect x="30" y="34" width="250" height="150" fill="#F2E6C8"/><rect x="30" y="34" width="250" height="150" fill="none" stroke="#1F2433" stroke-width="4"/>
+ <g transform="translate(155 112)"><circle r="48" fill="#F2A93A" stroke="#1F2433" stroke-width="3"/><path d="M-40,-24 L-30,-62 L-12,-42 Z M40,-24 L30,-62 L12,-42 Z" fill="#F2A93A" stroke="#1F2433" stroke-width="3"/>
+  <ellipse cx="-16" cy="-8" rx="8" ry="11" fill="#fff" stroke="#1F2433" stroke-width="2"/><ellipse cx="16" cy="-8" rx="8" ry="11" fill="#fff" stroke="#1F2433" stroke-width="2"/><circle cx="-14" cy="-6" r="4" fill="#1F2433"/><circle cx="18" cy="-6" r="4" fill="#1F2433"/>
+  <path d="M-6,10 L6,10 L0,16 Z" fill="#C8282E"/><path d="M-16,22 Q0,34 16,22" stroke="#1F2433" stroke-width="3" fill="none"/><path d="M-30,12 h-24 M-30,18 h-22 M30,12 h24 M30,18 h22" stroke="#1F2433" stroke-width="2"/>
+  <path d="M-34,-40 Q0,-70 34,-40 Q0,-50 -34,-40 Z" fill="#2F6FB5" stroke="#1F2433" stroke-width="2"/></g>
+ <path d="M226,50 h44 v26 h-30 l-10,10 v-10 h-4 z" fill="#fff" stroke="#1F2433" stroke-width="2"/><text x="248" y="69" text-anchor="middle" font-family="'Comic Sans MS',Inter,sans-serif" font-weight="800" font-size="16" fill="#C8282E">!!</text>
+ <rect y="200" width="450" height="40" fill="#B9B4AA"/><path d="M0,206 H450" stroke="#9A958C" stroke-width="2"/>`; }
+function bgWaffle(){ return `<rect width="450" height="240" fill="url(#bxSky)"/><rect y="150" width="450" height="90" fill="#B9B4AA"/>
+ <path d="M10,62 Q110,10 210,62 Z" fill="#F2A93A"/><path d="M10,62 Q60,30 110,36 L110,62 Z" fill="#E3417A"/><path d="M110,36 Q160,30 210,62 L110,62 Z" fill="#3E9BC9"/><rect x="108" y="58" width="4" height="40" fill="#5A6172"/>
+ <rect x="26" y="96" width="168" height="64" rx="6" fill="#F4EFE6" stroke="#2F8F6B" stroke-width="3"/><text x="110" y="118" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="15" fill="#2F8F6B">ELOTES · ESQUITES</text>
+ ${[56,84,112,140,168].map((x,i)=>elote(x,150,(i-2)*6)).join('')}<rect x="26" y="152" width="168" height="10" fill="#2F8F6B"/><circle cx="50" cy="180" r="13" fill="#3A3D45"/><circle cx="170" cy="180" r="13" fill="#3A3D45"/><circle cx="50" cy="180" r="5" fill="#9AA3AE"/><circle cx="170" cy="180" r="5" fill="#9AA3AE"/>`; }
+function bgCentre(){ return `<rect width="450" height="240" fill="url(#bxCream)"/>
+ <rect x="0" y="0" width="450" height="60" fill="url(#bxCantera)"/>${[0,90,180,270,360].map(x=>`<path d="M${x+8},60 V30 Q${x+45},-2 ${x+82},30 V60" fill="#7FA6C2" stroke="#A9876A" stroke-width="5"/>`).join('')}<path d="M0,60 H450" stroke="#A9876A" stroke-width="6"/>
+ ${[40,150,260,370].map(x=>`<rect x="${x}" y="80" width="60" height="78" fill="#FBFAF6" stroke="#5A3A20" stroke-width="3"/><path d="M${x+6},${86} h48 v30 h-48z M${x+6},${120} h22 v32 h-22z M${x+32},${120} h22 v32 h-22z" fill="none" stroke="#9AA3AE" stroke-width="1.4"/>`).join('')}
+ <text x="225" y="76" text-anchor="middle" font-family="Georgia,serif" font-size="10" letter-spacing="2" fill="#5A3A20">MUSEO DEL ESTANQUILLO</text>
+ <rect y="196" width="450" height="44" fill="#B79C76"/><path d="M0,196 H450" stroke="#8A6E4A" stroke-width="2"/>`; }
+function bgGP(){ let s=`<rect width="450" height="240" fill="url(#bxEve)"/>`;
+ /* the cathedral: two bell towers and a dome */
+ const st='url(#bxStone)';
+ s+=`<rect x="150" y="70" width="150" height="130" fill="${st}"/><rect x="120" y="40" width="40" height="160" fill="${st}"/><rect x="290" y="40" width="40" height="160" fill="${st}"/>`;
+ [140,310].forEach(x=>{ s+=`<path d="M${x-16},40 Q${x},6 ${x+16},40 Z" fill="#B3A586"/><rect x="${x-3}" y="4" width="6" height="10" fill="#B3A586"/>${[52,90,128].map(y=>`<rect x="${x-8}" y="${y}" width="16" height="24" rx="8" fill="#F2C46D" opacity=".85"/>`).join('')}`; });
+ s+=`<path d="M190,70 Q225,24 260,70 Z" fill="#9E9078"/><rect x="221" y="18" width="8" height="12" fill="#9E9078"/><path d="M180,70 L225,52 L270,70 Z" fill="#C9BC9E"/>`;
+ s+=`<path d="M206,200 V150 Q225,124 244,150 V200 Z" fill="#3A2E28"/><rect x="214" y="96" width="22" height="30" rx="11" fill="#F2C46D" opacity=".9"/>${[166,272].map(x=>`<rect x="${x}" y="110" width="14" height="30" rx="7" fill="#F2C46D" opacity=".7"/>`).join('')}`;
+ /* Palacio Nacional to the right */
+ s+=`<rect x="340" y="120" width="110" height="80" fill="#8E5A48"/>${[350,372,394,416,438].map(x=>`<rect x="${x}" y="134" width="10" height="16" fill="#F2C46D" opacity=".75"/><rect x="${x}" y="162" width="10" height="16" fill="#F2C46D" opacity=".6"/>`).join('')}`;
+ /* the giant flag */
+ s+=`<rect x="58" y="22" width="4" height="178" fill="#C9CCD2"/><g><rect x="62" y="24" width="22" height="40" fill="#1F7A45"/><rect x="84" y="24" width="22" height="40" fill="#F4F1E8"/><rect x="106" y="24" width="22" height="40" fill="#C8282E"/><circle cx="95" cy="44" r="5" fill="#8A5E3A"/></g>`;
+ s+=`<rect x="0" y="150" width="50" height="50" fill="#5A4A3A"/>${[8,28].map(x=>`<rect x="${x}" y="162" width="12" height="16" fill="#F2C46D" opacity=".6"/>`).join('')}`;
+ return s+`<rect y="196" width="450" height="44" fill="url(#bxPave)"/><rect y="196" width="450" height="44" fill="#1E2A52" opacity=".3"/>`; }
+
+/* ---------- panels ---------- */
+const Y=340, S=.95;
+const PANEL_ART={
+ f1:pl=>`${bgFrit()}${npcFig('lupe',{x:120,y:Y,sc:S,noShadow:true})}${ME(pl,{x:330,y:Y,sc:S,noShadow:true})}${apronProp(225,178)}${counterFrit()}`,
+ f2:pl=>`${bgFrit()}${npcFig('lupe',{x:350,y:Y,sc:S,noShadow:true})}${counterFrit()}${F(XTRA.client,150,Y,S)}`,
+ f3:pl=>`${bgFrit()}${ME(pl,{x:180,y:Y,sc:S,noShadow:true})}${counterFrit()}${cornet(250,180,1.3)}${sauce(240,154,-150)}${F(XTRA.client,380,Y,S)}`,
+ f4:pl=>`${bgFrit()}${ME(pl,{x:250,y:Y,sc:S,noShadow:true})}${npcFig('lupe',{x:395,y:Y,sc:S,noShadow:true})}${counterFrit()}${cornet(190,176,1.2)}${coins(230,204)}${F(XTRA.client,90,Y,S)}`,
+ fx:pl=>`${bgFrit()}${npcFig('lupe',{x:180,y:Y,sc:S,noShadow:true})}${ME(pl,{x:350,y:Y,sc:S,noShadow:true})}${counterFrit()}${cornet(250,180,1.3)}${sauce(240,154,-150)}`,
+ p1:pl=>`${bgMural()}${npcFig('diego',{x:90,y:Y,sc:S})}${ME(pl,{x:350,y:Y,sc:S})}${phone(372,150,1.4,-10)}`,
+ p2:pl=>`${bgMural()}${npcFig('diego',{x:140,y:Y,sc:S})}${F(XTRA.t1,300,Y,S)}${F(XTRA.t2,390,Y,S)}<g transform="rotate(-8 340 205)"><rect x="315" y="188" width="54" height="36" fill="#F4EFE6" stroke="#9AA3AE"/><path d="M320,198 h40 M324,208 h28 M330,216 l10,-16" stroke="#2F6FB5" stroke-width="2"/></g>`,
+ p3:pl=>`${bgWaffle()}${npcFig('diego',{x:140,y:Y,sc:S})}${coins(170,214)}${ME(pl,{x:330,y:Y,sc:S})}${elote(361,208,-14)}`,
+ p4:pl=>`${bgMural()}<rect width="450" height="240" fill="#1F2433" opacity=".25"/>${ME(pl,{x:120,y:Y,sc:S})}${phone(150,204,1.3,0)}
+  <rect x="236" y="54" width="150" height="176" rx="16" fill="#22252E"/><rect x="246" y="66" width="130" height="152" rx="8" fill="#F4F6F8"/><rect x="254" y="74" width="114" height="66" rx="4" fill="#F2A93A"/><circle cx="311" cy="104" r="20" fill="#F2A93A" stroke="#1F2433" stroke-width="2"/><circle cx="304" cy="100" r="3" fill="#1F2433"/><circle cx="318" cy="100" r="3" fill="#1F2433"/>
+  <rect x="270" y="150" width="96" height="40" rx="10" fill="#2F6FB5"/><text x="318" y="168" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="#fff">¡Hola, mamá!</text><text x="318" y="183" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="11" fill="#fff">CDMX ♥</text>`,
+ px:pl=>`${bgWaffle()}${ME(pl,{x:140,y:Y,sc:S})}${coins(170,214)}${npcFig('diego',{x:330,y:Y,sc:S})}${elote(361,208,-14)}`,
+ c1:pl=>`${bgCentre()}${npcFig('diego',{x:130,y:Y,sc:S})}${sheets(190,196)}${npcFig('ortega',{x:340,y:Y,sc:S})}`,
+ c2:pl=>`${bgCentre()}${npcFig('diego',{x:120,y:Y,sc:S})}${npcFig('ortega',{x:340,y:Y,sc:S})}<text x="222" y="196" font-family="'Comic Sans MS',Inter,sans-serif" font-size="34" font-weight="800" fill="#2F6FB5">?</text>`,
+ c3:pl=>`${bgCentre()}${npcFig('diego',{x:70,y:Y,sc:S})}${npcFig('ortega',{x:225,y:Y,sc:S})}${sheets(262,200)}${ME(pl,{x:385,y:Y,sc:S})}${boom(330,86,'¡JA, JA!')}`,
+ c4:pl=>`${bgCentre()}${npcFig('ortega',{x:110,y:Y,sc:S})}${npcFig('diego',{x:270,y:Y,sc:S})}${ME(pl,{x:385,y:Y,sc:S})}<circle cx="300" cy="74" r="22" fill="#FBFAF6" stroke="#1F2433" stroke-width="3"/><path d="M300,74 V60 M300,74 L310,80" stroke="#1F2433" stroke-width="3" stroke-linecap="round"/>`,
+ cx:pl=>`${bgCentre()}${npcFig('diego',{x:70,y:Y,sc:S})}${npcFig('ortega',{x:225,y:Y,sc:S})}${sheets(262,200)}${ME(pl,{x:385,y:Y,sc:S})}<text x="270" y="86" font-family="'Comic Sans MS',Inter,sans-serif" font-size="22" font-weight="800" fill="#5A6172">Zzz…</text>`,
+ g1:pl=>`${bgGP()}${ME(pl,{x:150,y:Y,sc:S})}${npcFig('diego',{x:350,y:Y,sc:S})}${[[110,108],[136,90],[90,88]].map(([x,y])=>`<path d="M${x},${y-6} L${x+2},${y-2} L${x+6},${y} L${x+2},${y+2} L${x},${y+6} L${x-2},${y+2} L${x-6},${y} L${x-2},${y-2} Z" fill="#F2C46D"/>`).join('')}`,
+ g2:pl=>`${bgGP()}${npcFig('diego',{x:330,y:Y,sc:S})}<ellipse cx="250" cy="212" rx="70" ry="12" fill="#E8E2D6"/><rect x="246" y="216" width="8" height="30" fill="#3A3D45"/>${sheets(236,196)}<rect x="272" y="180" width="5" height="30" fill="#E9A93A" transform="rotate(30 274 195)"/>`,
+ g3:pl=>`${bgGP()}${ME(pl,{x:70,y:Y,sc:S})}${npcFig('lupe',{x:225,y:Y,sc:S})}${churros(226,180)}${npcFig('diego',{x:385,y:Y,sc:S})}${boom(330,86,'¡ÑAM!')}`,
+ g4:pl=>`${bgGP()}<rect x="30" y="60" width="140" height="170" rx="16" fill="#22252E"/><rect x="40" y="72" width="120" height="146" rx="8" fill="#DDE6EE"/>
+  <g transform="translate(78 300) scale(.62)">${person({x:0,y:0,skin:pl.skin??1,hair:'#6B6460',style:'short',coat:'navy',noHat:true,noShadow:true})}</g><g transform="translate(124 300) scale(.62)">${person({x:0,y:0,skin:pl.skin??1,hair:'#3A2418',style:'long',coat:'plum',noHat:true,noShadow:true})}</g>
+  <rect x="30" y="218" width="140" height="22" fill="#22252E"/>${ME(pl,{x:320,y:Y,sc:S})}${phone(350,204,1.3,0)}`,
+ gx:pl=>`${bgGP()}${npcFig('diego',{x:150,y:Y,sc:S})}${phone(176,150,1.4,-10)}${ME(pl,{x:350,y:Y,sc:S})}`
+};
+
+/* ---------- Animated finale: the album ---------- */
+function bdCover(pl){
+ const name=esc(pl.name||'');
+ return `<rect width="960" height="540" fill="#2F6FB5"/><rect width="960" height="540" fill="url(#bdDots)" opacity=".35"/>
+ <g transform="translate(250 300)"><path d="M0,-210 L40,-90 L170,-140 L90,-30 L200,40 L70,50 L90,190 L0,90 L-90,190 L-70,50 L-200,40 L-90,-30 L-170,-140 L-40,-90 Z" fill="#FFE98A" stroke="#1F2433" stroke-width="5"/></g>
+ <g transform="translate(250 470) scale(1.45)">${ME(pl,{x:0,y:0})}</g>
+ <text x="640" y="150" text-anchor="middle" font-family="'Comic Sans MS',Inter,sans-serif" font-weight="800" font-size="34" fill="#FFE98A" stroke="#1F2433" stroke-width="1.5">LAS AVENTURAS DE</text>
+ <text x="640" y="250" text-anchor="middle" font-family="Unbounded,Manrope,Arial,sans-serif" font-weight="800" font-size="${Math.min(84,600/Math.max(4,name.length))}" fill="#fff" stroke="#1F2433" stroke-width="3">${name.toUpperCase()}</text>
+ <text x="640" y="320" text-anchor="middle" font-family="'Comic Sans MS',Inter,sans-serif" font-weight="800" font-size="30" fill="#FFE98A" stroke="#1F2433" stroke-width="1.5">EN LA CIUDAD DE MÉXICO</text>
+ <g transform="translate(500 340) scale(.95)"><svg width="450" height="170" viewBox="0 30 450 170" overflow="hidden">${bgGP().replace(/url\(#bxEve\)/,'#1E2A52')}</svg></g><rect y="502" width="960" height="38" fill="#1F2433" opacity=".85"/>
+ <text x="640" y="525" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="600" fill="#fff">Guion: ${name} · Dibujo: Diego · Editorial Ortega</text>`;
+}
+const FINALES={bd:(()=>{
+ let timer=0;
+ const pages=pr=>STOPS.map(s=>({pg:s.page, cs:(pr.comic&&pr.comic[s.id])||{placed:s.page.panels.map(p=>p.id),bubbles:{},done:true}}));
+ const sfx=['¡ÑAM!','¡CLIC!','¡GUAU!','¡BRAVO!'];
+ return {
+  svg(pl){
+   const pr=window.__game.state.PR;
+   const pgs=pages(pr).map((o,i)=>`<g class="pg" id="bdpg${i+1}">${window.__comic.page(o.pg,o.cs)}${boom(880,500,sfx[i])}</g>`).join('');
+   return `<style>.pg{opacity:0;transition:opacity .5s}.pg.on{opacity:1}.pg.on [data-frame]{animation:pop .55s cubic-bezier(.3,1.5,.6,1) backwards}.pg.on [data-frame="1"]{animation-delay:.45s}.pg.on [data-frame="2"]{animation-delay:.9s}.pg.on [data-frame="3"]{animation-delay:1.35s}
+   @keyframes pop{0%{opacity:0}100%{opacity:1}}@media (prefers-reduced-motion:reduce){.pg.on [data-frame]{animation:none}.pg{transition:none}}</style>
+   <g class="pg on" id="bdpg0">${bdCover(pl)}</g>${pgs}`;
+  },
+  start(svg){
+   let i=0; const all=[...svg.querySelectorAll('.pg')];
+   timer=setInterval(()=>{ all[i].classList.remove('on'); i=(i+1)%all.length; void all[i].offsetWidth; all[i].classList.add('on'); }, 4200);
+  },
+  stop(){ clearInterval(timer); },
+  download(pl,pr){
+   const defs=[...document.querySelectorAll('svg[width="0"] defs, body > svg defs')].map(d=>d.outerHTML).join('');
+   const body=`<g>${bdCover(pl)}</g>`+pages(pr).map((o,i)=>`<g transform="translate(0 ${540*(i+1)})">${window.__comic.page(o.pg,o.cs)}</g>`).join('');
+   const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="960" height="2700" viewBox="0 0 960 2700">${defs}${body}</svg>`;
+   const img=new Image(), name='historieta-'+(pl.name||'yo').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'-cdmx.png';
+   img.onload=()=>{ const c=document.createElement('canvas'); c.width=1440; c.height=4050; const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(img,0,0,c.width,c.height);
+    c.toBlob(b=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=name; document.body.appendChild(a); a.click(); a.remove(); },'image/png'); };
+   img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+  }
+ };
+})()};
+
+/* ---------- Map: the Centro Histórico ---------- */
+function sceneMap(){
+ let s=`<rect width="960" height="540" fill="#EFEAE0"/>`;
+ s+=`<g fill="#E2DACA">${Array.from({length:9},(_,c)=>Array.from({length:6},(_,r)=>`<rect x="${70+c*96}" y="${40+r*84}" width="80" height="68" rx="4"/>`).join('')).join('')}</g>`;
+ s+=`<rect x="454" y="196" width="148" height="120" fill="#D6CBB2" stroke="#B3A586" stroke-width="3"/><rect x="524" y="250" width="8" height="12" fill="#9C6A1C"/><path d="M528,250 V214" stroke="#7A7F88" stroke-width="3"/><path d="M528,214 h18 v12 h-18z" fill="#1F7A45"/>`;
+ s+=`<rect x="470" y="130" width="116" height="60" fill="#C9BC9E" stroke="#9E9078" stroke-width="2"/><text x="528" y="166" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#5A4A3A">Catedral</text>`;
+ s+=`<rect x="614" y="200" width="70" height="116" fill="#C9A08E" stroke="#8E5A48" stroke-width="2"/><text x="649" y="262" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#5A3A30" transform="rotate(-90 649 262)">Palacio Nacional</text>`;
+ s+=`<rect x="440" y="80" width="46" height="40" fill="#B9A48A"/><text x="463" y="74" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#5A4A3A">Templo Mayor</text>`;
+ s+=`<path d="M60,300 H900 M500,30 V520" stroke="#D7CDB8" stroke-width="10"/>`;
+ s+=`<path d="M220,420 C300,380 340,330 380,300 M380,300 C330,240 300,190 330,160 M330,160 C420,170 480,220 528,258" stroke="#E3417A" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round" fill="none"/>`;
+ return s;
+}
+const MAP_PINS={taqueria:[220,420], murales:[380,300], museo:[330,160], zocalo:[528,258]};
+const SCENES={};
+
+/* ===== Extra 20-3Y · Ciudad de México — La historieta del verano (ported from the French "La BD de l'été", Bruxelles) =====
+   Gameplay: comic pages. Students drag each picture into the frame whose caption it shows (reading comprehension:
+   the captions use object pronouns, so "who does what to whom" decides the frame; one decoy per page), then
+   rewrite the speech bubbles, replacing a repeated noun with the right direct object pronoun in the right place (word tiles).
+   Reward: the finished comic, starring the student, plays as an animated album and downloads as an image.
+   Grammar checked: direct object pronouns lo, la, los, las (gender and number), placed before a conjugated verb
+   (lo usas) or attached to an infinitive or gerund (voy a leerla / la voy a leer; están viéndola / la están viendo;
+   hay que terminarla). Indirect object pronouns (le, les) appear in captions only, as models.
+   Culture: Mexican Spanish (¿qué onda?, chamba, padre, ahorita, celular), tacos al pastor, murals (Rivera, Orozco,
+   Siqueiros), elotes and esquites, La familia Burrón (Gabriel Vargas, 1948–2009), the Zócalo. */
+const GAME={id:'historieta', title:'La historieta del verano', place:'Ciudad de México', eyebrow:'Español 20-3Y · Extra · Ciudad de México',
+ introName:'Llegada a la Ciudad de México', endDownload:{finale:'bd', label:'Descargar mi historieta'}, mapAria:'Mapa del Centro Histórico de la Ciudad de México', playerExtra:{noHat:true, scarf:''},
+ mapLabels:`<span class="maplabel" style="left:4%;top:6%">Centro Histórico</span><span class="maplabel" style="left:60%;top:88%;font-size:1.3cqw">Ciudad de México</span>`,
+ lede:"Tu chamba de verano en una taquería se convierte en una historieta. Ayuda a Diego a armar sus cuatro páginas: pon los dibujos en orden y luego corrige los globos.",
+ ledeEn:"Your summer job at a taco stand becomes a comic. Help Diego put together his four pages: put the pictures in order, then fix the speech bubbles.",
+ endText:"Gracias a ti, la historieta de Diego está terminada y la editora la quiere publicar. Eres {el protagonista|la protagonista} de «Las aventuras de [nom] en la Ciudad de México».",
+ endTextEn:"Thanks to you, Diego's comic is finished and the editor wants to publish it. You're the star of \"The Adventures of [nom] in Mexico City\"."};
+
+const INTRO={who:'diego', steps:[
+ {t:'npc', text:"[[¿Qué onda?|¿Qué tal? (México)|What's up?]] ¡Bienvenid{o|a} a la Ciudad de México, [nom]! Yo soy Diego. Estudio artes visuales y este verano trabajo en la taquería de mi tía Lupe… ¡igual que tú!", en:"What's up? Welcome to Mexico City, [nom]! I'm Diego. I study visual arts, and this summer I work at my aunt Lupe's taco stand… just like you!"},
+ {t:'npc', text:"Tengo una idea: voy a hacer una historieta sobre tu verano. ¡Una editora quiere verla el sábado! Pero tengo un problema: mis dibujos están en desorden, y en mis globos siempre repito las mismas palabras.", en:"I have an idea: I'm going to make a comic about your summer. An editor wants to see it on Saturday! But I have a problem: my drawings are out of order, and in my speech bubbles I always repeat the same words."},
+ {t:'npc', text:"Aquí el trabajo es la [[chamba|el trabajo (México)|job, work]], algo muy bueno es [[padre|genial, muy bueno (México)|cool]], y [[ahorita|ahora mismo, o dentro de un rato (México)|right now, or in a little while]] puede ser ahora… o más tarde. Bueno, ¡nos vemos ahorita en la taquería!", en:"Here a job is chamba, something great is padre, and ahorita can mean right now… or later. Okay, see you in a bit at the taco stand!"},
+ {t:'tiles', prompt:"Diego te pregunta: «¿Vas a leer mi historieta?» Contesta con un pronombre (la historieta = la).", en:"Diego asks: Are you going to read my comic? Answer with a pronoun.",
+  tiles:['¡Sí!','la','lo','voy a','leer','leerla','leo','ahorita','.'], answers:['¡Sí! La voy a leer ahorita.','¡Sí! Voy a leerla ahorita.'],
+  hints:{'lo':"Historieta es femenina: la.", 'leo':"Después de voy a, el verbo queda en infinitivo: voy a leerla."},
+  diagnose:t=>/voy a la leer/i.test(t)?"El pronombre no va entre a y el infinitivo. Di: la voy a leer, o voy a leerla.":(/leerla/i.test(t)&&/\bla voy/i.test(t)?"Usa el pronombre una sola vez: la voy a leer, o voy a leerla.":null),
+  why:"El pronombre va antes del verbo conjugado (la voy a leer) o pegado al infinitivo (voy a leerla).", whyEn:"The pronoun goes before the conjugated verb or is attached to the infinitive."},
+ {t:'card', title:"El español de México", text:"México es el país con más hispanohablantes del mundo. Muchas palabras del español de México vienen del náhuatl, la lengua de los aztecas: chocolate, aguacate, tomate, chile y elote. A una persona de la Ciudad de México le dicen chilango o chilanga.", en:"Mexico has more Spanish speakers than any other country. Many Mexican Spanish words come from Nahuatl, the language of the Aztecs: chocolate, avocado, tomato, chili and elote (corn on the cob). A person from Mexico City is called a chilango or chilanga."}
+]};
+
+const STOPS=[
+{id:'taqueria', name:'Página 1: La taquería', sub:'Primer día de chamba', who:'lupe', toast:'Rumbo a la taquería de la tía Lupe…',
+ page:{panels:[
+  {id:'f1', art:'f1', caption:"Lupe te da un delantal. Tú lo tomas.", alt:"Lupe le da un delantal al personaje principal.",
+   why:"Relee la leyenda: Lupe te da algo, y tú lo tomas.", whyEn:"Lupe gives you something, and you take it.",
+   bubbles:[{x:250,y:48,w:190,tail:'l',lead:"¡Aquí está tu delantal! ",text:"Lo usas todos los días, ¿sí?"}]},
+  {id:'f2', art:'f2', caption:"Llega un cliente. Pide tres tacos al pastor.", alt:"Un cliente en el mostrador habla con Lupe.",
+   why:"Esta viñeta muestra la llegada del cliente y su pedido.", whyEn:"This frame shows the customer arriving and ordering.",
+   bubbles:[{x:20,y:56,w:200,tail:'r',lead:"¡Tres al pastor, por favor! ",text:"¿Los preparas ahorita?"}]},
+  {id:'f3', art:'f3', caption:"Quiere salsa verde. Tú la pones en sus tacos.", alt:"El personaje principal pone salsa en los tacos.",
+   why:"«Tú la pones»: tú pones la salsa, no Lupe.", whyEn:"You put the salsa on, not Lupe.", bubbles:[]},
+  {id:'f4', art:'f4', caption:"Le das sus tacos al cliente, y él te paga.", alt:"El personaje principal le da los tacos al cliente.",
+   why:"«Le das sus tacos»: tú le das los tacos al cliente.", whyEn:"You give the tacos to the customer.",
+   bubbles:[{x:228,y:50,w:200,tail:'r',lead:"¡Ojo con el cambio! ",text:"¿Lo cuentas bien?"}]}],
+  decoys:[{id:'fx', art:'fx', decoy:true, alt:"Lupe pone salsa en los tacos.", why:"Esta imagen no va en ninguna viñeta: la leyenda dice «Tú la pones» (tú), pero aquí es Lupe quien pone la salsa.", whyEn:"The caption says you put the salsa on; here it's Lupe."}]},
+ steps:[
+ {t:'npc', text:"¡Bienvenid{o|a} a la taquería, [nom]! Diego está dibujando tu primer día. ¡Ayúdalo a poner sus dibujos en orden!", en:"Welcome to the taco stand, [nom]! Diego is drawing your first day. Help him put his drawings in order!"},
+ {t:'arrange', prompt:"Lee las leyendas de la página 1. Pon cada dibujo en la viñeta correcta.", en:"Read the captions for page 1. Put each picture in the right frame."},
+ {t:'tiles', bubble:[0,0], prompt:"Viñeta 1. Lupe dijo: «¡Aquí está tu delantal! Usas el delantal todos los días, ¿sí?» Cambia el sustantivo repetido por un pronombre.", en:"Frame 1. Replace the repeated noun with a pronoun.",
+  tiles:['lo','la','los','usas','todos los días',', ¿sí?'], answers:["Lo usas todos los días, ¿sí?"],
+  hints:{'la':"Delantal es masculino: lo.", 'los':"Los es para el plural. Un delantal: lo."}, why:"El pronombre va antes del verbo conjugado: lo usas.", whyEn:"The pronoun goes before the conjugated verb."},
+ {t:'tiles', bubble:[1,0], prompt:"Viñeta 2. El cliente dijo: «¿Preparas los tacos ahorita?» Cambia los tacos por un pronombre.", en:"Frame 2. Replace los tacos with a pronoun.",
+  tiles:['¿','los','las','lo','preparas','ahorita','?'], answers:['¿Los preparas ahorita?'],
+  hints:{'las':"Tacos es masculino: los.", 'lo':"Son tres tacos (plural): los."}, why:"El pronombre va antes del verbo: los preparas.", whyEn:"The pronoun goes before the verb."},
+ {t:'tiles', bubble:[3,0], prompt:"Viñeta 4. Lupe te pregunta: «¿Cuentas bien el cambio?» Cambia el cambio por un pronombre.", en:"Frame 4. Replace el cambio (the change) with a pronoun.",
+  tiles:['¿','lo','los','la','cuentas','contar','bien','?'], answers:['¿Lo cuentas bien?'],
+  hints:{'los':"El cambio es singular: lo.", 'la':"Cambio es masculino: lo.", 'contar':"Con tú, conjuga el verbo: cuentas."}, why:"El pronombre va antes del verbo: lo cuentas.", whyEn:"The pronoun goes before the verb."},
+ {t:'npc', text:"¡Muy bien! ¿Sabes por qué nuestros tacos al pastor son tan ricos? La carne se cocina en un trompo, ¡con una piña arriba! Están [[bien padres|muy buenos (México)|really great]], ¿no?", en:"Very good! Do you know why our tacos al pastor are so tasty? The meat cooks on a vertical spit, with a pineapple on top! They're really great, right?"},
+ {t:'clue', text:"Página 1 terminada: la taquería. Siguiente página: los murales, a la hora de la comida."},
+ {t:'card', title:"Los tacos al pastor", text:"Los tacos al pastor son una de las comidas más famosas de la Ciudad de México. Están inspirados en el shawarma que trajeron a México los inmigrantes libaneses. La carne de cerdo se marina con chiles y achiote, se cocina en un trompo vertical y se sirve en tortillas de maíz con piña, cebolla, cilantro y salsa.", en:"Tacos al pastor are one of Mexico City's most famous foods. They were inspired by the shawarma that Lebanese immigrants brought to Mexico. Pork is marinated with chiles and achiote, cooked on a vertical spit and served on corn tortillas with pineapple, onion, cilantro and salsa."}
+ ]},
+{id:'murales', name:'Página 2: Los murales', sub:'La hora de la comida', who:'diego', toast:'Es la hora de la comida…',
+ page:{panels:[
+  {id:'p1', art:'p1', caption:"Diego te enseña un mural enorme. Tú lo fotografías.", alt:"El personaje principal fotografía un mural.",
+   why:"«Tú lo fotografías»: tú tomas la foto del mural.", whyEn:"You take the photo of the mural.",
+   bubbles:[{x:238,y:46,w:200,tail:'l',lead:"",text:"¡Quiero fotografiarlo!"}]},
+  {id:'p2', art:'p2', caption:"Unos turistas están perdidos. Diego les explica el camino.", alt:"Diego les muestra el camino a dos turistas con un mapa.",
+   why:"«Diego les explica»: Diego habla con los turistas.", whyEn:"Diego explains the way to the tourists.",
+   bubbles:[{x:20,y:50,w:170,tail:'r',lead:"Están perdidos. ",text:"¿Los ayudamos?"}]},
+  {id:'p3', art:'p3', caption:"Compran unos elotes. Diego los paga.", alt:"Diego paga los elotes en el carrito.",
+   why:"«Diego los paga»: Diego paga los elotes.", whyEn:"Diego pays for the corn.",
+   bubbles:[{x:228,y:50,w:180,tail:'l',lead:"",text:"¡Siempre los compro aquí!"}]},
+  {id:'p4', art:'p4', caption:"Le mandas la foto a tu mamá. Le escribes un mensaje.", alt:"El personaje principal escribe un mensaje en su celular.",
+   why:"«Le escribes un mensaje»: le escribes a tu mamá, en tu celular.", whyEn:"You write to your mom on your phone.", bubbles:[]}],
+  decoys:[{id:'px', art:'px', decoy:true, alt:"El personaje principal paga los elotes.", why:"Esta imagen sobra: la leyenda dice «Diego los paga», pero aquí pagas tú.", whyEn:"The caption says Diego pays; here it's you."}]},
+ steps:[
+ {t:'npc', text:"¡Es la hora de la comida! Te llevo a ver murales: en esta ciudad hay arte en las paredes por todas partes.", en:"It's lunchtime! I'm taking you to see murals: in this city there's art on the walls everywhere."},
+ {t:'arrange', prompt:"Lee las leyendas de la página 2. Pon cada dibujo en la viñeta correcta.", en:"Read the captions for page 2. Put each picture in the right frame."},
+ {t:'tiles', bubble:[0,0], prompt:"Viñeta 1. Tú dijiste: «¡Quiero fotografiar el mural!» Cambia el mural por un pronombre. (Hay dos lugares posibles.)", en:"Frame 1. Replace el mural with a pronoun. (There are two possible places.)",
+  tiles:['¡','quiero','lo','la','fotografiar','fotografiarlo','fotografiarla','!'], answers:['¡Quiero fotografiarlo!','¡Lo quiero fotografiar!'],
+  hints:{'la':"Mural es masculino: lo.", 'fotografiarla':"Mural es masculino: fotografiarlo."},
+  diagnose:t=>/fotografiarlo/i.test(t)&&/\blo quiero/i.test(t)?"Usa el pronombre una sola vez: lo quiero fotografiar, o quiero fotografiarlo.":null,
+  why:"Con quiero + infinitivo, el pronombre va antes de quiero o pegado al infinitivo.", whyEn:"With quiero + infinitive, the pronoun goes before quiero or attached to the infinitive."},
+ {t:'tiles', bubble:[1,0], prompt:"Viñeta 2. Diego dijo: «¿Ayudamos a los turistas?» Cambia a los turistas por un pronombre.", en:"Frame 2. Replace a los turistas with a pronoun.",
+  tiles:['¿','los','las','lo','a','ayudamos','?'], answers:['¿Los ayudamos?'],
+  hints:{'las':"Son un chico y una chica: con un grupo mixto, usamos los.", 'lo':"Son varios turistas: los.", 'a':"El pronombre reemplaza todo: a los turistas = los. No hace falta a."},
+  why:"El pronombre va antes del verbo: los ayudamos.", whyEn:"The pronoun goes before the verb."},
+ {t:'tiles', bubble:[2,0], prompt:"Viñeta 3. Diego dijo: «¡Siempre compro los elotes aquí!» Cambia los elotes por un pronombre.", en:"Frame 3. Replace los elotes with a pronoun.",
+  tiles:['¡','siempre','los','las','compro','compra','aquí','!'], answers:['¡Siempre los compro aquí!','¡Los compro siempre aquí!'],
+  hints:{'las':"Elote es masculino: los.", 'compra':"Diego habla de sí mismo (yo): compro."}, why:"El pronombre va justo antes del verbo: siempre los compro.", whyEn:"The pronoun goes right before the verb."},
+ {t:'clue', text:"Página 2 terminada: los murales. Siguiente página: la editora, en el Museo del Estanquillo."},
+ {t:'card', title:"Una ciudad de murales", text:"Después de la Revolución mexicana, artistas como Diego Rivera, José Clemente Orozco y David Alfaro Siqueiros pintaron murales enormes en edificios públicos para contar la historia de México. Los murales de Rivera en el Palacio Nacional son famosos en todo el mundo. Y en la calle, puedes comprar un elote con mayonesa, queso, chile y limón… o un esquite, si lo prefieres en vaso.", en:"After the Mexican Revolution, artists such as Diego Rivera, José Clemente Orozco and David Alfaro Siqueiros painted huge murals on public buildings to tell the story of Mexico. Rivera's murals in the National Palace are world-famous. And on the street you can buy an elote (corn on the cob) with mayo, cheese, chili and lime… or esquites, if you prefer it in a cup."}
+ ]},
+{id:'museo', name:'Página 3: El museo', sub:'La reunión con la editora', who:'ortega', toast:'Rumbo al Museo del Estanquillo…',
+ page:{panels:[
+  {id:'c1', art:'c1', caption:"Diego le enseña sus dibujos a la editora. Ella los mira.", alt:"La editora mira los dibujos de Diego.",
+   why:"«Ella los mira»: la editora mira los dibujos de Diego.", whyEn:"The editor looks at Diego's drawings.",
+   bubbles:[{x:20,y:50,w:180,tail:'r',lead:"Aquí están mis dibujos. ",text:"¿Quiere verlos?"}]},
+  {id:'c2', art:'c2', caption:"Ella le hace una pregunta a Diego. Él le contesta.", alt:"La editora habla con Diego.",
+   why:"Esta viñeta muestra una pregunta y una respuesta entre la editora y Diego.", whyEn:"A question and answer between the editor and Diego.",
+   bubbles:[{x:236,y:46,w:200,tail:'l',lead:"¿Y tu tía Lupe? ",text:"¿La dibujas en la historieta?"}]},
+  {id:'c3', art:'c3', caption:"Le gusta la historia de la taquería. La encuentra muy chistosa.", alt:"La editora se ríe al leer una página.",
+   why:"«La encuentra muy chistosa»: la editora se ríe. Le gusta la historia.", whyEn:"She finds it very funny: she laughs.", bubbles:[]},
+  {id:'c4', art:'c4', caption:"Les da una misión: ¡terminar la historieta esta noche!", alt:"La editora les señala el reloj a Diego y al personaje principal.",
+   why:"Esta viñeta muestra la misión: la editora señala la hora.", whyEn:"This frame shows the mission: she points at the clock.",
+   bubbles:[{x:18,y:48,w:190,tail:'r',lead:"",text:"¡Hay que terminarla esta noche!"}]}],
+  decoys:[{id:'cx', art:'cx', decoy:true, alt:"La editora está aburrida y bosteza.", why:"Esta imagen sobra: la leyenda dice que la historia le parece chistosa, pero aquí la editora está aburrida.", whyEn:"The caption says she finds it funny; here she's bored."}]},
+ steps:[
+ {t:'npc', text:"¡Buenas tardes! Soy la señora Ortega, editora de historietas. Bienvenidos al Museo del Estanquillo. A ver, Diego, ¿y esa historieta?", en:"Good afternoon! I'm Mrs. Ortega, a comics editor. Welcome to the Museo del Estanquillo. Let's see, Diego, what about that comic?"},
+ {t:'arrange', prompt:"Lee las leyendas de la página 3. Pon cada dibujo en la viñeta correcta.", en:"Read the captions for page 3. Put each picture in the right frame."},
+ {t:'tiles', bubble:[0,0], prompt:"Viñeta 1. Diego le dijo (de usted): «¿Quiere ver mis dibujos?» Cambia mis dibujos por un pronombre. (Hay dos lugares posibles.)", en:"Frame 1. Diego speaks formally (usted). Replace mis dibujos with a pronoun.",
+  tiles:['¿','quiere','quieres','los','las','ver','verlos','verlas','?'], answers:['¿Quiere verlos?','¿Los quiere ver?'],
+  hints:{'las':"Dibujos es masculino: los.", 'verlas':"Dibujos es masculino: verlos.", 'quieres':"Diego le habla de usted a la editora: quiere."},
+  diagnose:t=>/verlos/i.test(t)&&/\blos quiere/i.test(t)?"Usa el pronombre una sola vez: los quiere ver, o quiere verlos.":null,
+  why:"El pronombre va antes de quiere o pegado al infinitivo: los quiere ver / quiere verlos.", whyEn:"Before quiere, or attached to the infinitive."},
+ {t:'tiles', bubble:[1,0], prompt:"Viñeta 2. La señora Ortega dijo: «¿Dibujas a Lupe en la historieta?» Cambia a Lupe por un pronombre.", en:"Frame 2. Replace a Lupe with a pronoun.",
+  tiles:['¿','la','lo','las','dibujas','dibujar','en la historieta','?'], answers:['¿La dibujas en la historieta?'],
+  hints:{'lo':"Lupe es una mujer: la.", 'las':"Lupe es una sola persona: la.", 'dibujar':"Con tú, conjuga el verbo: dibujas."},
+  why:"El pronombre va antes del verbo: la dibujas.", whyEn:"The pronoun goes before the verb."},
+ {t:'tiles', bubble:[3,0], prompt:"Viñeta 4. La señora Ortega dijo: «¡Hay que terminar la historieta esta noche!» Cambia la historieta por un pronombre.", en:"Frame 4. Replace la historieta with a pronoun.",
+  tiles:['¡','hay que','la','terminar','terminarla','terminarlo','esta noche','!'], answers:['¡Hay que terminarla esta noche!'],
+  hints:{'terminarlo':"Historieta es femenina: terminarla."},
+  diagnose:t=>/la hay que/i.test(t)?"Con hay que, el pronombre va pegado al infinitivo: hay que terminarla.":(/hay que la/i.test(t)?"El pronombre no va solo antes del infinitivo: pégalo al final, terminarla.":null),
+  why:"Con hay que + infinitivo, el pronombre va pegado al infinitivo: hay que terminarla.", whyEn:"With hay que, the pronoun attaches to the infinitive."},
+ {t:'clue', text:"Página 3 terminada: la editora. La última página, esta noche en el Zócalo."},
+ {t:'card', title:"La historieta en México", text:"En México, las historietas fueron durante décadas una lectura de todos los días. La más famosa es La familia Burrón, de Gabriel Vargas: cuenta la vida de una familia de un barrio popular de la Ciudad de México, con mucho humor y mucho slang chilango. Se publicó de 1948 a 2009. El Museo del Estanquillo, en el Centro Histórico, guarda la colección del escritor Carlos Monsiváis, con caricaturas, historietas y fotos de la ciudad.", en:"In Mexico, comics were everyday reading for decades. The most famous is La familia Burrón by Gabriel Vargas: it tells the life of a family in a working-class Mexico City neighbourhood, with lots of humour and chilango slang. It ran from 1948 to 2009. The Museo del Estanquillo, in the historic centre, holds writer Carlos Monsiváis's collection of cartoons, comics and photos of the city."}
+ ]},
+{id:'zocalo', name:'Página 4: El Zócalo', sub:'Terminar la historieta', who:'diego', night:true, toast:'En la noche, en el Zócalo…',
+ page:{panels:[
+  {id:'g1', art:'g1', caption:"En la noche, van al Zócalo. Tú lo encuentras precioso.", alt:"El personaje principal admira el Zócalo iluminado.",
+   why:"Esta viñeta muestra la llegada al Zócalo, en la noche.", whyEn:"This frame shows arriving at the Zócalo at night.",
+   bubbles:[{x:236,y:52,w:190,tail:'l',lead:"",text:"¡Todo el mundo lo conoce!"}]},
+  {id:'g2', art:'g2', caption:"Diego colorea la última viñeta. La termina a las nueve.", alt:"Diego colorea una viñeta en una mesa de café.",
+   why:"«La termina»: Diego colorea y termina la viñeta.", whyEn:"Diego colours and finishes the frame.",
+   bubbles:[{x:236,y:48,w:200,tail:'l',lead:"¿La última viñeta? ",text:"¡La termino ahorita!"}]},
+  {id:'g3', art:'g3', caption:"Lupe llega con churros para todos.", alt:"Lupe llega con una charola de churros.",
+   why:"Esta viñeta muestra la llegada de Lupe con los churros.", whyEn:"Lupe arrives with churros.", bubbles:[]},
+  {id:'g4', art:'g4', caption:"Llamas a tus papás. Les enseñas la historieta.", alt:"El personaje principal les enseña la historieta a sus papás en el celular.",
+   why:"«Llamas a tus papás»: tú haces la videollamada.", whyEn:"You call your parents and show them.",
+   bubbles:[{x:236,y:50,w:200,tail:'l',lead:"",text:"¡La están viendo en el celular!"}]}],
+  decoys:[{id:'gx', art:'gx', decoy:true, alt:"Diego llama a sus papás.", why:"Esta imagen sobra: la leyenda dice «Llamas a tus papás» (tú), pero aquí es Diego quien llama.", whyEn:"The caption says you call; here it's Diego."}]},
+ steps:[
+ {t:'npc', text:"¡La última página! Vamos al Zócalo para terminarla. ¡Mira qué bonito se ve en la noche!", en:"The last page! Let's go to the Zócalo to finish it. Look how beautiful it is at night!"},
+ {t:'arrange', prompt:"Lee las leyendas de la página 4. Pon cada dibujo en la viñeta correcta.", en:"Read the captions for page 4. Put each picture in the right frame."},
+ {t:'tiles', bubble:[0,0], prompt:"Viñeta 1. Diego dijo: «¡Todo el mundo conoce el Zócalo!» Cambia el Zócalo por un pronombre.", en:"Frame 1. Replace el Zócalo with a pronoun.",
+  tiles:['¡','todo el mundo','lo','la','conoce','conozco','!'], answers:['¡Todo el mundo lo conoce!'],
+  hints:{'la':"Zócalo es masculino: lo.", 'conozco':"Todo el mundo = él: conoce."}, why:"El pronombre va antes del verbo: lo conoce.", whyEn:"The pronoun goes before the verb."},
+ {t:'tiles', bubble:[1,0], prompt:"Viñeta 2. Diego dijo: «¡Termino la viñeta ahorita!» Cambia la viñeta por un pronombre.", en:"Frame 2. Replace la viñeta (the frame) with a pronoun.",
+  tiles:['¡','la','lo','termino','terminar','ahorita','!'], answers:['¡La termino ahorita!'],
+  hints:{'lo':"Viñeta es femenina: la.", 'terminar':"Con yo, conjuga el verbo: termino."}, why:"El pronombre va antes del verbo: la termino.", whyEn:"The pronoun goes before the verb."},
+ {t:'tiles', bubble:[3,0], prompt:"Viñeta 4. Tú dices: «¡Están viendo la historieta en el celular!» Cambia la historieta por un pronombre. (Hay dos lugares posibles.)", en:"Frame 4. Replace la historieta with a pronoun. (There are two possible places.)",
+  tiles:['¡','la','lo','están','viendo','viéndola','viéndolo','en el celular','!'], answers:['¡La están viendo en el celular!','¡Están viéndola en el celular!'],
+  hints:{'lo':"Historieta es femenina: la.", 'viéndolo':"Historieta es femenina: viéndola."},
+  diagnose:t=>/viéndola/i.test(t)&&/\bla están/i.test(t)?"Usa el pronombre una sola vez: la están viendo, o están viéndola.":null,
+  why:"Con estar + gerundio, el pronombre va antes de están o pegado al gerundio (con acento): la están viendo / están viéndola.", whyEn:"Before están, or attached to the gerund (which then takes an accent)."},
+ {t:'npc', text:"¡Terminamos! La señora Ortega me acaba de escribir: ¡quiere publicar nuestra historieta! ¡Mira el resultado!", en:"We're done! Mrs. Ortega just wrote to me: she wants to publish our comic! Look at the result!"},
+ {t:'card', title:"El Zócalo", text:"El Zócalo (su nombre oficial es Plaza de la Constitución) es el corazón de la Ciudad de México y una de las plazas más grandes del mundo. A su alrededor están la Catedral Metropolitana, el Palacio Nacional y las ruinas del Templo Mayor, el gran templo de Tenochtitlan, la capital de los aztecas. En el centro ondea una bandera de México gigante.", en:"The Zócalo (officially the Plaza de la Constitución) is the heart of Mexico City and one of the largest squares in the world. Around it are the Metropolitan Cathedral, the National Palace and the ruins of the Templo Mayor, the great temple of Tenochtitlan, the Aztec capital. A giant Mexican flag flies in the centre."},
+ {t:'finale', scene:'bd', who:'diego', text:"¡Aquí está «Las aventuras de [nom] en la Ciudad de México»! Descarga tu historieta para guardarla. ¡Fue un verano bien padre! Nos vemos ahorita… o el próximo verano.", en:"Here's \"The Adventures of [nom] in Mexico City\"! Download your comic to keep it. It was a really cool summer! See you in a bit… or next summer.", btn:'Terminar', downloadLabel:'Descargar mi historieta'}
+ ]}
+];
+
+/* ===== Word-tile step (Spanish), trimmed from the French kit's shared steps.
+   STEPS.run(s, ctx) renders step s into ctx.act. ctx = { act, P, done(), wrong(), me(text), fb(kind, es, en), onTilesOk(s) } ===== */
+const STEPS=(()=>{
+ const PRAISE=['¡Muy bien!','¡Excelente!','¡Perfecto!','¡Bien hecho!','¡Eso es!','¡Exacto!'];
+ const praise=()=>PRAISE[Math.floor(Math.random()*PRAISE.length)];
+ function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; }
+ function deaccent(s){ return s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’]/g,"'"); }
+ function normTxt(s){ return deaccent(s.toLowerCase()).replace(/\s+([.,!?])/g,'$1').replace(/([¿¡])\s+/g,'$1').replace(/\s+/g,' ').trim(); }
+ const PUNCT_ES={'.':'un punto (.)','!':'signos de exclamación (¡ !)','?':'signos de interrogación (¿ ?)'};
+ /* If the words match an accepted answer and only the end punctuation differs, return [es, en] feedback; else null. */
+ function punctMsg(txt,answers){
+  const end=s=>{ const m=normTxt(s).match(/[.!?]+$/); return m?m[0].slice(-1):''; }, core=s=>normTxt(s).replace(/[.!?¿¡]+/g,'').trim();
+  const mine=end(txt), c=core(txt), hit=answers.filter(a=>core(a)===c);
+  if(!hit.length) return null;
+  const want=end(hit[0]);
+  if(want&&mine!==want) return [`Tus palabras están bien, pero falta la puntuación: esta frase lleva ${PUNCT_ES[want]}.`,`Your words are right, but the punctuation is missing: this sentence needs ${want==='.'?'a period':want==='!'?'¡ and !':'¿ and ?'}.`];
+  return ['Tus palabras están bien. Revisa los signos: en español, ¿ y ¡ abren la frase, y ? y ! la cierran.','Your words are right. Check the marks: in Spanish, ¿ and ¡ open the sentence, ? and ! close it.'];
+ }
+ function joinTiles(a){ return a.reduce((acc,t)=>acc+(acc===''||/[¿¡]$/.test(acc)||/^[.,!?]/.test(t)?'':' ')+t,''); }
+ const promptHTML=(s,P)=>`<p class="prompt">${esc(fmt(s.prompt,P))}</p>${s.en?`<p class="en">${esc(fmt(s.en,P))}</p>`:''}`;
+
+ function run(s,ctx){
+  const act=ctx.act, P=ctx.P, fb=ctx.fb;
+  act.innerHTML='';
+  if(s.t!=='tiles') return false;
+  const built=[];
+  act.innerHTML=promptHTML(s,P)+`<p class="sentence built" aria-live="polite"><span class="muted">Toca las palabras en orden.</span></p><div class="tilebank"></div><div class="row2"><button class="btn" type="button" data-a="clear">Borrar</button><button class="btn primary check" type="button">Comprobar</button></div>`;
+  const bank=act.querySelector('.tilebank'), out=act.querySelector('.built');
+  const tiles=shuffle(s.tiles.map((t,i)=>({t:fmt(t,P),i})));
+  const render=()=>{
+   bank.innerHTML=''; tiles.forEach(o=>{ const b=document.createElement('button'); b.type='button'; b.className='tile'; b.textContent=o.t; b.disabled=built.includes(o);
+    b.addEventListener('click',()=>{ built.push(o); act.querySelector('.fb')?.remove(); render(); }); bank.appendChild(b); });
+   out.innerHTML=built.length?'':'<span class="muted">Toca las palabras en orden.</span>';
+   built.forEach((o,k)=>{ const b=document.createElement('button'); b.type='button'; b.className='tile on'; b.textContent=o.t; b.setAttribute('aria-label','Quitar '+o.t);
+    b.addEventListener('click',()=>{ built.splice(k,1); render(); }); out.appendChild(b); });
+  };
+  render();
+  act.querySelector('[data-a=clear]').addEventListener('click',()=>{ built.length=0; act.querySelector('.fb')?.remove(); render(); });
+  act.querySelector('.check').addEventListener('click',()=>{
+   const txt=joinTiles(built.map(o=>o.t)), answers=(s.answers||[s.answer]).map(a=>fmt(a,P));
+   const hit=answers.find(a=>normTxt(a)===normTxt(txt));
+   if(hit!==undefined){ act.querySelectorAll('button').forEach(b=>b.disabled=true); ctx.me(hit); ctx.onTilesOk&&ctx.onTilesOk(s,hit); fb('ok',s.okMsg||praise()); setTimeout(()=>ctx.done(hit),850); return; }
+   ctx.wrong(); const dg=s.diagnose&&s.diagnose(txt);
+   if(dg){ fb('err',dg); return; }
+   const pm=punctMsg(txt,answers);
+   if(pm){ fb('err',pm[0],pm[1]); return; }
+   const h=built.map(o=>o.t).find(t=>s.hints&&s.hints[t]);
+   fb('err',h?s.hints[h]:(built.length<(s.min||3)?'Tu frase no está completa.':(s.why||'Todavía no. Revisa el pronombre y el orden de las palabras.')),h?null:(built.length<(s.min||3)?'Your sentence is not complete.':s.whyEn));
+  });
+  return true;
+ }
+ return { run, shuffle, deaccent, normTxt, joinTiles, praise };
+})();
+/* ===== Game engine: map -> stops -> dialogue steps. Data comes from GAME, INTRO, STOPS, NPC, SCENES. ===== */
+(function(){
+const $=s=>document.querySelector(s);
+const SPEAK_ICON=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>`;
+let P=null, PR=null, stop=null, stepI=0, mistakes=0;
+const ALL=[Object.assign({id:'intro',name:GAME.introName||'Llegada',sub:'La misión',scene:'map'},INTRO)].concat(STOPS);
+const MAP_LABELS=GAME.mapLabels||'';
+
+function save(){ P.prog=P.prog||{}; P.prog[GAME.id]=PR; Store.set(P); }
+function starsFor(m){ return m<=1?3:m<=3?2:1; }
+function show(id){ ['scrCreate','scrMap','scrStop','scrEnd'].forEach(s=>$('#'+s).hidden=(s!==id)); window.scrollTo({top:0}); }
+function toast(t){ const el=$('#toast'); el.textContent=t; el.hidden=false; clearTimeout(toast._t); toast._t=setTimeout(()=>el.hidden=true,2600); }
+
+/* ---------- text with Mexican-Spanish glosses ---------- */
+function rich(s){
+ s=fmt(s,P);
+ return esc(s).replace(/\[\[([^|\]]+)\|([^|\]]+)\|([^\]]+)\]\]/g,(m,w,std,en)=>{
+  const key=w.toLowerCase();
+  return `<button type="button" class="qc" data-std="${std}" data-en="${en}">${w}</button>`;
+ });
+}
+function plain(s){ return fmt(s,P).replace(/\[\[([^|\]]+)\|[^\]]+\]\]/g,'$1'); }
+function updateCount(){ $('#carnetCount').textContent=PR.clues.length+Object.keys(PR.qc).length; }
+document.addEventListener('click',e=>{
+ const q=e.target.closest('.qc'), pop=$('#pop');
+ if(!q){ pop.hidden=true; return; }
+ const key=q.textContent.toLowerCase(); if(PR&&!PR.qc[key]){ PR.qc[key]=[q.textContent,q.dataset.std,q.dataset.en]; save(); updateCount(); }
+ pop.innerHTML=`<b>${esc(q.textContent)}</b> = ${esc(q.dataset.std)}<br><span style="opacity:.8">${esc(q.dataset.en)}</span>`;
+ pop.hidden=false; const r=q.getBoundingClientRect();
+ pop.style.left=Math.min(window.innerWidth-270,Math.max(8,r.left))+'px'; pop.style.top=(r.bottom+8)+'px';
+});
+
+/* ---------- voice: one Spanish voice only (Natural/Online, then Google; es-MX > es-US > es-419 > es-ES). Never an English voice. ---------- */
+let VOICE=null;
+function rankVoice(v){ const l=v.lang.replace('_','-'), n=v.name||'';
+ let r=/natural|online/i.test(n)?0:/google/i.test(n)?10:20;
+ r+=/^es-MX/i.test(l)?0:/^es-US/i.test(l)?1:/^es-419/i.test(l)?2:/^es-ES/i.test(l)?3:4; return r; }
+function pickVoice(){ if(!('speechSynthesis' in window)) return; const es=speechSynthesis.getVoices().filter(x=>/^es/i.test(x.lang));
+ VOICE=es.sort((a,b)=>rankVoice(a)-rankVoice(b))[0]||null; document.body.classList.toggle('no-tts',!VOICE); }
+if('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; } else document.body.classList.add('no-tts');
+function speak(text,who){
+ if(!('speechSynthesis' in window)) return;
+ pickVoice(); if(!VOICE) return;
+ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(plain(text));
+ u.lang=VOICE.lang; u.voice=VOICE; u.rate=.95; u.pitch=(NPC[who]&&NPC[who].pitch)||1;
+ speechSynthesis.speak(u);
+}
+
+/* ---------- creator ---------- */
+function ensureProfile(then){
+ P=Store.get();
+ if(P&&P.name){ then(); return; }
+ show('scrCreate'); mountCreator($('#scrCreate'),p=>{P=p; then();});
+}
+
+/* ---------- map ---------- */
+function renderMap(){
+ show('scrMap');
+ $('#mapSvg').innerHTML=sceneMap();
+ const nextI=PR.i;
+ const ov=$('#mapOverlay');
+ ov.innerHTML=MAP_LABELS
+  +STOPS.map((s,k)=>{ const i=k+1, [x,y]=MAP_PINS[s.id], st=i<nextI?'done':i===nextI?'next':'locked';
+   return `<button class="pin ${st}" style="left:${x/9.6}%;top:${y/5.4}%" data-i="${i}" ${st==='next'?'':'disabled'} aria-label="${s.name}${st==='done'?' (hecha)':''}"><span class="dot"><i>${st==='done'?'✓':i}</i></span><span class="lbl">${s.name}</span></button>`; }).join('');
+ ov.querySelectorAll('.pin.next').forEach(b=>b.addEventListener('click',()=>travel(+b.dataset.i)));
+ $('#mapLede').innerHTML=esc(fmt(GAME.lede,P))+(GAME.ledeEn?`<span class="en">${esc(fmt(GAME.ledeEn,P))}</span>`:'');
+ $('#mapSvg').setAttribute('aria-label',GAME.mapAria||'Mapa');
+ $('#missionList').innerHTML=STOPS.map((s,k)=>{const i=k+1, st=i<nextI?'done':i===nextI?'next':'';
+  return `<li class="${st}"><span class="n">${st==='done'?'✓':i}</span><span>${s.name}<small>${s.sub}</small></span><span class="st">${PR.stars[s.id]?'★'.repeat(PR.stars[s.id]):''}</span></li>`;}).join('');
+ const nx=STOPS[nextI-1];
+ $('#mapAction').innerHTML= nx?`<button class="btn accent" id="goNext" type="button">Ir a: ${nx.name}</button>`:'';
+ if(nx) $('#goNext').addEventListener('click',()=>travel(nextI));
+}
+function travel(i){ toast(ALL[i].toast||`Rumbo a: ${ALL[i].name}`); runStop(i); }
+
+/* ---------- stop ---------- */
+function runStop(i){
+ stop=ALL[i]; stepI=0; mistakes=0; PR.cur=i;
+ show('scrStop');
+ const svg=$('#stageSvg');
+ svg.ondrop=svg.onclick=svg.ondragover=null;
+ if(stop.page){ PR.comic=PR.comic||{}; PR.comic[stop.id]={placed:[null,null,null,null],bubbles:{}}; }
+ svg.innerHTML = stop.scene==='map' ? sceneMap() : stop.page ? comicSVG() : SCENES[stop.id](P);
+ svg.setAttribute('aria-label', stop.name);
+ const ov=$('#stageOverlay');
+ ov.innerHTML = stop.scene==='map' ? MAP_LABELS : '';
+ if(stop.sign){ const [l,t,w,h]=stop.signPos; ov.innerHTML+=`<div class="sign" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%">${esc(stop.sign)}</div>`; }
+ (stop.signs||[]).forEach(([txt,l,t,w,h,cls])=>{ ov.innerHTML+=`<div class="sign ${cls||''}" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%">${esc(txt)}</div>`; });
+ $('#stopName').textContent=stop.name; $('#stopSub').textContent=stop.sub; $('#stopStars').textContent='';
+ setNpc(stop.who);
+ $('#log').innerHTML=''; $('#act').innerHTML='';
+ step();
+}
+function setNpc(id){ const n=NPC[id]; $('#npcFace').innerHTML=faceSVG(n.look); $('#npcName').textContent=n.name; $('#npcRole').textContent=n.role; }
+function scrollLog(){ const l=$('#log'); l.scrollTop=l.scrollHeight; }
+function npcBubble(who,text,en){
+ const n=NPC[who]; const row=document.createElement('div'); row.className='row npc';
+ row.innerHTML=`<div class="mini">${faceSVG(n.look)}</div><div class="bubble"><span class="who">${esc(n.name)}</span>${rich(text)}<button class="say" type="button" aria-label="Escuchar">${SPEAK_ICON}</button>${en?`<span class="en">${esc(fmt(en,P))}</span>`:''}</div>`;
+ row.querySelector('.say').addEventListener('click',()=>speak(text,who));
+ $('#log').appendChild(row); scrollLog();
+ if($('#optVoice').checked) speak(text,who);
+}
+function meBubble(text){
+ const row=document.createElement('div'); row.className='row me';
+ row.innerHTML=`<div class="mini">${faceSVG(playerLook(P,GAME.playerExtra))}</div><div class="bubble">${esc(fmt(text,P))}</div>`;
+ $('#log').appendChild(row); scrollLog();
+}
+function contBtn(label,fn){
+ const b=document.createElement('button'); b.className='btn primary cont'; b.type='button'; b.textContent=label||'Continuar'; b.addEventListener('click',fn);
+ $('#act').innerHTML=''; $('#act').appendChild(b); b.focus({preventScroll:true});
+}
+function promptHTML(s){ return `<p class="prompt">${esc(fmt(s.prompt,P))}</p>${s.en?`<p class="en">${esc(fmt(s.en,P))}</p>`:''}`; }
+function feedback(kind,fr,en){ let fb=$('#act .fb'); if(!fb){ fb=document.createElement('div'); $('#act').appendChild(fb);} fb.className='fb '+kind; fb.innerHTML=esc(fmt(fr,P))+(en?`<span class="en">${esc(fmt(en,P))}</span>`:''); }
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; }
+const PRAISE=['¡Muy bien!','¡Excelente!','¡Perfecto!','¡Bien hecho!','¡Eso es!','¡Exacto!'];
+
+/* ---------- comic pages (Bruxelles): stage shows a 2x2 page; panels and bubbles fill in ---------- */
+const FRAMES=[[20,20],[490,20],[20,280],[490,280]], FW=450, FH=240;
+function comicState(){ PR.comic=PR.comic||{}; return PR.comic[stop.id]=PR.comic[stop.id]||{placed:[null,null,null,null],bubbles:{}}; }
+function wrapWords(t,n){ const w=String(t).split(' '), out=[]; let line=''; w.forEach(x=>{ if((line+' '+x).trim().length>n){ if(line) out.push(line); line=x; } else line=(line+' '+x).trim(); }); if(line) out.push(line); return out; }
+function bubbleSVG(b,txt,solved){
+ const fs=b.fs||16, lines=wrapWords(txt,b.chars||Math.round(b.w/(fs*.52))), h=lines.length*fs*1.18+16, tx=b.tail==='r'?b.x+b.w-30:b.x+30;
+ return `<g class="bub"><path d="M${b.x+12},${b.y} H${b.x+b.w-12} Q${b.x+b.w},${b.y} ${b.x+b.w},${b.y+12} V${b.y+h-12} Q${b.x+b.w},${b.y+h} ${b.x+b.w-12},${b.y+h} H${tx+10} L${tx+(b.tail==='r'?14:-6)},${b.y+h+18} L${tx-4},${b.y+h} H${b.x+12} Q${b.x},${b.y+h} ${b.x},${b.y+h-12} V${b.y+12} Q${b.x},${b.y} ${b.x+12},${b.y} Z" fill="#fff" stroke="#1F2433" stroke-width="2"/>
+ <text font-family="'Comic Neue','Comic Sans MS','Chalkboard SE',Inter,sans-serif" font-size="${fs}" font-weight="${solved?700:400}" fill="${solved?'#1F2433':'#9AA3AE'}">${lines.map((l,i)=>`<tspan x="${b.x+10}" y="${b.y+8+fs*(i+1)*1.1}">${esc(l)}</tspan>`).join('')}</text></g>`;
+}
+function panelSVG(p,withBubbles,cs,pi,caption){
+ let s=`<svg x="0" y="0" width="${FW}" height="${FH}" viewBox="0 0 ${FW} ${FH}" overflow="hidden">${PANEL_ART[p.art](P)}`;
+ if(withBubbles) (p.bubbles||[]).forEach((b,j)=>{ const solved=cs.bubbles[`${pi}-${j}`]; s+=bubbleSVG(b,solved?fmt((b.lead||'')+b.text,P):(b.lead?fmt(b.lead,P)+'…':'…'),solved); });
+ const cap=wrapWords(fmt(caption||p.caption||'',P),46); const ch=cap.length*17+10;
+ s+=`<rect x="0" y="0" width="${Math.min(FW,Math.max(...cap.map(l=>l.length))*8.2+20)}" height="${ch}" fill="#FFE98A" stroke="#1F2433" stroke-width="2"/><text font-family="Inter,Arial,sans-serif" font-size="14" font-weight="600" fill="#1F2433">${cap.map((l,i)=>`<tspan x="9" y="${19+i*17}">${esc(l)}</tspan>`).join('')}</text>`;
+ return s+'</svg>';
+}
+function comicSVG(pg,cs){
+ pg=pg||stop.page; cs=cs||comicState(); const arranged=!!cs.done;
+ let s=`<rect width="960" height="540" fill="#F4F1E8"/><rect width="960" height="540" fill="url(#bdDots)" opacity=".5"/>`;
+ FRAMES.forEach(([x,y],k)=>{ const id=cs.placed[k], p=id&&pg.panels.concat(pg.decoys||[]).find(q=>q.id===id);
+  s+=`<g transform="translate(${x} ${y})" data-frame="${k}"><rect x="4" y="5" width="${FW}" height="${FH}" fill="#1F2433" opacity=".25"/>`;
+  s+= p ? panelSVG(p,arranged,cs,k,pg.panels[k].caption) : `<rect width="${FW}" height="${FH}" fill="#FFFFFF"/><rect x="10" y="10" width="${FW-20}" height="${FH-20}" fill="none" stroke="#C3CCD6" stroke-width="2" stroke-dasharray="8 8"/><text x="${FW/2}" y="${FH/2+16}" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="48" font-weight="700" fill="#D5DCE3">${k+1}</text>`;
+  s+=`<rect width="${FW}" height="${FH}" fill="none" stroke="#1F2433" stroke-width="4"/></g>`; });
+ return s;
+}
+function renderComic(){ $('#stageSvg').innerHTML=comicSVG(); }
+function thumbSVG(p){ return `<svg viewBox="0 0 ${FW} ${FH}" aria-hidden="true"><svg width="${FW}" height="${FH}" viewBox="0 0 ${FW} ${FH}" overflow="hidden">${PANEL_ART[p.art](P)}</svg><rect width="${FW}" height="${FH}" fill="none" stroke="#1F2433" stroke-width="6"/></svg>`; }
+/* ---------- helpers for the newer step types ---------- */
+const DOCS=[];
+function docLink(){ return document.querySelector('#log .doc')?`<p class="doclink"><button type="button" class="linkbtn" onclick="document.querySelector('#log .doc:last-of-type')?.scrollIntoView({behavior:'smooth',block:'center'})">Releer el documento</button></p>`:''; }
+function next(){ stepI++; step(); }
+function wrong(){ mistakes++; }
+
+function step(){
+ const s=stop.steps[stepI];
+ if(!s){ finishStop(); return; }
+ const act=$('#act'); act.innerHTML='';
+ if(s.t==='npc'){
+  const who=s.who||stop.who; if(who!==stop.who||$('#npcName').textContent!==NPC[who].name) setNpc(who);
+  npcBubble(who,s.text,s.en); contBtn('Continuar',next);
+ }
+ else if(s.t==='card'){
+  const c=document.createElement('div'); c.className='culture';
+  c.innerHTML=`<span class="k">¿Sabías que…?</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p>${s.en?`<p class="en">${esc(s.en)}</p>`:''}`;
+  $('#log').appendChild(c); scrollLog(); contBtn('Continuar',next);
+ }
+ /* ----- shared learning steps (doc, plan, tiles, pack, number, letter): steps.js ----- */
+ else if(['doc','plan','tiles','pack','number','letter'].includes(s.t)){
+  PR.letter=PR.letter||{};
+  STEPS.run(s,{ act, P, store:PR.letter, save, toast, docLink, me:meBubble, fb:feedback, wrong, done:()=>next(),
+   log:el=>{ $('#log').appendChild(el); scrollLog(); if(el.classList.contains('doc')) DOCS.push(el.outerHTML); },
+   cont:contBtn,
+   onTilesOk:st=>{ if(st.bubble){ comicState().bubbles[st.bubble.join('-')]=1; save(); renderComic(); } } });
+ }
+ /* ----- animated finale (unlocked by the step before) ----- */
+ else if(s.t==='finale'){
+  const svg=$('#stageSvg'); const f=FINALES[s.scene]; svg.innerHTML=f.svg(P); $('#stageOverlay').innerHTML=s.sign?`<div class="sign" style="left:${s.signPos[0]}%;top:${s.signPos[1]}%;width:${s.signPos[2]}%;height:${s.signPos[3]}%">${esc(s.sign)}</div>`:'';
+  if(f.start) f.start(svg);
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(s.text) npcBubble(s.who||stop.who,s.text,s.en);
+  contBtn(s.btn||'Continuar',()=>{ if(f.stop) f.stop(); next(); });
+  if(f.download){ const d=document.createElement('button'); d.type='button'; d.className='btn accent'; d.textContent=s.downloadLabel||'Descargar'; d.style.marginRight='8px'; d.addEventListener('click',()=>f.download(P,PR)); $('#act').prepend(d); }
+ }
+ /* ----- comic: drag (or tap) each picture into the frame whose caption it shows ----- */
+ else if(s.t==='arrange'){
+  const cs=comicState(), pg=stop.page, all=shuffle(pg.panels.concat(pg.decoys||[])); let sel=null;
+  act.innerHTML=promptHTML(s)+`<ol class="caps">${pg.panels.map((p,k)=>`<li><span class="capn">${k+1}</span><span class="capt">${esc(fmt(p.caption,P))}</span><button type="button" class="slot capslot" data-k="${k}"></button></li>`).join('')}</ol><p class="muted">Arrastra cada dibujo a su viñeta (o toca un dibujo y luego una viñeta). ${pg.decoys&&pg.decoys.length?'¡Ojo! Sobra un dibujo.':''}</p><div class="thumbs"></div><div class="row2"><button class="btn primary check" type="button">Comprobar la página</button></div>`;
+  const thumbs=act.querySelector('.thumbs');
+  const placeAt=(id,k)=>{ const old=cs.placed.indexOf(id); if(old>-1) cs.placed[old]=null; cs.placed[k]=id; sel=null; act.querySelector('.fb')?.remove(); save(); render(); };
+  const render=()=>{
+   thumbs.innerHTML=''; all.forEach(p=>{ if(cs.placed.includes(p.id)) return; const b=document.createElement('button'); b.type='button'; b.className='thumb'+(sel===p.id?' sel':''); b.draggable=true; b.innerHTML=thumbSVG(p); b.setAttribute('aria-label','Dibujo: '+fmt(p.alt||p.caption,P)); b.setAttribute('aria-pressed',sel===p.id);
+    b.addEventListener('click',()=>{ sel=sel===p.id?null:p.id; render(); });
+    b.addEventListener('dragstart',e=>{ e.dataTransfer.setData('text/plain',p.id); sel=p.id; }); thumbs.appendChild(b); });
+   act.querySelectorAll('.capslot').forEach(b=>{ const k=+b.dataset.k, id=cs.placed[k], p=all.find(q=>q.id===id); b.classList.toggle('full',!!p); b.classList.toggle('ready',!p&&!!sel); b.innerHTML=p?thumbSVG(p):(sel?'Ponerlo aquí':'Viñeta vacía'); });
+   renderComic();
+  };
+  act.querySelectorAll('.capslot').forEach(b=>{ const k=+b.dataset.k;
+   b.addEventListener('click',()=>{ if(sel) placeAt(sel,k); else if(cs.placed[k]){ cs.placed[k]=null; save(); render(); } });
+   b.addEventListener('dragover',e=>e.preventDefault()); b.addEventListener('drop',e=>{ e.preventDefault(); placeAt(e.dataTransfer.getData('text/plain'),k); }); });
+  const svg=$('#stageSvg');
+  const frameAt=e=>{ const r=svg.getBoundingClientRect(), x=(e.clientX-r.left)*960/r.width, y=(e.clientY-r.top)*540/r.height; return FRAMES.findIndex(([fx,fy])=>x>=fx&&x<=fx+FW&&y>=fy&&y<=fy+FH); };
+  svg.ondragover=e=>e.preventDefault();
+  svg.ondrop=e=>{ e.preventDefault(); const k=frameAt(e); if(k>-1) placeAt(e.dataTransfer.getData('text/plain'),k); };
+  svg.onclick=e=>{ if(stop.page&&sel&&!cs.done){ const k=frameAt(e); if(k>-1) placeAt(sel,k); } };
+  render();
+  act.querySelector('.check').addEventListener('click',()=>{
+   if(cs.placed.some(x=>!x)){ feedback('err','Llena las cuatro viñetas antes de comprobar.','Fill all four frames first.'); return; }
+   const badK=cs.placed.map((id,k)=>id===pg.panels[k].id?-1:k).filter(k=>k>-1);
+   act.querySelectorAll('.capslot').forEach((b,k)=>b.classList.toggle('bad',badK.includes(k)));
+   if(badK.length){ wrong(); const k=badK[0], id=cs.placed[k], p=all.find(q=>q.id===id);
+    feedback('err',`Viñeta ${k+1}: ${p.decoy?p.why:(pg.panels[k].why||'Relee la leyenda: ¿quién hace qué?')}`+(badK.length>1?` (Hay ${badK.length-1} más para revisar.)`:''),p.decoy?p.whyEn:pg.panels[k].whyEn); return; }
+   cs.done=true; save(); svg.ondrop=svg.onclick=null; renderComic();
+   act.querySelectorAll('button').forEach(b=>b.disabled=true); feedback('ok',s.done||'¡Muy bien! La página está en orden.'); setTimeout(next,1100);
+  });
+ }
+ else if(s.t==='clue'){
+  if(!PR.clues.includes(s.text)) PR.clues.push(s.text); save(); updateCount();
+  toast('Nueva nota en tu libreta'); next();
+ }
+}
+function finishStop(){
+ const i=PR.cur, st=starsFor(mistakes);
+ if(stop.id!=='intro'){ PR.stars[stop.id]=Math.max(PR.stars[stop.id]||0,st); $('#stopStars').textContent='★'.repeat(st); }
+ if(PR.i<=i) PR.i=i+1; save();
+ const last=i===ALL.length-1;
+ contBtn(last?'Ver mi resumen':'Volver al mapa', ()=> last?endScreen():renderMap());
+ if(stop.id!=='intro') feedback('ok', `¡Página terminada! ${'★'.repeat(st)}${'☆'.repeat(3-st)}`);
+}
+
+/* ---------- end: summary (#summary feeds the end-of-session report in kit/report.js) ---------- */
+function endScreen(){
+ show('scrEnd');
+ const vals=STOPS.map(s=>PR.stars[s.id]||1), tot=vals.reduce((a,b)=>a+b,0), max=STOPS.length*3, avg=Math.round(tot/STOPS.length);
+ const perfect=STOPS.filter(s=>(PR.stars[s.id]||0)===3).length, nqc=Object.keys(PR.qc).length;
+ const badges=[['Ojo de editor','Every page scored 3 stars',perfect===STOPS.length],['Chilango honorario','Tapped all 5 Mexican words in the dialogue to learn them',nqc>=5],['Historieta publicada','Finished all four pages',true]];
+ $('#scrEnd .endart').innerHTML=`<svg viewBox="0 0 960 540" role="img" aria-label="Portada de tu historieta">${bdCover(P)}</svg>`;
+ const sum=$('#summary'); sum.innerHTML=`<p class="eyebrow">Resumen · Ciudad de México</p><h2>${esc(fmt('¡Felicidades, [nom]!',P))}</h2>
+  <p>${esc(fmt(GAME.endText,P))}</p><p class="en">${esc(fmt(GAME.endTextEn,P))}</p>
+  <div class="stats"><div class="stat"><span class="v">${tot} / ${max}</span><span class="k">Estrellas</span></div><div class="stat"><span class="v">${STOPS.length}</span><span class="k">Páginas</span></div><div class="stat"><span class="v">${nqc}</span><span class="k">Palabras mexicanas (de 5)</span></div></div>
+  <div class="mrows">${STOPS.map(s=>`<div class="mrow"><span>${esc(s.name)}</span><span>${'★'.repeat(PR.stars[s.id]||1)}${'☆'.repeat(3-(PR.stars[s.id]||1))}</span></div>`).join('')}</div>
+  <div class="badges">${badges.map(([n,t,on])=>`<span class="badge${on?'':' off'}" title="${esc(t)}">★ ${esc(n)}</span>`).join('')}</div>
+  <p class="outcomes">Grammar practised: direct object pronouns lo, la, los, las (gender and number) before a conjugated verb, attached to an infinitive (voy a leerla, hay que terminarla) or a gerund (están viéndola). Reading: captions with le/les (modelled). Culture: Mexican Spanish, tacos al pastor, murals, La familia Burrón, the Zócalo.</p>
+  <div class="endbtns"><button class="btn accent" id="dlExtra" type="button">${esc(GAME.endDownload.label)}</button><button class="btn" id="again" type="button" data-again>Jugar otra vez</button><a class="btn" href="../index.html#n20">← Los juegos</a></div>`;
+ sum.hidden=false;
+ $('#again').addEventListener('click',()=>{ sum.hidden=true; sum.innerHTML=''; PR={i:0,stars:{},clues:[],qc:PR.qc,cur:0}; save(); runStop(0); });
+ $('#dlExtra').addEventListener('click',()=>FINALES[GAME.endDownload.finale].download(P,PR));
+}
+
+/* ---------- carnet ---------- */
+function openCarnet(){
+ $('#clueList').innerHTML=PR.clues.length?PR.clues.map(c=>`<li>${esc(c)}</li>`).join(''):'<li style="list-style:none;color:var(--muted)">Todavía no hay notas.</li>';
+ const q=Object.values(PR.qc); $('#qcList').innerHTML=q.length?q.map(([w,s,e])=>`<dt>${esc(w)}</dt><dd>${esc(s)} · <i>${esc(e)}</i></dd>`).join(''):'<dd style="grid-column:1/-1">Todavía no hay palabras.</dd>';
+ $('#carnet').hidden=false; $('#closeCarnet').focus();
+}
+$('#btnCarnet').addEventListener('click',openCarnet);
+$('#closeCarnet').addEventListener('click',()=>{ $('#carnet').hidden=true; $('#btnCarnet').focus(); });
+$('#carnet').addEventListener('click',e=>{ if(e.target.id==='carnet') $('#carnet').hidden=true; });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ $('#carnet').hidden=true; $('#pop').hidden=true; } });
+$('#optEn').addEventListener('change',e=>{ document.body.classList.toggle('showEn',e.target.checked); try{localStorage.setItem('sgHistorieta.en',e.target.checked?'1':'0');}catch(_){} });
+$('#optVoice').addEventListener('change',e=>{ if(!e.target.checked&&'speechSynthesis' in window) speechSynthesis.cancel(); try{localStorage.setItem('sgHistorieta.voice',e.target.checked?'1':'0');}catch(_){} });
+try{ if(localStorage.getItem('sgHistorieta.en')==='1'){ $('#optEn').checked=true; document.body.classList.add('showEn'); } if(localStorage.getItem('sgHistorieta.voice')==='0') $('#optVoice').checked=false; }catch(_){}
+
+/* ---------- start ---------- */
+$('#eyebrow').textContent=GAME.eyebrow; $('#title').textContent=GAME.title;
+ensureProfile(()=>{
+ P.prog=P.prog||{}; PR=P.prog[GAME.id]||{i:0,stars:{},clues:[],qc:{},cur:0};
+ PR.qc=PR.qc||{}; PR.clues=PR.clues||[]; PR.stars=PR.stars||{};
+ updateCount();
+ if(PR.i===0) runStop(0);
+ else if(PR.i>=ALL.length) endScreen();
+ else renderMap();
+});
+window.__comic={page:(pg,cs)=>comicSVG(pg,cs),thumb:p=>thumbSVG(p)};
+window.__game={runStop,renderMap,endScreen,get state(){return {P,PR,stepI,stop:stop&&stop.id,step:stop&&stop.steps[stepI]};}};
+})();
+
+</script>
+<!-- sg-report -->
+<style>
+/* ---- end-of-session report (parts/report.css) ---- */
+.sgr { border: 1px solid rgba(255, 194, 122, .35); background: rgba(255, 194, 122, .06); border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
+.sgr h3 { margin: 0; }
+.sgr-help { margin: 0; color: var(--muted); font-size: 14px; }
+.sgr-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+.sgr-row label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.sgr-row label.grow { flex: 1 1 220px; }
+.sgr input, .sgr select, .sgr-verify input { font: inherit; font-size: 16px; color: var(--ink); background: rgba(0, 0, 0, .22); border: 1px solid var(--line); border-radius: 12px; min-height: 44px; padding: 0 12px; width: 100%; box-sizing: border-box; }
+.sgr select { width: auto; min-width: 110px; }
+.sgr input:focus, .sgr select:focus, .sgr-verify input:focus { outline: 2px solid var(--sun); outline-offset: 1px; }
+.sgr-code { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
+.sgr-code span { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.sgr-code b { font-family: var(--font-mono, ui-monospace, monospace); font-size: 22px; letter-spacing: .08em; color: var(--sun); word-break: break-all; }
+.sgr-code b.wait { font-family: var(--font-body); font-size: 15px; letter-spacing: 0; color: var(--muted); font-weight: 600; }
+.sgr-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.sgr-copybox { font: 13px/1.4 var(--font-mono, ui-monospace, monospace); color: var(--ink); background: rgba(0, 0, 0, .25); border: 1px solid var(--line); border-radius: 12px; padding: 10px; width: 100%; box-sizing: border-box; min-height: 120px; }
+.sgr-msg { margin: 0; font-size: 14px; color: var(--accent); min-height: 1em; }
+.sgr-msg:empty { display: none; }
+.sgr-verify { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; max-width: 640px; }
+.sgr-verify p { margin: 0; color: var(--muted); font-size: 14px; }
+.sgr-verify .vrow { display: flex; flex-wrap: wrap; gap: 8px; }
+.sgr-verify .vrow input { flex: 1 1 180px; width: auto; }
+.sgr-verify output { font-size: 14px; line-height: 1.5; }
+.sgr-verify output.ok { color: var(--ok, #7be3a1); }
+.sgr-verify output.bad { color: var(--err, #ff8a8a); }
+#sgrSheet { display: none; }
+
+@media print {
+  html.sgr-ready body > *:not(#sgrSheet) { display: none !important; }
+  html.sgr-ready, html.sgr-ready body { background: #fff !important; color: #111 !important; }
+  html.sgr-ready body::before, html.sgr-ready body::after { display: none !important; }
+  html.sgr-ready #sgrSheet { display: block !important; }
+  @page { margin: 14mm; }
+}
+#sgrSheet { font: 11pt/1.45 'Manrope', system-ui, sans-serif; color: #111; background: #fff; }
+#sgrSheet h1 { font: 800 18pt/1.2 'Unbounded', 'Manrope', sans-serif; margin: 0 0 2pt; }
+#sgrSheet h2 { font: 800 11pt/1.2 'Manrope', sans-serif; text-transform: uppercase; letter-spacing: .08em; color: #555; margin: 14pt 0 5pt; border-bottom: 1px solid #ccc; padding-bottom: 3pt; }
+#sgrSheet .sub { margin: 0; color: #444; }
+#sgrSheet .top { display: flex; justify-content: space-between; gap: 16pt; align-items: flex-start; border-bottom: 2px solid #111; padding-bottom: 8pt; }
+#sgrSheet .codebox { border: 2px solid #111; border-radius: 6pt; padding: 6pt 10pt; text-align: center; min-width: 150pt; }
+#sgrSheet .codebox small { display: block; font-size: 8pt; text-transform: uppercase; letter-spacing: .1em; color: #555; }
+#sgrSheet .codebox b { font: 700 15pt/1.3 ui-monospace, 'Courier New', monospace; letter-spacing: .06em; }
+#sgrSheet table.who { border-collapse: collapse; margin-top: 8pt; width: 100%; }
+#sgrSheet table.who td { padding: 2pt 10pt 2pt 0; vertical-align: top; }
+#sgrSheet table.who td:first-child { color: #555; width: 30%; }
+#sgrSheet .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6pt; }
+#sgrSheet .grid div { border: 1px solid #bbb; border-radius: 5pt; padding: 5pt 7pt; }
+#sgrSheet .grid b { display: block; font-size: 14pt; }
+#sgrSheet .grid span { font-size: 8.5pt; color: #444; }
+#sgrSheet ul.rows, #sgrSheet ul.bdg { list-style: none; padding: 0; margin: 0; }
+#sgrSheet ul.rows li { display: flex; justify-content: space-between; border-bottom: 1px dotted #bbb; padding: 2pt 0; }
+#sgrSheet ul.bdg li { padding: 1pt 0; }
+#sgrSheet ul.bdg li.off { color: #888; }
+#sgrSheet ol.tr { margin: 0; padding-left: 18pt; }
+#sgrSheet ol.tr li { margin: 1pt 0; break-inside: avoid; }
+#sgrSheet .outc { font-size: 9pt; color: #444; }
+#sgrSheet .foot { margin-top: 14pt; font-size: 8.5pt; color: #666; border-top: 1px solid #ccc; padding-top: 5pt; }
+
+</style>
+<script>
+/* ---- end-of-session report with a code (parts/report.js) ----
+   Self-contained: works in every game (kit builds and the older 10-3Y pages).
+   It watches #summary; when a game shows its summary, it reads the summary from the page
+   (stats, mission stars, badges, the student's lines, outcomes) and adds a report panel:
+   name + course, a 12-character code, Print and Copy-for-Teams buttons. A print-only sheet
+   (#sgrSheet) is what Ctrl+P / Imprimir prints. A code checker goes in "Para el profe".
+   The game id comes from <meta name="sg-game" content="N">. */
+(() => {
+  'use strict';
+  // id: [level of the game, title, scene label]
+  const GAMES = {
+    1: ['10-3Y', 'Primer encuentro con Lucía', 'Escena 1'],
+    2: ['10-3Y', 'Una tarde en Guadalajara', 'Escena 2'],
+    3: ['10-3Y', 'Una tarde en Guadalajara 3D', 'Escena 2 (3D)'],
+    4: ['10-3Y', '¿Quién se comió el pastel?', 'Escena 3'],
+    5: ['10-3Y', 'Los quehaceres', 'Escena 4'],
+    6: ['10-3Y', 'La maleta', 'Escena 5'],
+    7: ['10-3Y', 'El primer día de clases', 'Escena 6'],
+    8: ['10-3Y', 'La fiesta de Lucía', 'Escena 7'],
+    9: ['10-3Y', 'El taller de alebrijes', 'Escena 8'],
+    21: ['20-3Y', 'Otra vez tarde', 'Escena 1 · Bogotá'],
+    22: ['20-3Y', '¿Quedamos?', 'Escena 2 · San Juan'],
+    23: ['20-3Y', 'El mercado', 'Escena 3 · Oaxaca'],
+    24: ['20-3Y', '¿Moda o no moda?', 'Escena 4 · Madrid'],
+    25: ['20-3Y', '¡Gol!', 'Escena 5 · Buenos Aires'],
+    26: ['20-3Y', 'La farmacia de guardia', 'Escena 6 · Puerto Viejo'],
+    27: ['20-3Y', 'Conexión perdida', 'Escena 7 · Lima'],
+    28: ['20-3Y', 'Mismo idioma, otro mundo', 'Escena 8 · Lethbridge'],
+    29: ['20-3Y', 'Las siete ciudades de oro', 'Final · Cíbola'],
+    30: ['20-3Y', 'La historieta del verano', 'Extra · Ciudad de México'],
+    31: ['30-3Y', 'Noche de leyendas', 'Juego 1 · Antigua Guatemala'],
+    32: ['30-3Y', 'Cuando era pequeño', 'Juego 2 · Montevideo'],
+    33: ['30-3Y', '¡Fallas!', 'Juego 3 · Valencia'],
+    34: ['30-3Y', 'Radio Habana', 'Juego 4 · La Habana'],
+    35: ['30-3Y', 'Se me rompió', 'Juego 5 · Medellín'],
+    36: ['30-3Y', 'Se busca', 'Juego 6 · Barcelona'],
+    37: ['30-3Y', 'El examen de manejo', 'Juego 7 · Santiago de Chile'],
+    38: ['30-3Y', 'Voluntarios', 'Juego 8 · Islas Galápagos']
+  };
+  const LEVELS = ['10-3Y', '20-3Y', '30-3Y'];
+  const B32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ'; // Crockford base 32 (no I, L, O, U)
+  const SALT = 'atardecer|lethbridge|espanol';
+  const EPOCH = Date.UTC(2026, 0, 1);
+  const meta = document.querySelector('meta[name="sg-game"]');
+  const GID = meta ? (parseInt(meta.content, 10) || 0) : 0;
+  const GAME = GAMES[GID] || [document.title.includes('30-3Y') ? '30-3Y' : document.title.includes('20-3Y') ? '20-3Y' : '10-3Y', document.title, ''];
+
+  const store = {
+    get(k) { try { return window.localStorage.getItem('sgr.' + k) || ''; } catch (e) { return ''; } },
+    set(k, v) { try { window.localStorage.setItem('sgr.' + k, v); } catch (e) { /* private mode */ } }
+  };
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const normName = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9ñ ]+/g, ' ').replace(/\s+/g, ' ').trim();
+
+  /* ---- code: 48 bits of facts, masked with the name, plus a 12-bit check ---- */
+  function fnv(str) { // FNV-1a 32-bit
+    let h = 0x811c9dc5;
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+    return h >>> 0;
+  }
+  const mask48 = name => (BigInt(fnv(SALT + '#a#' + name)) << 16n) ^ BigInt(fnv('#b#' + name + SALT) & 0xffff);
+  // scramble the 48 bits (invertible: odd multipliers mod 2^48 and xor-shifts) so nearby facts give unlike codes
+  const M48 = (1n << 48n) - 1n, K1 = 0x9E3779B97F4An | 1n, K2 = 0xC2B2AE3D27D5n | 1n;
+  const inv = k => { let x = 1n; for (let i = 0; i < 6; i++) x = (x * (2n - k * x)) & M48; return x; }; // Newton: inverse mod 2^48
+  const I1 = inv(K1), I2 = inv(K2);
+  const mix = v => { v = (v * K1) & M48; v ^= v >> 24n; v = (v * K2) & M48; v ^= v >> 24n; return v; };
+  const unmix = v => { v ^= v >> 24n; v = (v * I2) & M48; v ^= v >> 24n; v = (v * I1) & M48; return v; };
+  const clamp = (v, max) => Math.max(0, Math.min(max, Math.round(Number(v) || 0)));
+  const FIELDS = [['gid', 6], ['level', 2], ['stars', 6], ['maxStars', 6], ['badges', 4], ['maxBadges', 4], ['mins', 8], ['day', 12]];
+
+  function encode(f, name) {
+    const n = normName(name);
+    if (!n) return '';
+    let v = 0n;
+    for (const [k, bits] of FIELDS) v = (v << BigInt(bits)) | BigInt(clamp(f[k], (1 << bits) - 1));
+    const check = fnv(n + '|' + v.toString(36) + '|' + SALT) & 0xfff;
+    const all = (mix(v ^ mask48(n)) << 12n) | BigInt(check);
+    let s = '';
+    for (let i = 11; i >= 0; i--) s += B32[Number((all >> BigInt(i * 5)) & 31n)];
+    return s.slice(0, 4) + '-' + s.slice(4, 8) + '-' + s.slice(8);
+  }
+
+  function decode(code, name) {
+    const n = normName(name);
+    const clean = String(code || '').toUpperCase().replace(/[\s-]/g, '').replace(/O/g, '0').replace(/[IL]/g, '1');
+    if (!n || clean.length !== 12 || /[^0-9A-HJKMNP-TV-Z]/.test(clean)) return null;
+    let all = 0n;
+    for (const c of clean) all = (all << 5n) | BigInt(B32.indexOf(c));
+    const check = Number(all & 0xfffn);
+    const v = unmix(all >> 12n) ^ mask48(n);
+    if ((fnv(n + '|' + v.toString(36) + '|' + SALT) & 0xfff) !== check) return null;
+    const f = {}; let rest = v;
+    for (const [k, bits] of [...FIELDS].reverse()) { f[k] = Number(rest & BigInt((1 << bits) - 1)); rest >>= BigInt(bits); }
+    if (!GAMES[f.gid] || f.level > 2) return null;
+    return f;
+  }
+  const dayNum = d => Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - EPOCH) / 864e5);
+  const dayDate = n => new Date(EPOCH + n * 864e5);
+  const fmtDay = d => d.toLocaleDateString('es-CA', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+  /* ---- read the game's own summary ---- */
+  function scrape(sum) {
+    const mine = el => !el.closest('.sgr');
+    const txt = el => (el ? el.textContent.replace(/\s+/g, ' ').trim() : '');
+    const stats = [...sum.querySelectorAll('.stat')].filter(mine).map(s => [txt(s.querySelector('.v')), txt(s.querySelector('.k'))]);
+    const rows = [...sum.querySelectorAll('.mrow')].filter(mine).map(r => {
+      const sp = r.querySelectorAll('span'), st = sp.length ? sp[sp.length - 1].textContent : '';
+      return [txt(sp[0]), (st.match(/★/g) || []).length, (st.match(/[★☆]/g) || []).length];
+    });
+    const badges = [...sum.querySelectorAll('.badge')].filter(mine).map(b => [txt(b).replace(/^★\s*/, ''), b.getAttribute('title') || '', !b.classList.contains('off')]);
+    const ol = [...sum.querySelectorAll('ol')].filter(mine)[0];
+    let listTitle = '';
+    if (ol) { const h = ol.parentElement && ol.parentElement.querySelector('h3'); listTitle = txt(h) || 'Lo que escribiste'; }
+    const list = ol ? [...ol.children].map(li => txt(li)).filter(Boolean) : [];
+    let stars = rows.reduce((a, r) => a + r[1], 0), maxStars = rows.reduce((a, r) => a + r[2], 0);
+    if (!rows.length) {
+      const st = stats.find(([v, k]) => /star|estrell/i.test(k) && /^\d+\s*\/\s*\d+$/.test(v));
+      if (st) [stars, maxStars] = st[0].split('/').map(x => parseInt(x, 10));
+    }
+    return {
+      eyebrow: txt(sum.querySelector('.eyebrow')), heading: txt(sum.querySelector('h2')),
+      stats, rows, badges, listTitle, list,
+      outcomes: txt(sum.querySelector('.outcomes')).replace(/\s*In the (site version|next build) this becomes the printable report with a save code\.?/i, ''),
+      stars, maxStars, nBadges: badges.filter(b => b[2]).length, maxBadges: badges.length
+    };
+  }
+
+  /* ---- state for the current summary ---- */
+  let t0 = Date.now(), cur = null, sheet = null;
+
+  function fields() {
+    const lvl = LEVELS.indexOf($v('sgrLevel')), now = cur.at;
+    return { gid: GID, level: lvl < 0 ? LEVELS.indexOf(GAME[0]) : lvl, stars: cur.d.stars, maxStars: cur.d.maxStars, badges: cur.d.nBadges, maxBadges: cur.d.maxBadges, mins: cur.mins, day: dayNum(now) };
+  }
+  function $v(id) { const el = document.getElementById(id); return el ? el.value : ''; }
+  function currentCode() { return cur ? encode(fields(), $v('sgrName')) : ''; }
+
+  function refresh() {
+    if (!cur) return;
+    const name = $v('sgrName').trim(), code = currentCode();
+    const b = document.getElementById('sgrCode');
+    if (b) { b.textContent = code || 'Write your name to get your code'; b.classList.toggle('wait', !code); }
+    renderSheet(name, code);
+  }
+
+  function renderSheet(name, code) {
+    if (!sheet) { sheet = document.createElement('div'); sheet.id = 'sgrSheet'; document.body.appendChild(sheet); }
+    const d = cur.d, at = cur.at, lvl = $v('sgrLevel') || GAME[0];
+    const when = at.toLocaleDateString('es-CA', { day: 'numeric', month: 'long', year: 'numeric' }) + ', ' + at.toLocaleTimeString('es-CA', { hour: '2-digit', minute: '2-digit' });
+    sheet.innerHTML = `
+      <div class="top">
+        <div><p class="sub">Español ${esc(GAME[0])} · ${esc(GAME[2] || d.eyebrow)} · Informe de la sesión</p><h1>${esc(GAME[1])}</h1>
+          <table class="who">
+            <tr><td>Nombre</td><td><b>${name ? esc(name) : '______________________'}</b></td></tr>
+            <tr><td>Curso</td><td>Español ${esc(lvl)}</td></tr>
+            <tr><td>Fecha</td><td>${esc(when)}</td></tr>
+            <tr><td>Tiempo de juego</td><td>${cur.mins} min</td></tr>
+            ${d.maxStars ? `<tr><td>Estrellas</td><td>${d.stars} / ${d.maxStars}</td></tr>` : ''}
+            ${d.maxBadges ? `<tr><td>Logros</td><td>${d.nBadges} / ${d.maxBadges}</td></tr>` : ''}
+          </table></div>
+        <div class="codebox"><small>Código</small><b>${code ? esc(code) : '—'}</b></div>
+      </div>
+      ${d.stats.length ? `<h2>Resumen</h2><div class="grid">${d.stats.map(([v, k]) => `<div><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join('')}</div>` : ''}
+      ${d.rows.length ? `<h2>Misiones</h2><ul class="rows">${d.rows.map(([l, s, m]) => `<li><span>${esc(l)}</span><span>${'★'.repeat(s)}${'☆'.repeat(Math.max(0, m - s))}</span></li>`).join('')}</ul>` : ''}
+      ${d.badges.length ? `<h2>Logros</h2><ul class="bdg">${d.badges.map(([n, t, on]) => `<li class="${on ? '' : 'off'}">${on ? '★' : '☆'} ${esc(n)}${t ? ` — ${esc(t)}` : ''}</li>`).join('')}</ul>` : ''}
+      ${d.list.length ? `<h2>${esc(d.listTitle)}</h2><ol class="tr">${d.list.map(t => `<li>${esc(t)}</li>`).join('')}</ol>` : ''}
+      ${d.outcomes ? `<h2>Para el profe</h2><p class="outc">${esc(d.outcomes)}</p>` : ''}
+      <p class="foot">${esc(d.heading)} · The code holds the game, course, date, stars, badges and minutes, tied to the name above. To check it: open any game, then “Para el profe” → “Check a report code”.</p>`;
+  }
+
+  function teamsText() {
+    const d = cur.d, name = $v('sgrName').trim(), lvl = $v('sgrLevel') || GAME[0];
+    const at = cur.at, date = at.getFullYear() + '-' + String(at.getMonth() + 1).padStart(2, '0') + '-' + String(at.getDate()).padStart(2, '0');
+    const parts = [];
+    if (d.maxStars) parts.push(`Estrellas: ${d.stars}/${d.maxStars}`);
+    if (d.maxBadges) parts.push(`Logros: ${d.nBadges}/${d.maxBadges}`);
+    parts.push(`${cur.mins} min`);
+    return [`Informe · Español ${GAME[0]} · ${GAME[1]}`, `Nombre: ${name} (Español ${lvl})`, `Fecha: ${date}`, parts.join(' · '), `Código: ${currentCode()}`].join('\n');
+  }
+
+  function msg(t) { const m = document.querySelector('.sgr-msg'); if (m) m.textContent = t; }
+  function needName() {
+    if (currentCode()) return false;
+    msg('Escribe tu nombre primero. (Write your name first.)');
+    const n = document.getElementById('sgrName'); if (n) n.focus();
+    return true;
+  }
+
+  function doPrint() {
+    if (needName()) return;
+    refresh(); msg('');
+    try { window.print(); } catch (e) { /* blocked in some frames */ }
+    msg('If the print window didn’t open, press Ctrl+P (⌘P on a Mac): the page prints as your report.');
+  }
+
+  function doCopy() {
+    if (needName()) return;
+    const text = teamsText(), box = document.querySelector('.sgr-copybox');
+    const showBox = () => { if (box) { box.hidden = false; box.value = text; box.focus(); box.select(); } };
+    const done = () => msg('Copiado. Paste it into Teams (Ctrl+V).');
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, () => { showBox(); msg('Press Ctrl+C to copy the text above, then paste it into Teams.'); });
+        return;
+      }
+    } catch (e) { /* fall through */ }
+    showBox();
+    let ok = false; try { ok = document.execCommand && document.execCommand('copy'); } catch (e) { ok = false; }
+    msg(ok ? 'Copiado. Paste it into Teams (Ctrl+V).' : 'Press Ctrl+C to copy the text above, then paste it into Teams.');
+  }
+
+  function attach(sum) {
+    if (sum.querySelector('.sgr')) return;
+    const d = scrape(sum);
+    const oc = sum.querySelector('.outcomes'); if (oc) oc.textContent = d.outcomes;
+    cur = { d, at: new Date(), mins: Math.max(1, Math.min(255, Math.round((Date.now() - t0) / 60000))) };
+    const box = document.createElement('div');
+    box.className = 'sgr';
+    const lvlSaved = store.get('level'), lvl = LEVELS.includes(lvlSaved) && LEVELS.indexOf(lvlSaved) >= LEVELS.indexOf(GAME[0]) ? lvlSaved : GAME[0];
+    box.innerHTML = `
+      <h3 class="lbl">Informe de la sesión</h3>
+      <p class="sgr-help">Write your name and course, then print this report or copy it for Teams.</p>
+      <div class="sgr-row">
+        <label class="grow">Nombre <input type="text" id="sgrName" autocomplete="name" spellcheck="false" maxlength="60" placeholder="Nombre y apellido"></label>
+        <label>Curso <select id="sgrLevel">${LEVELS.map(l => `<option${l === lvl ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
+      </div>
+      <div class="sgr-code"><span>Código</span><b id="sgrCode" class="wait"></b></div>
+      <div class="sgr-btns"><button class="btn primary" type="button" data-sgr-print>Imprimir informe</button><button class="btn ghost" type="button" data-sgr-copy>Copiar para Teams</button></div>
+      <textarea class="sgr-copybox" readonly hidden aria-label="Report text for Teams"></textarea>
+      <p class="sgr-msg" aria-live="polite"></p>`;
+    const again = [...sum.children].find(c => c.querySelector && c.querySelector('[data-again], #again'));
+    sum.insertBefore(box, again || null);
+    const nameEl = box.querySelector('#sgrName');
+    nameEl.value = store.get('name');
+    nameEl.addEventListener('input', () => { store.set('name', nameEl.value); msg(''); refresh(); });
+    box.querySelector('#sgrLevel').addEventListener('change', e => { store.set('level', e.target.value); refresh(); });
+    box.querySelector('[data-sgr-print]').addEventListener('click', doPrint);
+    box.querySelector('[data-sgr-copy]').addEventListener('click', doCopy);
+    document.documentElement.classList.add('sgr-ready');
+    refresh();
+  }
+
+  function detach() {
+    cur = null; t0 = Date.now();
+    document.documentElement.classList.remove('sgr-ready');
+    if (sheet) sheet.innerHTML = '';
+  }
+
+  /* ---- teacher's code checker ---- */
+  function addVerifier() {
+    const det = document.querySelector('details.teacher');
+    if (!det || det.querySelector('.sgr-verify')) return;
+    const v = document.createElement('div');
+    v.className = 'sgr-verify';
+    v.innerHTML = `<b>Check a report code</b>
+      <p>Type the student’s name as it appears on the report, and the code. Codes from any game in the set work here.</p>
+      <div class="vrow"><input type="text" placeholder="Nombre" aria-label="Student name" spellcheck="false"><input type="text" placeholder="XXXX-XXXX-XXXX" aria-label="Report code" spellcheck="false" maxlength="16"><button class="btn ghost small" type="button">Comprobar</button></div>
+      <output aria-live="polite"></output>`;
+    det.appendChild(v);
+    const [nIn, cIn] = v.querySelectorAll('input'), out = v.querySelector('output');
+    const check = () => {
+      const f = decode(cIn.value, nIn.value);
+      if (!nIn.value.trim() || !cIn.value.trim()) { out.className = ''; out.textContent = ''; return; }
+      if (!f) { out.className = 'bad'; out.textContent = '✗ This code doesn’t match that name. Check the spelling of the name and the code.'; return; }
+      const g = GAMES[f.gid];
+      out.className = 'ok';
+      out.textContent = `✓ Valid · ${g[1]} (${g[0]} · ${g[2]}) · played as ${LEVELS[f.level]} · ${fmtDay(dayDate(f.day))} · `
+        + (f.maxStars ? `${f.stars}/${f.maxStars} stars · ` : '') + (f.maxBadges ? `${f.badges}/${f.maxBadges} badges · ` : '') + `${f.mins} min`;
+    };
+    v.querySelector('button').addEventListener('click', check);
+    cIn.addEventListener('keydown', e => { if (e.key === 'Enter') check(); });
+  }
+
+  function watch() {
+    addVerifier();
+    const sum = document.getElementById('summary');
+    if (!sum) return;
+    const look = () => {
+      const shown = !sum.hidden && sum.children.length > 0;
+      if (shown && !sum.querySelector('.sgr')) attach(sum);
+      else if (!shown && cur) detach();
+    };
+    new MutationObserver(look).observe(sum, { attributes: true, attributeFilter: ['hidden'], childList: true });
+    look();
+  }
+
+  window.__report = { encode, decode, scrape, normName, GAMES, gid: GID, code: currentCode, teamsText: () => (cur ? teamsText() : '') };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
+})();
+
+</script>
+<!-- /sg-report -->
+</body></html>
