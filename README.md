@@ -51,6 +51,7 @@ Interactive Spanish games for the Alberta Spanish classes (10-3Y, 20-3Y, 30-3Y).
 | Se busca (Barcelona, phone app) | `30-3y/se-busca.html` | GitHub Pages only |
 | El examen de manejo (Santiago de Chile, 3D) | `30-3y/el-examen-de-manejo.html` | GitHub Pages only |
 | Voluntarios (Galápagos, 2D) | `30-3y/voluntarios.html` | GitHub Pages only |
+| Como en casa (extra; Cartagena + San Basilio de Palenque; ported from the French site; source in `kit/30-3y/como-en-casa`, report id 40) | `30-3y/como-en-casa.html` | GitHub Pages only |
 
 ## Rebuilding
 

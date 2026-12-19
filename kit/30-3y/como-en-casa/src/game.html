@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>/*TITLE*/</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap">
+<style>
+/*BASE_CSS*/
+/*GAME_CSS*/
+/*THEME_CSS*/
+</style></head><body>
+<!--DEFS-->
+<div class="band" aria-hidden="true"><svg viewBox="0 0 1200 90" preserveAspectRatio="xMidYMax slice"><!--BAND--></svg></div>
+<div class="wrap">
+ <header class="top">
+  <div><p class="eyebrow" id="eyebrow"></p><h1 id="title"></h1></div>
+  <div class="toolbar">
+   <a class="pill" href="../index.html#n30">← Los juegos</a>
+   <label class="pill"><input type="checkbox" id="optText"> Mostrar texto</label>
+   <label class="pill"><input type="checkbox" id="optEn"> English help</label>
+   <label class="pill voicepill"><input type="checkbox" id="optVoice" checked> Voz</label>
+   <button class="pill" id="btnCarnet" type="button">Mi libreta <span class="count" id="carnetCount">0</span></button>
+  </div>
+ </header>
+ <section id="scrCreate" hidden></section>
+ <section id="scrMap" hidden>
+  <div class="mapgrid">
+   <div class="card stage"><div class="stagebox"><svg viewBox="0 0 960 540" id="mapSvg" role="img" aria-label="Mapa"></svg><div class="overlay" id="mapOverlay"></div></div></div>
+   <div class="card missions"><h2>Tu misión</h2><p class="mlede" id="mapLede"></p><ol id="missionList"></ol><div id="mapAction"></div></div>
+  </div>
+ </section>
+ <section id="scrStop" hidden>
+  <div class="game">
+   <div class="card stage"><div class="stagebox"><svg viewBox="0 0 960 540" id="stageSvg" role="img"></svg><div class="overlay" id="stageOverlay"></div></div>
+    <div class="stagecap"><b id="stopName"></b><span id="stopSub"></span><span class="stars" id="stopStars"></span></div></div>
+   <div class="card chat">
+    <div class="chathead"><div class="face" id="npcFace"></div><div><b id="npcName"></b><span id="npcRole"></span></div></div>
+    <div class="log" id="log" aria-live="polite"></div>
+    <div class="act" id="act"></div>
+   </div>
+  </div>
+ </section>
+ <section id="scrEnd" hidden><div class="card endcard"><div class="endart"></div><div id="summary" hidden></div></div></section>
+ <details class="teacher">
+  <summary>Para el profe: how this game works</summary>
+  <ul>
+   <li><b>The story:</b> the student spends a week with a host family, the Palacios, in Getsemaní (Cartagena). Before Friday's big dinner they find a gift for each person: a mochila wayuu for Yolanda (Bazurto market), coffee for Grandma Carmen, a drum from San Basilio de Palenque for Wilson, a bracelet for Vale and a national-team jersey for Samuel. Then they give the gifts, retell the week and write a toast.</li>
+   <li><b>Audio first (30-3Y):</b> what people say is spoken and hidden by default; students read the answer choices and the culture cards. <i>Mostrar texto</i> (top bar) shows the lines, and the end-of-session report says so. Text turns on by itself if the computer has no Spanish voice. <code>?texto=1</code> turns it on for students who need it.</li>
+   <li><b>Grammar checked:</b> possessive adjectives (<i>mi, tu, su, nuestro</i>) vs. the long forms and pronouns (<i>es mía, la tuya, el mío</i>), with feedback on agreement and on short vs. long form; <i>su</i> for usted; comparatives (<i>más … que, tan … como, tanto como</i>), irregular forms (<i>mejor, peor, mayor, menor</i>; not <i>más mayor, más mejor</i>), superlatives with <i>de</i> (<i>la más cara de las tres</i>), <i>que yo</i> (not <i>que mí</i>), <i>tan</i> vs. <i>tanto</i>, and <i>ustedes</i> (not <i>vosotros</i>) in Colombia. The final toast is free writing, checked for a comparative or superlative, a possessive and about 30 words.</li>
+   <li><b>Relationships:</b> a host family, getting along, respect for elders, tú with Vale and Samuel and usted with the adults.</li>
+   <li><b>Culture:</b> costeño Spanish with tap-to-see glosses (<i>¿qué más?, ¡ajá!, mi llave, ¡eche!</i>), the walled city (UNESCO, 1984), the Wayuu and their mochilas, bargaining, San Basilio de Palenque (free town recognized in 1713; UNESCO 2005; the Palenquero language) and Benkos Biohó, champeta and the tambor alegre, la Selección and Luis Díaz, arroz con coco, patacones and the palenqueras.</li>
+   <li><b>Stars and report:</b> each stop earns 1 to 3 stars from the number of mistakes. The summary ends with the end-of-session report and its code.</li>
+   <li><b>Where it comes from:</b> ported from the French 20-3Y stop <i>La teranga</i> (Dakar) and moved to Cartagena, whose history (a main slave-trade port, and Palenque) parallels Gorée.</li>
+  </ul>
+ </details>
+</div>
+<div class="drawer" id="carnet" hidden role="dialog" aria-modal="true" aria-labelledby="carnetTitle">
+ <div class="drawer-in card">
+  <div class="drawer-head"><h2 id="carnetTitle">Mi libreta</h2><button class="btn" id="closeCarnet" type="button">Cerrar</button></div>
+  <h3>Notas</h3><ol id="clueList" class="clues"></ol>
+  <h3>Palabras costeñas</h3><p class="note">Toca una palabra subrayada en la conversación para ver qué quiere decir. (Tap an underlined word to see what it means.)</p><dl id="qcList" class="qclist"></dl>
+ </div>
+</div>
+<div class="pop" id="pop" hidden role="tooltip"></div>
+<div class="toast" id="toast" hidden></div>
+<div id="printArea"></div>
+<script>
+/*ART*/
+/*PROFILE*/
+/*SCENES*/
+/*DATA*/
+/*ENGINE*/
+</script>
+</body></html>

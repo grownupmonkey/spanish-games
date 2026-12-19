@@ -1,0 +1,1798 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Como en casa · Español 30-3Y</title>
+<meta name="sg-game" content="40">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap">
+<style>
+:root{
+ color-scheme:light;
+ --page:#E8EDF1;--paper:#FFFFFF;--ink:#1F2433;--muted:#5A6172;--line:#DDE3EA;--soft:#F2F5F8;
+ --accent:#9B2F2F;--accent-deep:#6E1F1F;--teal:#2C5E67;--teal-deep:#1B3E45;--gold:#C9952F;--gold-soft:#F6E7C4;
+ --ok-bg:#E1F2EA;--ok-fg:#1D6247;--err-bg:#FBE6E3;--err-fg:#8E2A22;--info-bg:#E6EEF5;--info-fg:#244B6B;
+ --font-display:"Fraunces",Georgia,"Times New Roman",serif;
+ --font-body:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+ --radius:14px;--shadow:0 1px 2px rgba(20,24,40,.08),0 8px 24px rgba(20,24,40,.08);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--page);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-left)) 48px}
+.eyebrow{margin:0 0 4px;font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+h1{margin:0;font-family:var(--font-display);font-weight:700;font-size:clamp(28px,4.4vw,44px);line-height:1.05}
+h2{margin:0 0 10px;font-family:var(--font-display);font-weight:600;font-size:22px;line-height:1.2}
+.card{background:var(--paper);border-radius:var(--radius);box-shadow:var(--shadow)}
+.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--paper);font-weight:600;font-size:15px;transition:background .15s,transform .05s}
+.btn:hover{background:var(--soft)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.accent,.btn.primary{color:#fff}
+.btn.primary:hover{background:var(--teal-deep)}
+.btn.accent{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.accent:hover{background:var(--accent-deep)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:14px;font-weight:600}
+.pill input{accent-color:var(--teal);width:16px;height:16px;margin:0}
+.svgdefs{position:absolute;width:0;height:0;overflow:hidden}
+
+/* character creator */
+.creator{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:24px;padding:22px;align-items:start}
+@media (max-width:720px){.creator{grid-template-columns:1fr}}
+.creator .preview{background:linear-gradient(#AFC0D3,#E8D5C2 70%,#F4F6F8 70%);border-radius:12px;overflow:hidden}
+.creator .preview svg{display:block;width:100%;height:auto}
+.field{margin:0 0 16px;border:0;padding:0}
+.field legend,.field label.lab{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.field input[type=text]{width:100%;max-width:340px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;font-size:17px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choices label{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-weight:600;font-size:15px;cursor:pointer;background:var(--paper)}
+.choices input{position:absolute;opacity:0;pointer-events:none}
+.choices label:has(input:checked){border-color:var(--teal);background:#E5F0F1;color:var(--teal-deep);box-shadow:inset 0 0 0 1px var(--teal)}
+.choices label:has(input:focus-visible){outline:3px solid var(--teal);outline-offset:2px}
+.swatch{width:40px;height:40px;padding:0!important;justify-content:center}
+.swatch span{width:28px;height:28px;border-radius:50%;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.note{font-size:13px;color:var(--muted);margin:6px 0 0}
+
+header.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:18px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px}
+a.pill{text-decoration:none;color:inherit}
+.pill .count{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--gold-soft);color:#6B4A0E;font-size:12px}
+.game{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:start}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:900px){.game,.mapgrid{grid-template-columns:1fr}}
+.stage{overflow:hidden}
+.stagebox{position:relative;container-type:inline-size}
+.stagebox svg{display:block;width:100%;height:auto}
+.overlay{position:absolute;inset:0;pointer-events:none}
+.overlay>*{pointer-events:auto}
+.sign{position:absolute;display:grid;place-items:center;font-family:var(--font-display);font-weight:600;color:#E9C77B;font-size:1.85cqw;letter-spacing:.03em;white-space:nowrap;pointer-events:none}
+.stagecap{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;padding:10px 16px 14px;color:var(--muted);font-size:14px;font-weight:600}
+.stagecap b{font-family:var(--font-display);font-size:19px;color:var(--ink)}
+.stars{margin-left:auto;color:var(--gold);letter-spacing:2px;font-size:16px}
+@media (prefers-reduced-motion:no-preference){.flake{animation:fall linear infinite}}
+@keyframes fall{from{transform:translateY(-40px)}to{transform:translateY(580px)}}
+
+/* map */
+.pin{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;padding:0;font-weight:700;font-size:max(10px,1.45cqw);color:var(--ink)}
+.pin .dot{width:clamp(22px,3vw,34px);height:clamp(22px,3vw,34px);border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:grid;place-items:center;background:#9AA3AE;box-shadow:0 3px 6px rgba(20,24,40,.3);border:2px solid #fff}
+.pin .dot i{transform:rotate(45deg);font-style:normal;color:#fff;font-size:clamp(10px,1.3vw,14px)}
+.pin .lbl{background:rgba(255,255,255,.92);border-radius:6px;padding:1px 7px;box-shadow:0 1px 3px rgba(20,24,40,.2);white-space:nowrap}
+.pin.done .dot{background:var(--teal)}
+.pin.next .dot{background:var(--accent)}
+.pin.next{cursor:pointer}
+@media (prefers-reduced-motion:no-preference){.pin.next .dot{animation:bob 1.4s ease-in-out infinite}}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -5px}}
+.pin:disabled{cursor:default}
+.maplabel{position:absolute;font-family:var(--font-display);font-weight:600;color:#3A4A5E;font-size:2.2cqw;pointer-events:none;letter-spacing:.03em}
+.maplabel.river{color:#E9F2F8;font-style:italic;transform:rotate(-14deg)}
+.missions{padding:18px 20px}
+.mlede{margin:0 0 12px;color:var(--muted)}
+.missions ol{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-direction:column;gap:6px}
+.missions li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;color:var(--muted);font-weight:600}
+.missions li .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-size:14px}
+.missions li small{display:block;font-weight:500;font-size:13px}
+.missions li.next{background:#FBEDEA;color:var(--ink)}
+.missions li.next .n{background:var(--accent);color:#fff}
+.missions li.done{color:var(--ink)}
+.missions li.done .n{background:var(--teal);color:#fff}
+.missions li .st{color:var(--gold);letter-spacing:1px}
+
+/* chat */
+.chat{display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.chathead{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.chathead .face{width:46px;height:46px;border-radius:50%;overflow:hidden;flex:none;background:#C9D6E3}
+.chathead .face svg{display:block;width:100%;height:100%}
+.chathead b{display:block;font-family:var(--font-display);font-size:19px;line-height:1.1}
+.chathead span{font-size:13px;color:var(--muted);font-weight:600}
+.log{padding:16px;display:flex;flex-direction:column;gap:12px;min-height:240px;max-height:440px;overflow-y:auto;scroll-behavior:smooth}
+@media (max-width:900px){.log{max-height:48vh;min-height:180px}}
+@media (prefers-reduced-motion:reduce){.log{scroll-behavior:auto}}
+.row{display:flex;gap:8px;align-items:flex-end;max-width:92%}
+.row.npc{align-self:flex-start}
+.row.me{align-self:flex-end;flex-direction:row-reverse}
+.mini{width:32px;height:32px;border-radius:50%;overflow:hidden;flex:none;background:#C9D6E3}
+.mini svg{display:block;width:100%;height:100%}
+.bubble{padding:10px 14px;border-radius:14px;font-size:17px;line-height:1.4;min-width:0;overflow-wrap:anywhere}
+.row.npc .bubble{background:var(--soft);border-bottom-left-radius:4px}
+.row.me .bubble{background:var(--teal);color:#fff;border-bottom-right-radius:4px}
+.bubble .who{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+.bubble .en{display:none;margin-top:6px;font-size:14px;color:var(--muted);font-style:italic}
+body.showEn .bubble .en,body.showEn .act .en{display:block}
+.say{border:0;background:none;padding:2px;margin-left:4px;vertical-align:-4px;color:var(--muted);border-radius:6px}
+.say svg{width:18px;height:18px;display:block}
+.qc{border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px;cursor:help}
+.qc:hover{background:var(--gold-soft)}
+.culture{align-self:stretch;border:1px solid #E9D9B6;background:linear-gradient(#FFFBF1,#FBF3E1);border-radius:12px;padding:14px 16px}
+.culture .k{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8A6416}
+.culture h3{margin:2px 0 6px;font-family:var(--font-display);font-size:19px}
+.culture p{margin:0;font-size:16px}
+.culture .en{display:none;margin-top:8px;font-size:14px;color:var(--muted);font-style:italic}
+body.showEn .culture .en{display:block}
+.act{border-top:1px solid var(--line);padding:14px 16px 16px;background:#FAFBFC}
+.act .prompt{margin:0 0 10px;font-weight:700}
+.act .en{display:none;margin:-6px 0 10px;font-size:14px;color:var(--muted);font-style:italic}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:16px;font-weight:500;min-height:44px}
+.opt:hover:not(:disabled){border-color:var(--teal);background:#F1F7F8}
+.opt.wrong{border-color:#E3B2AB;background:var(--err-bg);color:var(--err-fg);text-decoration:line-through;text-decoration-thickness:1px}
+.opt.right{border-color:#9CCDB6;background:var(--ok-bg);color:var(--ok-fg)}
+.optrow{display:flex;flex-wrap:wrap;gap:8px}
+.optrow .opt{min-width:84px;text-align:center;font-weight:700}
+.sentence{font-size:18px;margin:0 0 12px;line-height:1.6}
+.blank{display:inline-block;min-width:70px;border-bottom:2px solid var(--teal);text-align:center;color:var(--teal);font-weight:700;padding:0 4px}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:15px}
+.fb.err{background:var(--err-bg);color:var(--err-fg)}
+.fb.ok{background:var(--ok-bg);color:var(--ok-fg);font-weight:600}
+.fb .en{display:none;margin-top:4px;font-style:italic}
+body.showEn .fb .en{display:block}
+.cont{margin-top:4px}
+table.board{width:100%;border-collapse:collapse;margin:0 0 12px;background:#1E2433;color:#F6E7C4;border-radius:8px;overflow:hidden;font-variant-numeric:tabular-nums}
+table.board caption{caption-side:top;text-align:left;font-weight:700;margin-bottom:6px;color:var(--ink)}
+table.board th,table.board td{padding:7px 10px;text-align:left;font-size:15px;border-bottom:1px solid #333B4F}
+table.board th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#AEB7C7}
+table.board td.gone{color:#E38A7E}
+table.board td.ontime{color:#8FD3A8}
+.clock{display:inline-block;background:#1E2433;color:#F6E7C4;padding:2px 10px;border-radius:6px;font-weight:700;font-variant-numeric:tabular-nums}
+.orderBuilt{list-style:decimal;margin:0 0 10px;padding-left:22px;min-height:24px}
+.orderBuilt li{padding:3px 0;color:var(--ok-fg);font-weight:600}
+.shake{animation:shake .35s}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+
+/* drawer, popover, toast */
+.drawer{position:fixed;inset:0;background:rgba(20,24,40,.45);display:flex;justify-content:flex-end;z-index:20}
+.drawer-in{width:min(440px,100%);height:100%;border-radius:0;overflow-y:auto;padding:20px}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.drawer h3{margin:18px 0 8px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.clues{margin:0;padding-left:20px}.clues li{margin-bottom:6px}
+.qclist{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 14px}
+.qclist dt{font-weight:700}.qclist dd{margin:0;color:var(--muted)}
+.pop{position:fixed;z-index:30;max-width:260px;background:#1F2433;color:#fff;padding:8px 12px;border-radius:10px;font-size:14px;box-shadow:var(--shadow)}
+.pop b{color:#F2C46D}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:25;background:#1F2433;color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;box-shadow:var(--shadow)}
+
+/* end */
+.endcard{padding:28px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:center}
+@media (max-width:640px){.endcard{grid-template-columns:1fr;text-align:center}.endcard .stampwrap{margin:0 auto}}
+.stampwrap{width:200px;height:200px}
+.stampwrap svg{width:100%;height:100%}
+@media (prefers-reduced-motion:no-preference){.stampwrap.go{animation:stampIn .5s cubic-bezier(.3,1.6,.6,1)}}
+@keyframes stampIn{from{transform:scale(2.2);opacity:0}to{transform:scale(1);opacity:1}}
+.endcard p{color:var(--muted);font-size:17px}
+.endcard .bigstars{font-size:32px;color:var(--gold);letter-spacing:4px}
+.endbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+
+.endbtns .btn{white-space:nowrap}
+.hint{font-size:14px;color:var(--muted);margin-top:14px}
+
+/* ===== newer step types ===== */
+.muted{color:var(--muted);font-size:14px}
+.row2{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.linkbtn{background:none;border:0;padding:0;color:var(--teal);text-decoration:underline;font:inherit;font-size:14px;cursor:pointer}
+.doclink{margin:-4px 0 8px}
+.doc{align-self:stretch;border:1px solid #C9D6E3;background:linear-gradient(#FBFDFF,#EEF4F9);border-radius:12px;padding:14px 16px}
+.doc .k{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--info-fg)}
+.doc h3{margin:2px 0 8px;font-family:var(--font-display);font-size:19px}
+.doc ul{margin:0;padding-left:18px}.doc li{margin:3px 0;font-size:15.5px}
+.doc .en{display:none;margin-top:8px;font-size:14px;color:var(--muted);font-style:italic}body.showEn .doc .en{display:block}
+.tablewrap{overflow-x:auto}
+table.doctable{margin:0;font-size:13px}table.doctable th,table.doctable td{font-size:13px;padding:6px 8px;white-space:nowrap}
+table.doctable tbody th{color:#F2C46D;font-size:12px;letter-spacing:0;text-transform:none}
+/* plan */
+.plan{display:grid;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;min-height:44px;align-items:center}
+.chip{padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:15px;min-height:42px;cursor:pointer}
+.chip.sel{background:var(--teal);color:#fff;border-color:var(--teal);box-shadow:0 0 0 3px rgba(44,94,103,.2)}
+.slots{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.slots li{display:grid;grid-template-columns:minmax(84px,auto) 1fr;gap:10px;align-items:center}
+.slab{font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);font-size:15px}
+.slot{min-height:42px;border-radius:10px;border:1.5px dashed #C3CCD6;background:var(--soft);text-align:left;padding:8px 12px;font-size:15px;color:var(--muted);cursor:pointer}
+.slot.ready{border-color:var(--teal);color:var(--teal);background:#EAF3F4}
+.slot.full{border-style:solid;border-color:#BFD3D6;background:#fff;color:var(--ink);font-weight:600}
+.slot.bad{border-color:#E3B2AB;background:var(--err-bg);color:var(--err-fg)}
+/* tiles */
+.built{min-height:52px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px;border-radius:10px;background:var(--soft);border:1px solid var(--line)}
+.tilebank{display:flex;flex-wrap:wrap;gap:8px}
+.tile{padding:8px 12px;border-radius:8px;border:1px solid #CBD3DC;background:#fff;font-size:16px;font-weight:600;min-height:42px;cursor:pointer;box-shadow:0 1px 0 #CBD3DC}
+.tile:disabled{opacity:.25;cursor:default}
+.tile.on{background:#EAF3F4;border-color:#9CC3C8}
+/* pack */
+.packgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.pack{padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;text-align:left;font-size:15px;font-weight:500;min-height:46px;cursor:pointer}
+.pack.on{background:#EAF3F4;border-color:var(--teal);font-weight:700}
+.pack.on::before{content:"✓ ";color:var(--teal)}
+/* numbers */
+.numgrid{display:grid;gap:8px}
+.numrow{display:grid;grid-template-columns:1fr 110px 40px;gap:10px;align-items:center;font-size:15.5px}
+.numrow input{font:inherit;font-size:17px;padding:8px 10px;border-radius:8px;border:1px solid #C3CCD6;text-align:right;font-variant-numeric:tabular-nums}
+.numrow input.bad{border-color:#D98A80;background:var(--err-bg)}.numrow input.good{border-color:#8CC7AA;background:var(--ok-bg)}
+.numrow .unit{color:var(--muted);font-weight:600}
+/* letter */
+.lettergrid{display:grid;gap:12px}
+.lsec{display:grid;gap:4px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#fff}
+.lsec .lt{font-weight:700}.lsec .lp{font-size:14.5px;color:var(--muted)}.lsec .en{display:none;font-size:13.5px;font-style:italic;color:var(--muted)}body.showEn .lsec .en{display:block}
+.lsec textarea{font:inherit;font-size:16px;line-height:1.5;padding:8px 10px;border-radius:8px;border:1px solid #C3CCD6;resize:vertical;min-height:84px}
+.lsec.bad{border-color:#E3B2AB;background:#FFF8F7}.lsec.good{border-color:#9CCDB6;background:#F6FCF9}
+.lerr{font-size:14px;color:var(--err-fg)}
+.letter,.printLetter{align-self:stretch;background:#FFFDF7;border:1px solid #E9D9B6;border-radius:6px;padding:20px 22px;font-family:Georgia,serif;font-size:16.5px;line-height:1.6;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.letter p,.printLetter p{margin:0 0 10px}.lplace{text-align:right;font-style:italic}.lsign{font-weight:700}
+@media print{ .printLetter{border:0;box-shadow:none;font-size:13pt;padding:0} }
+@media (max-width:640px){ .numrow{grid-template-columns:1fr 90px 30px} }
+/* comic arrange */
+.caps{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:8px}
+.caps li{display:grid;grid-template-columns:28px 1fr 120px;gap:10px;align-items:center;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.capn{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#FFE98A;border:2px solid var(--ink);font-weight:700;font-size:13px}
+.capt{font-size:15px;line-height:1.35}
+.capslot{min-height:64px;padding:2px;display:grid;place-items:center;font-size:13px;text-align:center}
+.capslot svg,.thumb svg{display:block;width:100%;height:auto}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:6px 0}
+.thumb{padding:3px;border-radius:8px;border:2px solid var(--line);background:#fff;cursor:grab}
+.thumb.sel{border-color:var(--teal);box-shadow:0 0 0 3px rgba(44,94,103,.25)}
+.thumb:active{cursor:grabbing}
+@media (max-width:640px){ .caps li{grid-template-columns:24px 1fr 90px} }
+
+/* ===== Atardecer theme for the ported comic game (Spanish site look: dusk, glass cards, Unbounded + Manrope). ===== */
+:root{
+ color-scheme:dark;
+ --page:#17122E;--paper:#221B44;--ink:#F5F1FF;--muted:#BDB4DD;--line:#3E3570;--soft:#2C2454;
+ --accent:#FFC27A;--accent-deep:#F0A850;--teal:#5FE0C8;--teal-deep:#3CC7AE;--gold:#FFC27A;--gold-soft:rgba(255,194,122,.18);
+ --ok-bg:rgba(95,224,200,.14);--ok-fg:#8FF0DA;--err-bg:rgba(255,120,135,.15);--err-fg:#FFB3BB;--info-bg:#2C2454;--info-fg:#BDB4DD;
+ --font-display:"Unbounded","Segoe UI",system-ui,sans-serif;
+ --font-body:"Manrope","Segoe UI",system-ui,sans-serif;
+ --radius:22px;--shadow:0 10px 30px rgba(5,3,20,.45);
+}
+body{background:radial-gradient(1200px 500px at 50% -120px,#2A2152,transparent 70%),var(--page)}
+:focus-visible{outline-color:var(--accent)}
+.band{height:90px;overflow:hidden;background:linear-gradient(#3B2A6B,#7A3E6E 55%,#E07A5F)}
+.band svg{display:block;width:100%;height:90px}
+.wrap{padding-top:14px}
+h1{font-weight:800;letter-spacing:-.01em;font-size:clamp(26px,3.6vw,40px)}
+h2{font-weight:700;font-size:20px}
+.eyebrow{color:var(--teal);font-weight:700}
+.card{background:linear-gradient(180deg,rgba(44,36,84,.92),rgba(34,27,68,.92));border:1px solid rgba(255,255,255,.07);backdrop-filter:blur(6px)}
+.btn{border-radius:999px;background:var(--soft);border-color:var(--line);color:var(--ink)}
+.btn:hover{background:#372D66}
+.btn.primary,.btn.accent{background:var(--accent);border-color:var(--accent);color:#1D1438}
+.btn.primary:hover,.btn.accent:hover{background:var(--accent-deep)}
+.pill{background:rgba(44,36,84,.8);border-color:var(--line);color:var(--ink)}
+.pill input{accent-color:var(--teal)}
+.pill .count{background:var(--teal);color:#14102A}
+body.no-tts .voicepill,body.no-tts .say{display:none}
+.stagebox{border-radius:22px 22px 0 0;overflow:hidden}
+.stagecap b{color:var(--ink)}
+.creator .preview{background:linear-gradient(#3B2A6B,#B65E73 62%,#2C2454 62%)}
+.field input[type=text]{background:#1B1538;border-color:var(--line);color:var(--ink)}
+.choices label{background:var(--soft);border-color:var(--line)}
+.choices label:has(input:checked){background:rgba(95,224,200,.16);color:var(--teal);border-color:var(--teal)}
+.pin .lbl{background:rgba(23,18,46,.88);color:#F5F1FF}
+.pin .dot{background:#6E6596}
+.pin.next .dot{background:#E3417A}
+.maplabel{color:#5A4A3A}
+.missions li.next{background:rgba(255,194,122,.12)}
+.missions li.next .n{background:var(--accent);color:#1D1438}
+.missions li.done .n{background:var(--teal);color:#14102A}
+.chathead .face,.mini{background:#3B2F6A}
+.row.npc .bubble{background:#2F2759}
+.row.me .bubble{background:var(--teal);color:#14102A}
+.bubble .who{color:var(--accent)}
+.row.me .bubble .en{color:#14504A}
+.qc:hover{background:var(--gold-soft)}
+.culture{border-color:rgba(255,194,122,.35);background:linear-gradient(rgba(255,194,122,.12),rgba(255,194,122,.05))}
+.culture .k{color:var(--accent)}
+.act{background:rgba(20,15,42,.55)}
+.built{background:#1B1538}
+.tile{background:#2F2759;border-color:#4B4185;color:var(--ink);box-shadow:0 2px 0 #14102A}
+.tile.on{background:rgba(95,224,200,.18);border-color:var(--teal)}
+.caps li{background:#251E4A}
+.capn{background:#FFE98A;color:#1F2433;border-color:#1F2433}
+.slot{background:#1B1538;border-color:#4B4185;color:var(--muted)}
+.slot.ready{background:rgba(95,224,200,.1);border-color:var(--teal);color:var(--teal)}
+.slot.full{background:#F4F1E8;border-color:#BFD3D6}
+.thumb{background:#F4F1E8;border-color:#4B4185}
+.thumb.sel{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,194,122,.3)}
+.drawer{background:rgba(8,5,22,.6)}
+.drawer-in{background:var(--paper)}
+.pop,.toast{background:#0E0B1E;border:1px solid var(--line)}
+/* end screen */
+.endcard{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}
+@media (max-width:900px){.endcard{grid-template-columns:1fr;text-align:left}}
+.endart svg{display:block;width:100%;height:auto;border-radius:14px;box-shadow:var(--shadow)}
+#summary h2{font-size:26px;margin-top:4px}
+#summary .en{display:none;font-size:15px;font-style:italic}
+body.showEn #summary .en{display:block}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.stat{background:var(--soft);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column}
+.stat .v{font-family:var(--font-display);font-size:22px;color:var(--accent)}
+.stat .k{font-size:13px;color:var(--muted);font-weight:600}
+.mrows{display:grid;gap:4px;margin:8px 0}
+.mrow{display:flex;justify-content:space-between;gap:10px;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.03)}
+.mrow span:last-child{color:var(--accent);letter-spacing:2px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.badge{padding:5px 12px;border-radius:999px;background:rgba(95,224,200,.16);color:var(--teal);font-weight:700;font-size:13px}
+.badge.off{background:var(--soft);color:#7C739F}
+.outcomes{font-size:13.5px!important;color:var(--muted)}
+/* Para el profe */
+details.teacher{margin-top:28px;padding:14px 18px;border-radius:18px;background:rgba(34,27,68,.7);border:1px solid var(--line);color:var(--muted);font-size:15px}
+details.teacher summary{cursor:pointer;font-weight:700;color:var(--ink)}
+details.teacher li{margin:6px 0}
+details.teacher b{color:var(--ink)}
+.mlede .en{display:none;margin-top:6px;font-size:14px;font-style:italic}body.showEn .mlede .en{display:block}
+
+/* ===== Como en casa: audio-first bubbles, toast writing ===== */
+.bubble .tx{display:none}
+body.show-text .bubble .tx{display:inline}
+.bubble .aud{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
+body.show-text .bubble .aud{display:none}
+.bubble .wave{display:inline-flex;align-items:center;gap:2px;height:22px}
+.bubble .wave i{display:block;width:3px;border-radius:2px;background:var(--accent);opacity:.75}
+.row.me .bubble .tx{display:inline}
+.need{list-style:none;margin:6px 0 10px;padding:0;display:grid;gap:4px;font-size:15px;color:var(--muted)}
+.need li.ok{color:var(--ok,#6FE8C9);font-weight:700}
+.accentbar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.accentbar .ac{min-width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2,#2C2454);color:var(--ink);font-size:17px;cursor:pointer}
+#wr{width:100%;box-sizing:border-box;border-radius:12px;border:1.5px solid var(--line);background:#15122A;color:var(--ink);font:inherit;font-size:17px;padding:10px 12px;resize:vertical}
+#wr:focus{outline:none;border-color:var(--accent)}
+.toast-text{font-size:17px;font-style:italic;margin:6px 0 0}
+.sentence{font-size:18px;margin:4px 0 12px}
+.sentence .blank{display:inline-block;min-width:60px;border-bottom:2px solid var(--accent);text-align:center;color:var(--accent);font-weight:700}
+.optrow{display:flex;flex-wrap:wrap;gap:8px}
+.orderBuilt{margin:4px 0 12px;padding-left:22px;display:grid;gap:4px}
+.opt{background:var(--soft);color:var(--ink);border-color:var(--line)}
+.opt:hover:not(:disabled){background:#372D66;border-color:var(--teal)}
+.prompt{color:var(--ink)}
+
+</style></head><body>
+<svg class="svgdefs" aria-hidden="true" focusable="false"><defs><linearGradient id="skin0" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#F6D9C4"/><stop offset="0.50" stop-color="#E9BC9E"/><stop offset="1.00" stop-color="#CB967C"/></linearGradient><linearGradient id="skin1" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#F0C9A8"/><stop offset="0.50" stop-color="#DDA884"/><stop offset="1.00" stop-color="#C08966"/></linearGradient><linearGradient id="skin2" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#DCA77F"/><stop offset="0.50" stop-color="#C38862"/><stop offset="1.00" stop-color="#A06A49"/></linearGradient><linearGradient id="skin3" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#BC8762"/><stop offset="0.50" stop-color="#9C6946"/><stop offset="1.00" stop-color="#7C4F32"/></linearGradient><linearGradient id="skin4" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#92603F"/><stop offset="0.50" stop-color="#77492D"/><stop offset="1.00" stop-color="#58341F"/></linearGradient><linearGradient id="skin5" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#6C4532"/><stop offset="0.50" stop-color="#543424"/><stop offset="1.00" stop-color="#3B2318"/></linearGradient><linearGradient id="coat-teal" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#3F7D86"/><stop offset="0.50" stop-color="#2C5E67"/><stop offset="1.00" stop-color="#1B3E45"/></linearGradient><linearGradient id="coat-rust" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#8C4A3A"/><stop offset="0.50" stop-color="#6E3428"/><stop offset="1.00" stop-color="#4A2119"/></linearGradient><linearGradient id="coat-navy" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#4A5C8A"/><stop offset="0.50" stop-color="#33436A"/><stop offset="1.00" stop-color="#202B47"/></linearGradient><linearGradient id="coat-plum" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#7A4E6E"/><stop offset="0.50" stop-color="#5C3753"/><stop offset="1.00" stop-color="#3C2236"/></linearGradient><linearGradient id="coat-olive" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#77804F"/><stop offset="0.50" stop-color="#5A633A"/><stop offset="1.00" stop-color="#3C4226"/></linearGradient><linearGradient id="coat-grey" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#7D8590"/><stop offset="0.50" stop-color="#5D646E"/><stop offset="1.00" stop-color="#3D434B"/></linearGradient><linearGradient id="coat-cream" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#EFE6D6"/><stop offset="0.50" stop-color="#D8CCB8"/><stop offset="1.00" stop-color="#B3A58E"/></linearGradient><linearGradient id="coat-yellow" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#F2C94C"/><stop offset="0.50" stop-color="#D9A82B"/><stop offset="1.00" stop-color="#9C7414"/></linearGradient><linearGradient id="coat-blue" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#4E7FB8"/><stop offset="0.50" stop-color="#355E91"/><stop offset="1.00" stop-color="#223F66"/></linearGradient><linearGradient id="coat-saffron" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#F2B84B"/><stop offset="0.50" stop-color="#D9922A"/><stop offset="1.00" stop-color="#9C6414"/></linearGradient><linearGradient id="coat-emerald" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#3FA36B"/><stop offset="0.50" stop-color="#2A7A4E"/><stop offset="1.00" stop-color="#1B5233"/></linearGradient><linearGradient id="coat-magenta" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#C2477A"/><stop offset="0.50" stop-color="#9A2F5C"/><stop offset="1.00" stop-color="#6A1E3E"/></linearGradient><linearGradient id="coat-trench" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#C8A878"/><stop offset="0.50" stop-color="#A6875A"/><stop offset="1.00" stop-color="#6F5838"/></linearGradient><linearGradient id="coat-police" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#3F5078"/><stop offset="0.50" stop-color="#2C3A5C"/><stop offset="1.00" stop-color="#18213A"/></linearGradient><linearGradient id="hat-mustard" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#D9A84A"/><stop offset="1.00" stop-color="#A97A26"/></linearGradient><linearGradient id="hat-slate" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#5B6680"/><stop offset="1.00" stop-color="#363E52"/></linearGradient><linearGradient id="hat-red" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#B8443A"/><stop offset="1.00" stop-color="#7E2620"/></linearGradient><linearGradient id="hat-cream" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#EFE6D4"/><stop offset="1.00" stop-color="#C9BEA8"/></linearGradient><linearGradient id="hat-green" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#5E8C6A"/><stop offset="1.00" stop-color="#3B5E45"/></linearGradient><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0.00" stop-color="#5E7CA3"/><stop offset="0.33" stop-color="#8FA6C2"/><stop offset="0.67" stop-color="#C9D1DC"/><stop offset="1.00" stop-color="#EAD7C3"/></linearGradient><linearGradient id="skyNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0.00" stop-color="#0E1630"/><stop offset="0.33" stop-color="#1D2B52"/><stop offset="0.67" stop-color="#34497A"/><stop offset="1.00" stop-color="#4E5F8E"/></linearGradient><linearGradient id="skyDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0.00" stop-color="#7FA3C9"/><stop offset="0.50" stop-color="#AFC6DC"/><stop offset="1.00" stop-color="#DCE6EE"/></linearGradient><linearGradient id="snowG" x1="0" y1="0" x2="0" y2="1"><stop offset="0.00" stop-color="#F4F6F8"/><stop offset="1.00" stop-color="#C9D5E1"/></linearGradient><linearGradient id="snowNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0.00" stop-color="#9AA9C6"/><stop offset="1.00" stop-color="#5F6F93"/></linearGradient><linearGradient id="snowTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBFCFD"/><stop offset="1" stop-color="#C7D3E0"/></linearGradient><linearGradient id="chWall" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#B98B80"/><stop offset="1.00" stop-color="#93695F"/></linearGradient><linearGradient id="chRoof" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#8DB3A6"/><stop offset="1.00" stop-color="#5F8A7D"/></linearGradient><linearGradient id="stone" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#D3C8B8"/><stop offset="1.00" stop-color="#A99B88"/></linearGradient><linearGradient id="ochre" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#D8C29A"/><stop offset="1.00" stop-color="#B09670"/></linearGradient><linearGradient id="greyStone" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#BFC5C9"/><stop offset="1.00" stop-color="#8E979E"/></linearGradient><linearGradient id="slate" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#4E5568"/><stop offset="1.00" stop-color="#2C3140"/></linearGradient><linearGradient id="redRoof" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#8A4238"/><stop offset="1.00" stop-color="#5E2B25"/></linearGradient><linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0.00" stop-color="#FFE3A3"/><stop offset="1.00" stop-color="#E9A54E"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#FFD98A" stop-opacity=".55"/><stop offset="1" stop-color="#FFD98A" stop-opacity="0"/></radialGradient><radialGradient id="glowStrong"><stop offset="0" stop-color="#FFE7B0" stop-opacity=".9"/><stop offset="1" stop-color="#FFD98A" stop-opacity="0"/></radialGradient><linearGradient id="logGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0.00" stop-color="#9C6E46"/><stop offset="0.50" stop-color="#7E5534"/><stop offset="1.00" stop-color="#5A3A20"/></linearGradient><pattern id="logs" width="40" height="17" patternUnits="userSpaceOnUse"><rect width="40" height="17" fill="url(#logGrad)"/><rect y="15.8" width="40" height="1.2" fill="#3B2412" opacity=".6"/><path d="M8,6 h10 M26,10 h7" stroke="#3B2412" stroke-width=".7" opacity=".3"/></pattern><pattern id="brick" width="12" height="6" patternUnits="userSpaceOnUse"><path d="M0,6 H12 M6,0 V3 M0,3 H12 M0,3 V6" stroke="#7E5A51" stroke-width=".6" opacity=".35" fill="none"/></pattern><pattern id="blocks" width="28" height="14" patternUnits="userSpaceOnUse"><path d="M0,14 H28 M0,7 H28 M14,0 V7 M0,7 V14 M28,7 V14" stroke="#5E5446" stroke-width=".7" opacity=".22" fill="none"/></pattern><pattern id="planks" width="60" height="12" patternUnits="userSpaceOnUse"><rect width="60" height="12" fill="#A4794F"/><rect y="11" width="60" height="1" fill="#5E4129" opacity=".5"/><rect x="38" width="1" height="12" fill="#5E4129" opacity=".35"/></pattern><linearGradient id="interior" x1="0" y1="0" x2="0" y2="1"><stop offset="0.00" stop-color="#2E1E14"/><stop offset="1.00" stop-color="#4E3423"/></linearGradient><linearGradient id="counterTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0.00" stop-color="#D3A475"/><stop offset="1.00" stop-color="#AD7F52"/></linearGradient><linearGradient id="counterFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0.00" stop-color="#7F532F"/><stop offset="1.00" stop-color="#58371C"/></linearGradient><linearGradient id="pastry" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EDC67E"/><stop offset=".55" stop-color="#C98A3D"/><stop offset="1" stop-color="#93591E"/></linearGradient><linearGradient id="cup" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#FAF7F1"/><stop offset="0.50" stop-color="#E3DCCF"/><stop offset="1.00" stop-color="#B9AF9E"/></linearGradient><linearGradient id="sleeve" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#A36D3F"/><stop offset="1.00" stop-color="#6E4524"/></linearGradient><linearGradient id="syrup" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DE9C46"/><stop offset=".5" stop-color="#B66A1F"/><stop offset="1" stop-color="#7A410F"/></linearGradient><linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0.00" stop-color="#906340"/><stop offset="1.00" stop-color="#5F3D22"/></linearGradient><linearGradient id="woodH" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#B07F55"/><stop offset="1.00" stop-color="#7A5233"/></linearGradient><linearGradient id="pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#4A5060"/><stop offset="1.00" stop-color="#1A1D26"/></linearGradient><linearGradient id="pantsDark" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#3B3F4C"/><stop offset="1.00" stop-color="#22252E"/></linearGradient><linearGradient id="pantsDenim" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#4D6286"/><stop offset="1.00" stop-color="#2D3B57"/></linearGradient><linearGradient id="boot" x1="0" y1="0" x2="0" y2="1"><stop offset="0.00" stop-color="#6B4A30"/><stop offset="1.00" stop-color="#36251A"/></linearGradient><linearGradient id="river" x1="0" y1="0" x2="0" y2="1"><stop offset="0.00" stop-color="#5F8FB0"/><stop offset="0.50" stop-color="#3D6A8C"/><stop offset="1.00" stop-color="#2C5070"/></linearGradient><linearGradient id="riverNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0.00" stop-color="#2B4166"/><stop offset="1.00" stop-color="#1A2A47"/></linearGradient><linearGradient id="ice" x1="0" y1="0" x2="1" y2="1"><stop offset="0.00" stop-color="#F5F8FA"/><stop offset="1.00" stop-color="#C9D8E4"/></linearGradient><linearGradient id="hull" x1="0" y1="0" x2="0" y2="1"><stop offset="0.00" stop-color="#FFFFFF"/><stop offset="0.50" stop-color="#DCE2E8"/><stop offset="1.00" stop-color="#AEB8C2"/></linearGradient><linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#9BA4AE"/><stop offset="1.00" stop-color="#5E6772"/></linearGradient><linearGradient id="sash" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#B3322B"/><stop offset="1.00" stop-color="#7E211C"/></linearGradient><linearGradient id="sled" x1="0" y1="0" x2="0" y2="1"><stop offset="0.00" stop-color="#C99A62"/><stop offset="1.00" stop-color="#8F6236"/></linearGradient><linearGradient id="trunk" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#6E5A4A"/><stop offset="1.00" stop-color="#3E3128"/></linearGradient><linearGradient id="float" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#2F5DA8"/><stop offset="1.00" stop-color="#1C3A70"/></linearGradient><filter id="blur" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="4"/></filter><filter id="blurS" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="1.4"/></filter><filter id="blurL" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter></defs></svg>
+<div class="band" aria-hidden="true"><svg viewBox="0 0 1200 90" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="bandSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B2A6B"/><stop offset=".6" stop-color="#9A4A72"/><stop offset="1" stop-color="#F08A5D"/></linearGradient></defs><rect width="1200" height="90" fill="url(#bandSky)"/><circle cx="880" cy="80" r="28" fill="#FFC27A" opacity=".92"/><rect y="78" width="1200" height="12" fill="#2A6E8A" opacity=".8"/><rect x="0" y="39" width="40" height="39" fill="#1E1840"/><rect x="43" y="40" width="40" height="38" fill="#1E1840"/><rect x="84" y="40" width="31" height="38" fill="#1E1840"/><rect x="90" y="48" width="5" height="6" fill="#FFC27A" opacity=".75"/><rect x="119" y="53" width="31" height="25" fill="#1E1840"/><rect x="125" y="61" width="5" height="6" fill="#FFC27A" opacity=".75"/><rect x="151" y="39" width="28" height="39" fill="#1E1840"/><rect x="179" y="44" width="45" height="34" fill="#1E1840"/><rect x="228" y="51" width="46" height="27" fill="#1E1840"/><rect x="278" y="55" width="28" height="23" fill="#1E1840"/><rect x="284" y="63" width="5" height="6" fill="#FFC27A" opacity=".75"/><rect x="307" y="56" width="45" height="22" fill="#1E1840"/><rect x="354" y="38" width="40" height="40" fill="#1E1840"/><rect x="398" y="47" width="33" height="31" fill="#1E1840"/><rect x="404" y="55" width="5" height="6" fill="#FFC27A" opacity=".75"/><rect x="431" y="48" width="40" height="30" fill="#1E1840"/><rect x="437" y="56" width="5" height="6" fill="#FFC27A" opacity=".75"/><rect x="475" y="48" width="28" height="30" fill="#1E1840"/><rect x="481" y="56" width="5" height="6" fill="#FFC27A" opacity=".75"/><rect x="504" y="47" width="42" height="31" fill="#1E1840"/><rect x="510" y="55" width="5" height="6" fill="#FFC27A" opacity=".75"/><rect x="550" y="53" width="50" height="25" fill="#1E1840"/><rect x="556" y="61" width="5" height="6" fill="#FFC27A" opacity=".75"/><rect x="602" y="54" width="38" height="24" fill="#1E1840"/><rect x="640" y="50" width="32" height="28" fill="#1E1840"/><rect x="672" y="44" width="41" height="34" fill="#1E1840"/><rect x="716" y="54" width="39" height="24" fill="#1E1840"/><rect x="722" y="62" width="5" height="6" fill="#FFC27A" opacity=".75"/><rect x="756" y="48" width="50" height="30" fill="#1E1840"/><rect x="762" y="56" width="5" height="6" fill="#FFC27A" opacity=".75"/><rect x="808" y="56" width="36" height="22" fill="#1E1840"/><rect x="844" y="49" width="30" height="29" fill="#1E1840"/><rect x="874" y="42" width="27" height="36" fill="#1E1840"/><rect x="902" y="39" width="47" height="39" fill="#1E1840"/><rect x="908" y="47" width="5" height="6" fill="#FFC27A" opacity=".75"/><rect x="953" y="52" width="32" height="26" fill="#1E1840"/><rect x="959" y="60" width="5" height="6" fill="#FFC27A" opacity=".75"/><rect x="988" y="44" width="29" height="34" fill="#1E1840"/><rect x="994" y="52" width="5" height="6" fill="#FFC27A" opacity=".75"/><rect x="1018" y="48" width="26" height="30" fill="#1E1840"/><rect x="1048" y="56" width="35" height="22" fill="#1E1840"/><rect x="1054" y="64" width="5" height="6" fill="#FFC27A" opacity=".75"/><rect x="1086" y="38" width="45" height="40" fill="#1E1840"/><rect x="1092" y="46" width="5" height="6" fill="#FFC27A" opacity=".75"/><rect x="1132" y="42" width="32" height="36" fill="#1E1840"/><rect x="1138" y="50" width="5" height="6" fill="#FFC27A" opacity=".75"/><rect x="1168" y="47" width="36" height="31" fill="#1E1840"/><rect x="1174" y="55" width="5" height="6" fill="#FFC27A" opacity=".75"/><rect x="0" y="66" width="1200" height="14" fill="#17122E"/><path d="M120,66 V52 H136 V66 Z M118,52 Q128,40 138,52 Z" fill="#17122E"/><path d="M420,66 V52 H436 V66 Z M418,52 Q428,40 438,52 Z" fill="#17122E"/><path d="M760,66 V52 H776 V66 Z M758,52 Q768,40 778,52 Z" fill="#17122E"/><path d="M1080,66 V52 H1096 V66 Z M1078,52 Q1088,40 1098,52 Z" fill="#17122E"/><path d="M300,66 V30 H322 V66 Z M298,30 L311,18 L324,30 Z" fill="#17122E"/><circle cx="311" cy="40" r="5" fill="#FFC27A" opacity=".85"/><path d="M560,66 V40 H600 V66 Z M566,40 Q580,22 594,40 Z" fill="#17122E"/><rect x="578" y="16" width="4" height="10" fill="#17122E"/><path d="M200,66 C202,50 200,38 205,32" stroke="#17122E" stroke-width="3" fill="none"/><path d="M205,32 q-8.4,0 -14,10" stroke="#17122E" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M205,32 q-4.8,-8 -8,2" stroke="#17122E" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M205,32 q0.0,-10 0,0" stroke="#17122E" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M205,32 q4.8,-8 8,2" stroke="#17122E" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M205,32 q8.4,0 14,10" stroke="#17122E" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M680,66 C682,50 680,38 685,35.4" stroke="#17122E" stroke-width="3" fill="none"/><path d="M685,35.4 q-8.4,0 -14,10" stroke="#17122E" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M685,35.4 q-4.8,-8 -8,2" stroke="#17122E" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M685,35.4 q0.0,-10 0,0" stroke="#17122E" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M685,35.4 q4.8,-8 8,2" stroke="#17122E" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M685,35.4 q8.4,0 14,10" stroke="#17122E" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M980,66 C982,50 980,38 985,28.599999999999994" stroke="#17122E" stroke-width="3" fill="none"/><path d="M985,28.599999999999994 q-8.4,0 -14,10" stroke="#17122E" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M985,28.599999999999994 q-4.8,-8 -8,2" stroke="#17122E" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M985,28.599999999999994 q0.0,-10 0,0" stroke="#17122E" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M985,28.599999999999994 q4.8,-8 8,2" stroke="#17122E" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M985,28.599999999999994 q8.4,0 14,10" stroke="#17122E" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+<div class="wrap">
+ <header class="top">
+  <div><p class="eyebrow" id="eyebrow"></p><h1 id="title"></h1></div>
+  <div class="toolbar">
+   <a class="pill" href="../index.html#n30">← Los juegos</a>
+   <label class="pill"><input type="checkbox" id="optText"> Mostrar texto</label>
+   <label class="pill"><input type="checkbox" id="optEn"> English help</label>
+   <label class="pill voicepill"><input type="checkbox" id="optVoice" checked> Voz</label>
+   <button class="pill" id="btnCarnet" type="button">Mi libreta <span class="count" id="carnetCount">0</span></button>
+  </div>
+ </header>
+ <section id="scrCreate" hidden></section>
+ <section id="scrMap" hidden>
+  <div class="mapgrid">
+   <div class="card stage"><div class="stagebox"><svg viewBox="0 0 960 540" id="mapSvg" role="img" aria-label="Mapa"></svg><div class="overlay" id="mapOverlay"></div></div></div>
+   <div class="card missions"><h2>Tu misión</h2><p class="mlede" id="mapLede"></p><ol id="missionList"></ol><div id="mapAction"></div></div>
+  </div>
+ </section>
+ <section id="scrStop" hidden>
+  <div class="game">
+   <div class="card stage"><div class="stagebox"><svg viewBox="0 0 960 540" id="stageSvg" role="img"></svg><div class="overlay" id="stageOverlay"></div></div>
+    <div class="stagecap"><b id="stopName"></b><span id="stopSub"></span><span class="stars" id="stopStars"></span></div></div>
+   <div class="card chat">
+    <div class="chathead"><div class="face" id="npcFace"></div><div><b id="npcName"></b><span id="npcRole"></span></div></div>
+    <div class="log" id="log" aria-live="polite"></div>
+    <div class="act" id="act"></div>
+   </div>
+  </div>
+ </section>
+ <section id="scrEnd" hidden><div class="card endcard"><div class="endart"></div><div id="summary" hidden></div></div></section>
+ <details class="teacher">
+  <summary>Para el profe: how this game works</summary>
+  <ul>
+   <li><b>The story:</b> the student spends a week with a host family, the Palacios, in Getsemaní (Cartagena). Before Friday's big dinner they find a gift for each person: a mochila wayuu for Yolanda (Bazurto market), coffee for Grandma Carmen, a drum from San Basilio de Palenque for Wilson, a bracelet for Vale and a national-team jersey for Samuel. Then they give the gifts, retell the week and write a toast.</li>
+   <li><b>Audio first (30-3Y):</b> what people say is spoken and hidden by default; students read the answer choices and the culture cards. <i>Mostrar texto</i> (top bar) shows the lines, and the end-of-session report says so. Text turns on by itself if the computer has no Spanish voice. <code>?texto=1</code> turns it on for students who need it.</li>
+   <li><b>Grammar checked:</b> possessive adjectives (<i>mi, tu, su, nuestro</i>) vs. the long forms and pronouns (<i>es mía, la tuya, el mío</i>), with feedback on agreement and on short vs. long form; <i>su</i> for usted; comparatives (<i>más … que, tan … como, tanto como</i>), irregular forms (<i>mejor, peor, mayor, menor</i>; not <i>más mayor, más mejor</i>), superlatives with <i>de</i> (<i>la más cara de las tres</i>), <i>que yo</i> (not <i>que mí</i>), <i>tan</i> vs. <i>tanto</i>, and <i>ustedes</i> (not <i>vosotros</i>) in Colombia. The final toast is free writing, checked for a comparative or superlative, a possessive and about 30 words.</li>
+   <li><b>Relationships:</b> a host family, getting along, respect for elders, tú with Vale and Samuel and usted with the adults.</li>
+   <li><b>Culture:</b> costeño Spanish with tap-to-see glosses (<i>¿qué más?, ¡ajá!, mi llave, ¡eche!</i>), the walled city (UNESCO, 1984), the Wayuu and their mochilas, bargaining, San Basilio de Palenque (free town recognized in 1713; UNESCO 2005; the Palenquero language) and Benkos Biohó, champeta and the tambor alegre, la Selección and Luis Díaz, arroz con coco, patacones and the palenqueras.</li>
+   <li><b>Stars and report:</b> each stop earns 1 to 3 stars from the number of mistakes. The summary ends with the end-of-session report and its code.</li>
+   <li><b>Where it comes from:</b> ported from the French 20-3Y stop <i>La teranga</i> (Dakar) and moved to Cartagena, whose history (a main slave-trade port, and Palenque) parallels Gorée.</li>
+  </ul>
+ </details>
+</div>
+<div class="drawer" id="carnet" hidden role="dialog" aria-modal="true" aria-labelledby="carnetTitle">
+ <div class="drawer-in card">
+  <div class="drawer-head"><h2 id="carnetTitle">Mi libreta</h2><button class="btn" id="closeCarnet" type="button">Cerrar</button></div>
+  <h3>Notas</h3><ol id="clueList" class="clues"></ol>
+  <h3>Palabras costeñas</h3><p class="note">Toca una palabra subrayada en la conversación para ver qué quiere decir. (Tap an underlined word to see what it means.)</p><dl id="qcList" class="qclist"></dl>
+ </div>
+</div>
+<div class="pop" id="pop" hidden role="tooltip"></div>
+<div class="toast" id="toast" hidden></div>
+<div id="printArea"></div>
+<script>
+/* ===== Shared art: one light from the top left, three tones per object, soft contact shadows. ===== */
+const SKIN = [
+ {name:'Très claire', l:'#F6D9C4', m:'#E9BC9E', d:'#CB967C'},
+ {name:'Claire',      l:'#F0C9A8', m:'#DDA884', d:'#C08966'},
+ {name:'Moyenne',     l:'#DCA77F', m:'#C38862', d:'#A06A49'},
+ {name:'Mate',        l:'#BC8762', m:'#9C6946', d:'#7C4F32'},
+ {name:'Foncée',      l:'#92603F', m:'#77492D', d:'#58341F'},
+ {name:'Très foncée', l:'#6C4532', m:'#543424', d:'#3B2318'}
+];
+const HAIR = [
+ {name:'Noir', c:'#1E1612'}, {name:'Brun', c:'#3A2418'}, {name:'Châtain', c:'#6B4428'},
+ {name:'Roux', c:'#A2502B'}, {name:'Blond', c:'#C7A160'}
+];
+const COATS = {
+ teal:['#3F7D86','#2C5E67','#1B3E45'], rust:['#8C4A3A','#6E3428','#4A2119'], navy:['#4A5C8A','#33436A','#202B47'],
+ plum:['#7A4E6E','#5C3753','#3C2236'], olive:['#77804F','#5A633A','#3C4226'], grey:['#7D8590','#5D646E','#3D434B'],
+ cream:['#EFE6D6','#D8CCB8','#B3A58E'], yellow:['#F2C94C','#D9A82B','#9C7414'], blue:['#4E7FB8','#355E91','#223F66'], saffron:['#F2B84B','#D9922A','#9C6414'], emerald:['#3FA36B','#2A7A4E','#1B5233'], magenta:['#C2477A','#9A2F5C','#6A1E3E'],
+ trench:['#C8A878','#A6875A','#6F5838'], police:['#3F5078','#2C3A5C','#18213A']
+};
+const HATS = { mustard:['#D9A84A','#A97A26'], slate:['#5B6680','#363E52'], red:['#B8443A','#7E2620'], cream:['#EFE6D4','#C9BEA8'], green:['#5E8C6A','#3B5E45'] };
+
+function svgDefs(){
+ const lg=(id,stops,x2=1,y2=0)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}">${stops.map((c,i)=>`<stop offset="${(i/(stops.length-1)).toFixed(2)}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+ let d='';
+ SKIN.forEach((s,i)=>{ d+=lg('skin'+i,[s.l,s.m,s.d]); });
+ for(const k in COATS) d+=lg('coat-'+k,COATS[k]);
+ for(const k in HATS) d+=lg('hat-'+k,HATS[k]);
+ d+=lg('sky',['#5E7CA3','#8FA6C2','#C9D1DC','#EAD7C3'],0,1)
+  +lg('skyNight',['#0E1630','#1D2B52','#34497A','#4E5F8E'],0,1)
+  +lg('skyDay',['#7FA3C9','#AFC6DC','#DCE6EE'],0,1)
+  +lg('snowG',['#F4F6F8','#C9D5E1'],0,1)
+  +lg('snowNight',['#9AA9C6','#5F6F93'],0,1)
+  +`<linearGradient id="snowTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBFCFD"/><stop offset="1" stop-color="#C7D3E0"/></linearGradient>`
+  +lg('chWall',['#B98B80','#93695F'])+lg('chRoof',['#8DB3A6','#5F8A7D'])
+  +lg('stone',['#D3C8B8','#A99B88'])+lg('ochre',['#D8C29A','#B09670'])+lg('greyStone',['#BFC5C9','#8E979E'])
+  +lg('slate',['#4E5568','#2C3140'])+lg('redRoof',['#8A4238','#5E2B25'])
+  +lg('win',['#FFE3A3','#E9A54E'],0,1)
+  +`<radialGradient id="glow"><stop offset="0" stop-color="#FFD98A" stop-opacity=".55"/><stop offset="1" stop-color="#FFD98A" stop-opacity="0"/></radialGradient>`
+  +`<radialGradient id="glowStrong"><stop offset="0" stop-color="#FFE7B0" stop-opacity=".9"/><stop offset="1" stop-color="#FFD98A" stop-opacity="0"/></radialGradient>`
+  +lg('logGrad',['#9C6E46','#7E5534','#5A3A20'],0,1)
+  +`<pattern id="logs" width="40" height="17" patternUnits="userSpaceOnUse"><rect width="40" height="17" fill="url(#logGrad)"/><rect y="15.8" width="40" height="1.2" fill="#3B2412" opacity=".6"/><path d="M8,6 h10 M26,10 h7" stroke="#3B2412" stroke-width=".7" opacity=".3"/></pattern>`
+  +`<pattern id="brick" width="12" height="6" patternUnits="userSpaceOnUse"><path d="M0,6 H12 M6,0 V3 M0,3 H12 M0,3 V6" stroke="#7E5A51" stroke-width=".6" opacity=".35" fill="none"/></pattern>`
+  +`<pattern id="blocks" width="28" height="14" patternUnits="userSpaceOnUse"><path d="M0,14 H28 M0,7 H28 M14,0 V7 M0,7 V14 M28,7 V14" stroke="#5E5446" stroke-width=".7" opacity=".22" fill="none"/></pattern>`
+  +`<pattern id="planks" width="60" height="12" patternUnits="userSpaceOnUse"><rect width="60" height="12" fill="#A4794F"/><rect y="11" width="60" height="1" fill="#5E4129" opacity=".5"/><rect x="38" width="1" height="12" fill="#5E4129" opacity=".35"/></pattern>`
+  +lg('interior',['#2E1E14','#4E3423'],0,1)
+  +lg('counterTop',['#D3A475','#AD7F52'],0,1)+lg('counterFront',['#7F532F','#58371C'],0,1)
+  +`<linearGradient id="pastry" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EDC67E"/><stop offset=".55" stop-color="#C98A3D"/><stop offset="1" stop-color="#93591E"/></linearGradient>`
+  +lg('cup',['#FAF7F1','#E3DCCF','#B9AF9E'])+lg('sleeve',['#A36D3F','#6E4524'])
+  +`<linearGradient id="syrup" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DE9C46"/><stop offset=".5" stop-color="#B66A1F"/><stop offset="1" stop-color="#7A410F"/></linearGradient>`
+  +lg('wood',['#906340','#5F3D22'],0,1)+lg('woodH',['#B07F55','#7A5233'])
+  +lg('pole',['#4A5060','#1A1D26'])
+  +lg('pantsDark',['#3B3F4C','#22252E'])+lg('pantsDenim',['#4D6286','#2D3B57'])
+  +lg('boot',['#6B4A30','#36251A'],0,1)
+  +lg('river',['#5F8FB0','#3D6A8C','#2C5070'],0,1)
+  +lg('riverNight',['#2B4166','#1A2A47'],0,1)
+  +lg('ice',['#F5F8FA','#C9D8E4'],1,1)
+  +lg('hull',['#FFFFFF','#DCE2E8','#AEB8C2'],0,1)
+  +lg('metal',['#9BA4AE','#5E6772'])
+  +lg('sash',['#B3322B','#7E211C'])
+  +lg('sled',['#C99A62','#8F6236'],0,1)
+  +lg('trunk',['#6E5A4A','#3E3128'])
+  +lg('float',['#2F5DA8','#1C3A70'])
+  +`<filter id="blur" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="4"/></filter>`
+  +`<filter id="blurS" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="1.4"/></filter>`
+  +`<filter id="blurL" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>`;
+ return `<svg class="svgdefs" aria-hidden="true" focusable="false"><defs>${d}</defs></svg>`;
+}
+
+const shadow=(cx,cy,rx,ry,op=.3,f='blur')=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#1F2A40" opacity="${op}" filter="url(#${f})"/>`;
+
+/* A person. Feet at (0,0), about 232 tall at scale 1. o: skin (0-5), hair colour, style long|mid|short,
+   coat key, hat key, pants id, plus extras: scarf, sash (worn), holdSash, map, headset, apron, noShadow, noHat. */
+function person(o){
+ const sk=SKIN[o.skin||0], skinG=`url(#skin${o.skin||0})`, h=o.hair||'#3A2418';
+ const C=COATS[o.coat||'teal'], coatG=`url(#coat-${o.coat||'teal'})`, H=HATS[o.hat||'mustard'];
+ const pants=o.pants||'url(#pantsDark)', glove=o.glove||'#2B2E38', style=o.style||'short';
+ let hairBack='';
+ if(style==='long') hairBack=`<path d="M-15,-206 C-19,-190 -20,-176 -18,-160 C-10,-156 10,-156 18,-160 C20,-176 19,-190 15,-206 Z" fill="${h}"/><path d="M8,-200 C14,-186 16,-172 16,-160 L18,-160 C20,-176 19,-190 15,-206 Z" fill="#000" opacity=".2"/>`;
+ else if(style==='mid') hairBack=`<path d="M-15,-206 C-17,-195 -17,-184 -15,-176 C-8,-173 8,-173 15,-176 C17,-184 17,-195 15,-206 Z" fill="${h}"/><path d="M9,-200 C13,-192 14,-182 13,-176 L15,-176 C17,-184 17,-195 15,-206 Z" fill="#000" opacity=".2"/>`;
+ else hairBack=`<path d="M-13.5,-206 C-14.5,-198 -14,-192 -13,-189 L13,-189 C14,-192 14.5,-198 13.5,-206 Z" fill="${h}"/>`;
+ const fringe = style==='short'
+  ? `<path d="M-13,-203 C-13,-211 -6,-214 0,-214 C6,-214 13,-211 13,-203 C9,-206 -5,-207 -13,-203 Z" fill="${h}"/>`
+  : `<path d="M-12.8,-202 C-13,-212 -6,-214 0,-214 C6,-214 13,-212 12.8,-202 C8,-207 -4,-208 -12.8,-202 Z" fill="${h}"/>`;
+ const sash = o.sash ? `
+  <path d="M-25,-110 Q0,-104 25,-110 L25.5,-100 Q0,-94 -25.5,-100 Z" fill="url(#sash)"/>
+  <path d="M-24,-107 l5,3.5 l5,-3.5 l5,3.5 l5,-3.5 l5,3.5 l5,-3.5 l5,3.5 l5,-3.5 l5,3.5 l4,-2.5" fill="none" stroke="#E2B860" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M-24,-102 l5,3.5 l5,-3.5 l5,3.5 l5,-3.5 l5,3.5 l5,-3.5 l5,3.5 l5,-3.5 l5,3.5 l4,-2.5" fill="none" stroke="#2F4F86" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M25,-104 L26,-100 L31,-62 L24,-62 L21,-98 Z" fill="#8C2420"/>
+  <path d="M24,-90 l3,2.5 l3,-2.5 M24.5,-80 l3,2.5 l3,-2.5 M25,-70 l3,2.5 l3,-2.5" stroke="#E2B860" stroke-width="1.1" fill="none"/>
+  <g stroke="#8C2420" stroke-width="1" stroke-linecap="round"><path d="M25,-62 v6"/><path d="M27,-62 v7"/><path d="M29,-62 v6"/><path d="M31,-62 v7"/></g>` : '';
+ const apron = o.apron ? `<path d="M-16,-150 H16 L19,-96 Q0,-92 -19,-96 Z" fill="${o.apron}"/><path d="M-16,-150 H16 L16.6,-142 H-16.6 Z" fill="#000" opacity=".12"/><path d="M-10,-120 h20" stroke="#000" stroke-width="1" opacity=".15"/>` : '';
+ let right;
+ if(o.map) right=`<path d="M19,-170 C30,-166 31,-150 30,-138 C29,-130 24,-126 16,-122 L10,-124 L9,-131 L19,-136 C20,-146 20,-156 19,-170 Z" fill="${C[2]}"/>
+   <g transform="translate(-6 -134) rotate(-6)"><polygon points="0,0 22,-2 24,14 2,16" fill="#F4EDE0"/><polygon points="11,-1 13,15 2,16 0,0" fill="#E4DACA"/><path d="M4,5 L19,4 M5,10 L13,9" stroke="#2C5E67" stroke-width="1.1" opacity=".7"/><path d="M15,7 l3,0" stroke="#9B2F2F" stroke-width="2" stroke-linecap="round"/></g>
+   <ellipse cx="12" cy="-124" rx="5.5" ry="4.5" fill="${glove}"/>`;
+ else if(o.holdSash) right=`<path d="M19,-170 C30,-166 31,-150 30,-138 C29,-130 24,-126 16,-122 L10,-124 L9,-131 L19,-136 C20,-146 20,-156 19,-170 Z" fill="${C[2]}"/>
+   <path d="M2,-134 C10,-138 18,-132 22,-124 L26,-70 L18,-70 L15,-120 C12,-126 6,-126 2,-126 Z" fill="url(#sash)"/>
+   <path d="M17,-118 l3,2.5 l3,-2.5 M18,-106 l3,2.5 l3,-2.5 M19,-94 l3,2.5 l3,-2.5 M19.5,-82 l3,2.5 l3,-2.5" stroke="#E2B860" stroke-width="1.2" fill="none"/>
+   <g stroke="#8C2420" stroke-width="1.1" stroke-linecap="round"><path d="M19,-70 v6"/><path d="M21.5,-70 v7"/><path d="M24,-70 v6"/></g>
+   <ellipse cx="12" cy="-126" rx="5.5" ry="4.5" fill="${glove}"/>`;
+ else if(o.wave) right=`<path d="M19,-170 C28,-170 34,-180 36,-196 L42,-214 C44,-218 38,-220 36,-216 L28,-198 C26,-188 22,-182 18,-180 Z" fill="${C[2]}"/><ellipse cx="40" cy="-218" rx="5" ry="6" fill="${glove}"/>`;
+ else right=`<path d="M19,-170 C29,-166 31,-150 30,-128 L29,-104 C26,-100 22,-100 20,-104 L18,-150 Z" fill="${C[2]}"/><ellipse cx="24.5" cy="-100" rx="5" ry="6" fill="${glove}" opacity=".95"/>`;
+ const scarf = o.scarf ? `<path d="M-14,-178 C-6,-172 6,-172 14,-178 L15,-170 C6,-165 -6,-165 -15,-170 Z" fill="${o.scarf}"/><path d="M6,-170 L9,-142 L2,-142 L0,-168 Z" fill="${o.scarf}"/><path d="M6,-170 L9,-142 L6,-142 Z" fill="#000" opacity=".2"/><g stroke="${o.scarf}" stroke-width="1.2"><path d="M3,-142 v4"/><path d="M5.5,-142 v5"/><path d="M8,-142 v4"/></g>` : '';
+ const headset = o.headset ? `<path d="M-13.5,-204 C-14,-222 14,-222 13.5,-204" fill="none" stroke="#22252E" stroke-width="2.2"/><rect x="-16" y="-206" width="5" height="9" rx="2" fill="#22252E"/><path d="M-14,-198 C-14,-190 -9,-188 -4,-188" stroke="#22252E" stroke-width="1.4" fill="none"/>` : '';
+ const hat = o.noHat ? '' : `
+  <path d="M-13.5,-207 C-13.5,-222 -6,-226 0,-226 C6,-226 13.5,-222 13.5,-207 Z" fill="url(#hat-${o.hat||'mustard'})"/>
+  <path d="M-7,-208 V-222 M-2.3,-208 V-225 M2.3,-208 V-225 M7,-208 V-222" stroke="#000" stroke-width=".8" opacity=".15"/>
+  <rect x="-14.5" y="-211" width="29" height="7" rx="3" fill="${o.band||'#EFE6D4'}"/><rect x="-14.5" y="-207" width="29" height="3" rx="1.5" fill="#000" opacity=".15"/>
+  ${o.pompom===false?'':`<circle cx="0" cy="-228" r="5" fill="${o.band||'#EFE6D4'}"/><circle cx="-1.6" cy="-229.6" r="2" fill="#fff" opacity=".6"/>`}`;
+ return `<g transform="translate(${o.x} ${o.y}) scale(${o.sc||1})">
+  ${o.noShadow?'':shadow(0,1,38,7,.3)}
+  ${hairBack}
+  <rect x="-13" y="-98" width="11.5" height="88" rx="5" fill="${pants}"/>
+  <rect x="1.5" y="-98" width="11.5" height="88" rx="5" fill="${pants}"/><rect x="8" y="-96" width="5" height="84" rx="2.5" fill="#000" opacity=".22"/>
+  <path d="M-15,-16 C-15,-20 -13,-22 -10,-22 H-1 V0 H-19 C-20,-8 -17,-12 -15,-16 Z" fill="url(#boot)"/>
+  <path d="M1,-22 H10 C13,-22 15,-20 15,-16 C17,-12 20,-8 19,0 H1 Z" fill="url(#boot)"/>
+  <rect x="-19" y="-2" width="18" height="3" rx="1" fill="#1E140C"/><rect x="1" y="-2" width="18.5" height="3" rx="1" fill="#1E140C"/>
+  <path d="M-14,-24 h13 v4 h-13z" fill="#D9D2C6"/><path d="M1,-24 h13 v4 h-13z" fill="#B9B1A4"/>
+  <path d="M-19,-170 C-29,-166 -31,-150 -30,-128 L-29,-104 C-26,-100 -22,-100 -20,-104 L-18,-150 Z" fill="${C[0]}"/>
+  <ellipse cx="-24.5" cy="-100" rx="5" ry="6" fill="${glove}"/>
+  <path d="M-21,-172 C-8,-177 8,-177 21,-172 L26,-96 C10,-91 -10,-91 -26,-96 Z" fill="${coatG}"/>
+  <path d="M0,-174 V-93" stroke="#000" stroke-width="1.2" opacity=".35"/>
+  <path d="M-20,-150 C-22,-130 -22,-115 -21,-100" stroke="#fff" stroke-width="2" opacity=".15" fill="none" stroke-linecap="round"/>
+  ${apron}${sash}${right}
+  <rect x="-5" y="-188" width="10" height="12" fill="${sk.d}"/>
+  <path d="M-15,-176 C-8,-170 8,-170 15,-176 C12,-182 -12,-182 -15,-176 Z" fill="${o.collar||'#E9E3D8'}"/>
+  ${scarf}
+  <ellipse cx="0" cy="-200" rx="12.5" ry="15" fill="${skinG}"/>
+  <ellipse cx="-12.2" cy="-199" rx="2" ry="3.2" fill="${sk.d}"/>
+  <path d="M-8.5,-204.5 Q-5.5,-206 -2.5,-204.8 M2.5,-204.8 Q5.5,-206 8.5,-204.5" stroke="${o.brow||h}" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+  <ellipse cx="-5.2" cy="-200.5" rx="1.5" ry="1.9" fill="#1F2433"/><ellipse cx="5.2" cy="-200.5" rx="1.5" ry="1.9" fill="#1F2433"/>
+  <circle cx="-4.7" cy="-201.1" r=".5" fill="#fff"/><circle cx="5.7" cy="-201.1" r=".5" fill="#fff"/>
+  <path d="M0.5,-199 L1.8,-194.2 L-0.4,-193.7" stroke="${sk.d}" stroke-width="1.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M-3.2,-189.6 Q0,-187.2 3.2,-189.6" stroke="#7A3E30" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+  ${o.glasses?`<g fill="none" stroke="#2A2A30" stroke-width="1"><circle cx="-5.2" cy="-200.5" r="3.6"/><circle cx="5.2" cy="-200.5" r="3.6"/><path d="M-1.6,-200.8 h3.2"/></g>`:''}
+  ${o.grey?`<path d="M-12.8,-202 C-13,-212 -6,-214 0,-214 C6,-214 13,-212 12.8,-202 C8,-207 -4,-208 -12.8,-202 Z" fill="${h}"/>`:fringe}
+  ${hat}${headset}
+ </g>`;
+}
+
+/* the player's look, from the saved profile */
+function playerLook(p, extra){
+ const style = p.style || (p.gender==='fille'?'long':p.gender==='garcon'?'short':'mid');
+ return Object.assign({skin:p.skin??1, hair:(HAIR[p.hair??1]||HAIR[1]).c, style, coat:'teal', hat:'mustard', scarf:'#9B2F2F', pants:'url(#pantsDark)'}, extra||{});
+}
+
+/* ---------- scene pieces ---------- */
+function snowfall(n, seed, night){
+ let s=seed||7; const r=()=>(s=(s*9301+49297)%233280)/233280; let g='';
+ for(let i=0;i<n;i++) g+=`<circle class="flake" cx="${(r()*960).toFixed(1)}" cy="${(r()*520).toFixed(1)}" r="${(.9+r()*1.9).toFixed(1)}" opacity="${((night?.35:.5)+r()*.45).toFixed(2)}" style="animation-duration:${(9+r()*9).toFixed(1)}s;animation-delay:${(-r()*18).toFixed(1)}s"/>`;
+ return `<g fill="#fff">${g}</g>`;
+}
+function chateau(x,y,s,op){
+ return `<g transform="translate(${x} ${y}) scale(${s})" opacity="${op??.82}">
+ <rect x="-154" y="52" width="308" height="130" fill="url(#chWall)"/><rect x="-154" y="52" width="308" height="130" fill="url(#brick)"/>
+ <polygon points="-162,54 162,54 142,24 -142,24" fill="url(#chRoof)"/>
+ <rect x="-48" y="0" width="96" height="182" fill="url(#chWall)"/><rect x="-48" y="0" width="96" height="182" fill="url(#brick)"/>
+ <polygon points="-58,2 58,2 24,-60 -24,-60" fill="url(#chRoof)"/>
+ <g fill="url(#chRoof)"><polygon points="-34,-14 -20,-14 -27,-28"/><polygon points="-7,-20 7,-20 0,-36"/><polygon points="20,-14 34,-14 27,-28"/></g>
+ <rect x="-1" y="-66" width="2" height="8" fill="#5F8A7D"/>
+ <rect x="-138" y="32" width="38" height="150" fill="url(#chWall)"/><polygon points="-142,34 -96,34 -119,-14" fill="url(#chRoof)"/>
+ <rect x="100" y="32" width="38" height="150" fill="url(#chWall)"/><polygon points="96,34 142,34 119,-14" fill="url(#chRoof)"/>
+ <g fill="#F5D394" opacity=".78">
+  <rect x="-34" y="20" width="7" height="11" rx="1"/><rect x="-16" y="20" width="7" height="11" rx="1"/><rect x="2" y="20" width="7" height="11" rx="1"/><rect x="20" y="20" width="7" height="11" rx="1"/>
+  <rect x="-34" y="44" width="7" height="11" rx="1"/><rect x="2" y="44" width="7" height="11" rx="1"/><rect x="20" y="44" width="7" height="11" rx="1"/>
+  <rect x="-88" y="66" width="6" height="10" rx="1"/><rect x="-72" y="66" width="6" height="10" rx="1"/><rect x="66" y="66" width="6" height="10" rx="1"/><rect x="82" y="66" width="6" height="10" rx="1"/>
+  <rect x="-126" y="52" width="6" height="10" rx="1"/><rect x="114" y="52" width="6" height="10" rx="1"/>
+  <rect x="-88" y="96" width="6" height="10" rx="1"/><rect x="-72" y="96" width="6" height="10" rx="1"/><rect x="66" y="96" width="6" height="10" rx="1"/><rect x="82" y="96" width="6" height="10" rx="1"/>
+ </g></g>`;
+}
+function snowCap(x1,x2,yTop,peakX,peakY){ /* scalloped snow on a gable roof */
+ const steps=7, w=(x2-x1)/steps; let p=`M${x1},${yTop} L${peakX},${peakY} L${x2},${yTop}`;
+ for(let i=steps;i>0;i--){const a=x1+i*w, b=a-w; p+=` C${a-w*.3},${yTop+6} ${b+w*.3},${yTop+4} ${b},${yTop+(i%2?5:2)}`;}
+ return `<path d="${p} Z" fill="url(#snowTop)"/>`;
+}
+function oldHouse(x,y,w,h,wall,roof,shutter,seed){
+ const peak=y-w*.48, cx=x+w/2;
+ let wins='';
+ const cols=w>140?2:1;
+ for(let r=0;r<2;r++) for(let c=0;c<cols;c++){
+  const wx= cols===1? cx-15 : x+w*.2+c*(w*.6-30)/(cols-1||1), wy=y+30+r*80;
+  if(wy+46>y+h-10) continue;
+  wins+=`<rect x="${wx}" y="${wy}" width="30" height="44" fill="url(#win)"/><path d="M${wx+15},${wy} V${wy+44} M${wx},${wy+22} H${wx+30}" stroke="#3A3226" stroke-width="2"/><rect x="${wx-2}" y="${wy-2}" width="34" height="48" fill="none" stroke="#EFE7DA" stroke-width="3"/><rect x="${wx-5}" y="${wy+45}" width="40" height="5" rx="1" fill="#F4F6F8"/>`
+   +(shutter?`<path d="M${wx-6},${wy} h6 v44 h-6z M${wx+30},${wy} h6 v44 h-6z" fill="${shutter}"/>`:'');
+ }
+ return `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${wall})"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#blocks)"/>
+ <rect x="${x+w-10}" y="${y}" width="10" height="${h}" fill="#000" opacity=".1"/>
+ <polygon points="${x-12},${y+4} ${cx},${peak} ${x+w+12},${y+4}" fill="url(#${roof})"/><polygon points="${cx},${peak} ${x+w+12},${y+4} ${cx+w*.3},${y+4}" fill="#000" opacity=".18"/>
+ ${snowCap(x-6,x+w+6,y,cx,peak+5)}${wins}</g>`;
+}
+function lampPost(x,y,night){
+ return `${shadow(x,y+2,24,5,.3,'blurS')}<rect x="${x-5}" y="${y-266}" width="10" height="268" rx="3" fill="url(#pole)"/>
+ <rect x="${x-13}" y="${y-300}" width="26" height="38" rx="3" fill="#1F2230"/><rect x="${x-9}" y="${y-295}" width="18" height="28" rx="2" fill="url(#win)"/>
+ <path d="M${x-17},${y-298} L${x},${y-314} L${x+17},${y-298} Z" fill="#1F2230"/><path d="M${x-15},${y-301} L${x},${y-316} L${x+15},${y-301} Q${x},${y-305} ${x-15},${y-301}Z" fill="#F4F6F8"/>
+ <circle cx="${x}" cy="${y-280}" r="${night?70:40}" fill="url(#${night?'glowStrong':'glow'})"/>`;
+}
+function snowGround(y,night){ return `<path d="M0,${y} Q240,${y-12} 480,${y-4} T960,${y-8} V540 H0 Z" fill="url(#${night?'snowNight':'snowG'})"/>`; }
+function mapleTree(x,y,s){
+ return `<g transform="translate(${x} ${y}) scale(${s})">${shadow(0,2,30,5,.22,'blurS')}
+ <path d="M-6,0 L-4,-90 L-20,-140 M-4,-90 L10,-150 M-4,-60 L-30,-96 M4,-70 L26,-110 M-14,-120 L-26,-150 M10,-150 L2,-176" stroke="url(#trunk)" stroke-width="8" stroke-linecap="round" fill="none"/>
+ <path d="M-7,0 L-5,-92 L5,-92 L7,0 Z" fill="url(#trunk)"/>
+ <path d="M-30,-96 q4,-3 8,0 M26,-110 q-4,-3 -8,0 M-20,-140 q4,-3 8,0 M10,-150 q4,-3 8,0" stroke="#F4F6F8" stroke-width="3" stroke-linecap="round" fill="none"/>
+ <path d="M-4,-150 L2,-176" stroke="#F4F6F8" stroke-width="2" opacity=".7"/></g>`;
+}
+function bucket(x,y){ /* sap bucket on a tree */
+ return `<g transform="translate(${x} ${y})"><path d="M-7,0 L7,0 L6,14 L-6,14 Z" fill="url(#metal)"/><path d="M-8,0 Q0,-4 8,0" fill="#C9D2DA"/><path d="M-8,-2 L8,-2 L4,-7 L-4,-7Z" fill="#7C8792"/><rect x="-1" y="-10" width="2" height="5" fill="#5E6772"/></g>`;
+}
+
+/* ===== Player profile for Como en casa (Spanish). No passport on the Spanish site, so the game asks for a name and a look. ===== */
+const STORE_KEY='sgCasa.v1';
+const Store={
+ get(){ try{ return JSON.parse(localStorage.getItem(STORE_KEY))||null; }catch(e){ return Store._mem||null; } },
+ set(p){ Store._mem=p; try{ localStorage.setItem(STORE_KEY, JSON.stringify(p)); }catch(e){} },
+ clear(){ Store._mem=null; try{ localStorage.removeItem(STORE_KEY); }catch(e){} }
+};
+/* agreement helper: {m|f} picks the masculine or feminine form for the player */
+function agree(p){ return p && (p.agree||(p.gender==='fille'?'f':'m')); }
+function fmt(text,p){
+ const a=agree(p);
+ return String(text).replace(/\{([^{}|]*)\|([^{}]*)\}/g,(m,mm,ff)=>a==='f'?ff:mm).replace(/\[nom\]/g,(p&&p.name)||'amigo');
+}
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+const SKIN_ES=['Muy clara','Clara','Media','Morena clara','Morena','Muy morena'], HAIR_ES=['Negro','Castaño oscuro','Castaño','Pelirrojo','Rubio'];
+
+/* Character creator. host: element; onDone(profile). */
+function mountCreator(host, onDone, existing){
+ const p=Object.assign({name:'',gender:'fille',agree:'f',skin:2,hair:0,style:null}, existing||{});
+ const opt=(name,val,label,checked,extra='')=>`<label ${extra}><input type="radio" name="${name}" value="${val}" ${checked?'checked':''}>${label}</label>`;
+ host.innerHTML=`<form class="card creator" novalidate>
+  <div class="preview"><svg viewBox="-70 -250 140 262" role="img" aria-label="Tu personaje"><g class="pv"></g></svg></div>
+  <div>
+   <h2>Crea tu personaje</h2>
+   <p class="note" style="margin:0 0 14px">You're the guest of a family in Cartagena. Choose your name and your look.</p>
+   <div class="field"><label class="lab" for="cr-name">¿Cómo te llamas?</label>
+    <input type="text" id="cr-name" maxlength="20" autocomplete="off" value="${esc(p.name)}" placeholder="Tu nombre"></div>
+   <fieldset class="field"><legend>Eres…</legend><div class="choices">
+    ${opt('gender','fille','una chica',p.gender==='fille')}${opt('gender','garcon','un chico',p.gender==='garcon')}${opt('gender','nb','no binario',p.gender==='nb')}</div></fieldset>
+   <fieldset class="field agreeRow" ${p.gender==='nb'?'':'hidden'}><legend>Para la concordancia (bienvenido / bienvenida), usa:</legend><div class="choices">
+    ${opt('agree','m','el masculino',p.agree==='m')}${opt('agree','f','el femenino',p.agree==='f')}</div></fieldset>
+   <fieldset class="field"><legend>Piel</legend><div class="choices">
+    ${SKIN.map((s,i)=>opt('skin',i,`<span style="background:${s.m}"></span>`,p.skin===i,`class="swatch" title="${SKIN_ES[i]}" aria-label="${SKIN_ES[i]}"`)).join('')}</div></fieldset>
+   <fieldset class="field"><legend>Pelo</legend><div class="choices">
+    ${HAIR.map((s,i)=>opt('hair',i,`<span style="background:${s.c}"></span>`,p.hair===i,`class="swatch" title="${HAIR_ES[i]}" aria-label="${HAIR_ES[i]}"`)).join('')}</div>
+    <div class="choices" style="margin-top:8px">${opt('style','long','largo',p.style==='long')}${opt('style','mid','mediano',p.style==='mid')}${opt('style','short','corto',p.style==='short')}</div></fieldset>
+   <button class="btn primary" type="submit">¡Listo! Vamos</button>
+   <p class="note err" hidden>Escribe tu nombre para continuar. (Write your name to continue.)</p>
+  </div></form>`;
+ const f=host.querySelector('form'), pv=host.querySelector('.pv');
+ const read=()=>{
+  const g=f.gender.value; p.gender=g; p.name=f.querySelector('#cr-name').value.trim();
+  p.agree = g==='fille'?'f': g==='garcon'?'m': (f.agree.value||'m');
+  p.skin=+f.skin.value; p.hair=+f.hair.value;
+  p.style = f.style.value || (g==='fille'?'long':g==='garcon'?'short':'mid');
+  f.querySelector('.agreeRow').hidden = g!=='nb';
+  pv.innerHTML = person(Object.assign(playerLook(p),{x:0,y:0,noShadow:false}));
+ };
+ if(!p.style){ p.style = p.gender==='fille'?'long':p.gender==='garcon'?'short':'mid'; f.querySelector(`input[name=style][value=${p.style}]`).checked=true; }
+ f.addEventListener('input', e=>{
+  if(e.target.name==='gender'){ const d=e.target.value==='fille'?'long':e.target.value==='garcon'?'short':'mid'; f.querySelector(`input[name=style][value=${d}]`).checked=true; }
+  read();
+ });
+ f.addEventListener('submit', e=>{ e.preventDefault(); read();
+  if(!p.name){ f.querySelector('.err').hidden=false; f.querySelector('#cr-name').focus(); return; }
+  p.name=p.name.charAt(0).toUpperCase()+p.name.slice(1);
+  Store.set(p); onDone(p);
+ });
+ read();
+}
+
+/* ===== Cartagena scenes (960 x 540). Caribbean sun from the top left, three tones, contact shadows.
+   Adapted from the French Dakar scenes (La teranga): colonial houses with wooden balconies and bougainvillea,
+   Bazurto market with Wayuu bags, the plaza of San Basilio de Palenque with Benkos Biohó, a barrio pitch, a night patio. ===== */
+const NPC={
+ vale:{name:'Vale', role:'Tu hermana anfitriona', look:{skin:4,hair:'#1E1612',style:'long',coat:'magenta',noHat:true,scarf:''}},
+ yolanda:{name:'Yolanda Palacios', role:'Tu mamá anfitriona', look:{skin:4,hair:'#1E1612',style:'mid',coat:'saffron',noHat:true,collar:'#F4EFE6'}},
+ dona:{name:'Doña Rosa', role:'Vendedora de mochilas', look:{skin:3,hair:'#2A1A12',style:'mid',coat:'emerald',noHat:true,glasses:true,collar:'#F2C46D'}},
+ ruben:{name:'Rubén', role:'Fabricante de tambores, Palenque', pitch:.85, look:{skin:5,hair:'#1E1612',style:'short',coat:'olive',noHat:true,collar:'#F4EFE6'}},
+ samuel:{name:'Samuel', role:'10 años, tu hermano anfitrión', pitch:1.35, look:{skin:4,hair:'#1E1612',style:'short',coat:'yellow',noHat:true,collar:'#2A4E9A'}},
+ wilson:{name:'Wilson Palacios', role:'Tu papá anfitrión, músico', look:{skin:5,hair:'#1E1612',style:'short',coat:'blue',noHat:true,glasses:true}},
+ carmen:{name:'Abuela Carmen', role:'La abuela', look:{skin:4,hair:'#CFCBC4',style:'mid',grey:true,coat:'plum',noHat:true}}
+};
+function npcFig(id,o){ return person(Object.assign({},NPC[id].look,o)); }
+function faceSVG(look){ return `<svg viewBox="-19 -232 38 46" aria-hidden="true"><rect x="-19" y="-232" width="38" height="46" fill="#C9D6E3"/>${person(Object.assign({},look,{x:0,y:0,noShadow:true}))}</svg>`; }
+const ME=(pl,o)=>person(Object.assign(playerLook(pl,GAME.playerExtra),o));
+
+const CT_DEFS=(()=>{
+ const lg=(id,stops,x2=1,y2=0)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}">${stops.map((c,i)=>`<stop offset="${(i/(stops.length-1)).toFixed(2)}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+ const pat=(id,bg,body)=>`<pattern id="${id}" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="${bg}"/>${body}</pattern>`;
+ return `<defs>${lg('ctSky',['#3D9BDB','#8CCBF0','#F4E3B8'],0,1)}${lg('ctSea',['#3FC1C9','#1E95A8','#156B82'],0,1)}${lg('ctSand',['#F2DDB0','#DDBF86'],0,1)}
+ ${lg('ctYellow',['#F6C64E','#E0A62E'],0,1)}${lg('ctBlue',['#4FA3D6','#2E7DB0'],0,1)}${lg('ctPink',['#E77FA0','#C8577C'],0,1)}${lg('ctOrange',['#F09A4A','#D2752A'],0,1)}${lg('ctGreen',['#6CC08A','#3E9A62'],0,1)}
+ ${lg('ctWall',['#F6D98A','#E8BF62'],0,1)}${lg('ctStone',['#D9C7A2','#B8A27A'],0,1)}${lg('ctWood',['#8A5A34','#5E3A1E'],0,1)}${lg('ctDoor',['#2E7D6A','#1E5A4C'],0,1)}
+ ${lg('ctTarp',['#E2483D','#B8332B'],0,1)}${lg('ctNight',['#14213F','#28406A','#3E5683'],0,1)}${lg('ctNightWall',['#5A4A3A','#3A2E24'],0,1)}${lg('ctBronze',['#6E5A3E','#3E3020'],0,1)}${lg('ctGrass',['#5FA84E','#3E7E34'],0,1)}
+ ${pat('ctW1','#E2483D','<path d="M0,10 L5,4 L10,10 L15,4 L20,10" stroke="#F2C230" stroke-width="2.4" fill="none"/><path d="M0,18 L5,12 L10,18 L15,12 L20,18" stroke="#1F2433" stroke-width="1.6" fill="none"/>')}
+ ${pat('ctW2','#2A7DB0','<rect x="6" y="6" width="8" height="8" transform="rotate(45 10 10)" fill="#F4EFE6"/><rect x="8.5" y="8.5" width="3" height="3" transform="rotate(45 10 10)" fill="#E2483D"/>')}
+ ${pat('ctW3','#3FA36B','<path d="M0,5 H20 M0,15 H20" stroke="#F2C230" stroke-width="2"/><path d="M5,0 L10,10 L15,0" stroke="#C2477A" stroke-width="2" fill="none"/>')}
+ ${pat('ctW4','#F2B84B','<rect x="2" y="2" width="7" height="7" fill="#7A2E5A"/><rect x="11" y="11" width="7" height="7" fill="#2A7DB0"/>')}
+ ${pat('ctW5','#7A2E5A','<path d="M0,0 L20,20 M20,0 L0,20" stroke="#F2B84B" stroke-width="2"/><circle cx="10" cy="10" r="2.5" fill="#3FC1C9"/>')}
+ ${pat('ctTiles','#C9784A','<path d="M0,0 H20 V20" stroke="#9C5630" stroke-width="1" fill="none" opacity=".6"/><rect x="7" y="7" width="6" height="6" fill="#F4E6C6" opacity=".35" transform="rotate(45 10 10)"/>')}
+ ${pat('ctCobble','#B8A27A','<ellipse cx="5" cy="5" rx="4" ry="3" fill="#A68E66"/><ellipse cx="15" cy="15" rx="4" ry="3" fill="#A68E66"/>')}</defs>`;
+})();
+document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute" aria-hidden="true">${CT_DEFS}</svg>`);
+
+/* ---------- shared pieces ---------- */
+function bougainvillea(x,y,n,seed){
+ let s=seed||3; const r=()=>(s=(s*9301+49297)%233280)/233280; let g=`<path d="M${x},${y+40} C${x+20},${y} ${x+60},${y-10} ${x+n*14},${y+6}" stroke="#4A6E2E" stroke-width="3" fill="none"/>`;
+ for(let i=0;i<n*5;i++){ const px=x+r()*n*14, py=y-14+r()*44; g+=`<circle cx="${px.toFixed(0)}" cy="${py.toFixed(0)}" r="${(4+r()*4).toFixed(1)}" fill="${r()<.25?'#3E7A3A':['#D6337A','#E2509A','#B8205E'][i%3]}"/>`; }
+ return g;
+}
+function palm(x,y,s){
+ return `${shadow(x+20*s,y+2,40*s,6*s,.28,'blurS')}<path d="M${x},${y} C${x+6*s},${y-80*s} ${x+2*s},${y-150*s} ${x+18*s},${y-210*s}" stroke="#7A5A3A" stroke-width="${10*s}" fill="none" stroke-linecap="round"/>
+ ${[[-70,-10],[-40,-40],[0,-50],[40,-38],[70,-6],[55,20],[-55,22]].map(([dx,dy])=>`<path d="M${x+18*s},${y-210*s} Q${x+18*s+dx*.5*s},${y-226*s+dy*.4*s} ${x+18*s+dx*s},${y-210*s+dy*s+30*s}" stroke="#3E7A3A" stroke-width="${7*s}" fill="none" stroke-linecap="round"/>`).join('')}`;
+}
+/* a colonial house of the walled city: bright wall, wooden balcony on posts, tall green doors */
+function colonialHouse(x,w,h,wall,door){
+ const y=420-h;
+ return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${wall})"/><rect x="${x+w-10}" y="${y}" width="10" height="${h}" fill="#000" opacity=".12"/>
+ <rect x="${x-6}" y="${y-10}" width="${w+12}" height="12" fill="#B8603A"/><path d="M${x-6},${y-10} h${w+12}" stroke="#8A4228" stroke-width="2"/>
+ ${[.12,.58].map(a=>`<rect x="${x+w*a}" y="${y+18}" width="${w*.28}" height="${h*.3}" fill="${door}"/><path d="M${x+w*a+w*.14},${y+18} V${y+18+h*.3}" stroke="#000" stroke-width="1" opacity=".3"/>`).join('')}
+ <rect x="${x+4}" y="${y+h*.42}" width="${w-8}" height="8" fill="url(#ctWood)"/>${Array.from({length:Math.floor((w-16)/9)},(_,i)=>`<path d="M${x+10+i*9},${y+h*.42} v-26" stroke="#4A2E18" stroke-width="2"/>`).join('')}<path d="M${x+4},${y+h*.42-26} H${x+w-4}" stroke="#4A2E18" stroke-width="3"/>
+ <path d="M${x+14},${y+h*.42+8} l-6,18 M${x+w-14},${y+h*.42+8} l6,18" stroke="#4A2E18" stroke-width="3"/>
+ <rect x="${x+w*.34}" y="${y+h*.6}" width="${w*.32}" height="${h*.4}" rx="3" fill="${door}"/><path d="M${x+w*.5},${y+h*.6} V${y+h}" stroke="#000" stroke-width="1.4" opacity=".35"/>`;
+}
+
+/* ---------- 1. La casa de los Palacios (patio in Getsemaní) ---------- */
+function sceneCasa(pl){
+ return `<rect width="960" height="540" fill="url(#ctSky)"/>
+ ${palm(860,300,1)}
+ <rect x="0" y="110" width="960" height="320" fill="url(#ctWall)"/><rect x="0" y="104" width="960" height="12" fill="#B8603A"/>
+ <rect x="0" y="380" width="960" height="50" fill="#D9A84A" opacity=".45"/>
+ ${bougainvillea(10,100,16,4)}${bougainvillea(640,100,12,9)}
+ <!-- tall green door with an iron knocker -->
+ ${shadow(140,432,70,5,.25,'blurS')}<rect x="80" y="200" width="120" height="230" rx="4" fill="url(#ctDoor)"/><path d="M140,204 V430" stroke="#123E34" stroke-width="2"/>
+ ${[240,290,340,390].map(y=>`<rect x="90" y="${y}" width="40" height="34" fill="none" stroke="#123E34" stroke-width="1.4" opacity=".6"/><rect x="150" y="${y}" width="40" height="34" fill="none" stroke="#123E34" stroke-width="1.4" opacity=".6"/>`).join('')}
+ <circle cx="128" cy="318" r="7" fill="none" stroke="#C9A24A" stroke-width="3"/>
+ <!-- window with wooden bars -->
+ <rect x="690" y="170" width="140" height="140" fill="#F4EFE6"/><rect x="698" y="178" width="124" height="124" fill="#3A2A1A"/>
+ ${Array.from({length:9},(_,i)=>`<rect x="${704+i*13}" y="178" width="6" height="124" fill="url(#ctWood)"/>`).join('')}<rect x="690" y="306" width="140" height="10" fill="url(#ctWood)"/>
+ <!-- family photo on the wall -->
+ ${shadow(450,250,74,5,.2,'blurS')}<rect x="370" y="150" width="160" height="104" rx="2" fill="#7A4E2C"/><rect x="380" y="160" width="140" height="84" fill="#E8D9B8"/>
+ <rect x="380" y="160" width="140" height="84" fill="url(#ctSky)" opacity=".5"/>
+ <g transform="translate(450 244) scale(.3)">${npcFig('wilson',{x:-150,y:0,noShadow:true})}${npcFig('carmen',{x:-50,y:0,noShadow:true})}${npcFig('yolanda',{x:50,y:0,noShadow:true})}${npcFig('samuel',{x:150,y:0,sc:.8,noShadow:true})}</g>
+ <!-- rocking chair -->
+ ${shadow(620,432,50,5,.25,'blurS')}<path d="M590,430 Q620,440 650,430" stroke="url(#ctWood)" stroke-width="5" fill="none"/><path d="M596,428 L600,360 M644,428 L640,360 M600,394 H640 M600,360 H640" stroke="#5E3A1E" stroke-width="5"/>${Array.from({length:5},(_,i)=>`<path d="M${604+i*8},362 V392" stroke="#C9A86A" stroke-width="2"/>`).join('')}
+ <!-- floor -->
+ <rect y="430" width="960" height="110" fill="url(#ctTiles)"/><rect y="430" width="960" height="110" fill="#000" opacity=".06"/>
+ ${npcFig('yolanda',{x:500,y:478,sc:1.02})}
+ ${npcFig('vale',{x:760,y:490,sc:1})}
+ ${ME(pl,{x:280,y:512,sc:1.1})}`;
+}
+
+/* ---------- 2. El mercado de Bazurto: Wayuu bags ---------- */
+function mochila(x,y,p,s=1){
+ return `${shadow(x+26*s,y+60*s,20*s,3*s,.25,'blurS')}<path d="M${x+6*s},${y} Q${x+26*s},${y-46*s} ${x+46*s},${y}" stroke="#3A2A1A" stroke-width="${3*s}" fill="none"/>
+ <path d="M${x},${y} H${x+52*s} L${x+48*s},${y+58*s} Q${x+26*s},${y+64*s} ${x+4*s},${y+58*s} Z" fill="url(#${p})"/><rect x="${x}" y="${y}" width="${52*s}" height="${6*s}" fill="#1F2433" opacity=".35"/>
+ <path d="M${x+40*s},${y+2*s} L${x+38*s},${y+58*s}" stroke="#000" stroke-width="${6*s}" opacity=".12"/>${[0,1,2].map(i=>`<path d="M${x+(14+i*12)*s},${y+58*s} v${10*s}" stroke="#F2C230" stroke-width="${2*s}"/>`).join('')}`;
+}
+function sceneBazurto(pl){
+ return `<rect width="960" height="540" fill="url(#ctSky)"/>
+ <rect y="140" width="960" height="290" fill="#EBD8B0"/>
+ <path d="M0,40 H960 V84 H0 Z" fill="url(#ctTarp)"/><path d="M0,84 Q60,96 120,84 Q180,96 240,84 Q300,96 360,84 Q420,96 480,84 Q540,96 600,84 Q660,96 720,84 Q780,96 840,84 Q900,96 960,84" fill="#B8332B"/>
+ <path d="M0,84 H960" stroke="#7E2620" stroke-width="2"/>${[120,480,840].map(x=>`<rect x="${x-5}" y="84" width="10" height="346" fill="url(#ctWood)"/>`).join('')}
+ <path d="M130,120 H460 M500,120 H830" stroke="#3A2A1A" stroke-width="3"/>
+ ${[['ctW1',150],['ctW2',220],['ctW3',290],['ctW4',360],['ctW5',530],['ctW2',600],['ctW1',670],['ctW3',740]].map(([p,x],i)=>mochila(x,150+(i%2)*14,p,1.05)).join('')}
+ <!-- fruit crates -->
+ ${shadow(830,430,70,5,.25,'blurS')}<rect x="760" y="380" width="140" height="50" fill="url(#ctWood)"/>${Array.from({length:12},(_,i)=>`<circle cx="${772+(i%6)*24}" cy="${376-Math.floor(i/6)*12}" r="11" fill="${['#F2C230','#E2483D','#7CC243'][i%3]}"/>`).join('')}
+ <rect y="430" width="960" height="110" fill="url(#ctCobble)"/><rect y="430" width="960" height="8" fill="#000" opacity=".08"/>
+ ${npcFig('dona',{x:470,y:410,sc:1,noShadow:true})}
+ <polygon points="300,350 680,350 700,366 280,366" fill="url(#counterTop)"/>
+ <rect x="280" y="366" width="420" height="80" fill="url(#ctWood)"/><rect x="684" y="366" width="16" height="80" fill="#000" opacity=".16"/>${shadow(490,452,220,7,.3)}
+ ${mochila(320,300,'ctW1',.8)}${mochila(400,300,'ctW2',.8)}${mochila(560,300,'ctW3',.8)}
+ <g font-family="Manrope,Arial,sans-serif" font-weight="800" font-size="13" fill="#1F2433"><rect x="318" y="356" width="50" height="16" rx="3" fill="#FFF8EC"/><text x="343" y="368" text-anchor="middle">$120.000</text><rect x="398" y="356" width="50" height="16" rx="3" fill="#FFF8EC"/><text x="423" y="368" text-anchor="middle">$90.000</text><rect x="558" y="356" width="50" height="16" rx="3" fill="#FFF8EC"/><text x="583" y="368" text-anchor="middle">$90.000</text></g>
+ ${npcFig('vale',{x:820,y:500,sc:1})}
+ ${ME(pl,{x:170,y:512,sc:1.1})}`;
+}
+
+/* ---------- 3. San Basilio de Palenque: the plaza, Benkos Biohó, drums ---------- */
+function benkos(x,y){ /* bronze figure on a plinth, one arm raised, a broken chain */
+ return `${shadow(x,y+4,70,7,.3,'blurS')}<rect x="${x-56}" y="${y-60}" width="112" height="60" fill="url(#ctStone)"/><rect x="${x-62}" y="${y-68}" width="124" height="10" fill="#A68E66"/><rect x="${x+44}" y="${y-60}" width="12" height="60" fill="#000" opacity=".12"/>
+ <g fill="url(#ctBronze)"><path d="M${x-16},${y-68} L${x-12},${y-150} Q${x},${y-160} ${x+12},${y-150} L${x+16},${y-68} Z"/><circle cx="${x}" cy="${y-170}" r="14"/>
+ <path d="M${x+10},${y-148} L${x+34},${y-196} L${x+42},${y-192} L${x+20},${y-140} Z"/><path d="M${x-10},${y-148} L${x-30},${y-110} L${x-22},${y-106} L${x-4},${y-138} Z"/></g>
+ <g stroke="#8A7A5A" stroke-width="3" fill="none"><circle cx="${x+40}" cy="${y-200}" r="5"/><circle cx="${x+48}" cy="${y-210}" r="5"/><circle cx="${x-28}" cy="${y-104}" r="5"/></g>`;
+}
+function tambor(x,y,s,c){
+ return `${shadow(x,y+2,22*s,4*s,.28,'blurS')}<path d="M${x-18*s},${y-70*s} L${x-14*s},${y} H${x+14*s} L${x+18*s},${y-70*s} Z" fill="url(#ctWood)"/><ellipse cx="${x}" cy="${y-70*s}" rx="${18*s}" ry="${5*s}" fill="#E8D9B8"/>
+ ${[0,1,2,3].map(i=>`<path d="M${x-16*s+i*10*s},${y-66*s} L${x-12*s+i*8*s},${y-4*s}" stroke="${c}" stroke-width="${2*s}"/>`).join('')}<path d="M${x-17*s},${y-40*s} H${x+17*s}" stroke="${c}" stroke-width="${3*s}"/>`;
+}
+function scenePalenque(pl){
+ return `<rect width="960" height="540" fill="url(#ctSky)"/>
+ <path d="M0,300 Q200,250 420,280 T960,260 V360 H0Z" fill="#6FA35A"/>
+ ${colonialHouse(-10,200,240,'ctBlue','#2E7D6A')}${colonialHouse(660,150,210,'ctOrange','#2E5A8A')}${colonialHouse(806,170,250,'ctPink','#2E7D6A')}
+ <path d="M300,420 C300,330 340,280 380,262 C420,250 470,250 500,270" stroke="#5E3A1E" stroke-width="14" fill="none"/>
+ <g fill="#3E8E3A">${[[360,250],[400,232],[450,240],[500,262],[330,276],[420,262]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="34"/>`).join('')}</g>
+ ${benkos(520,420)}
+ <rect y="420" width="960" height="120" fill="url(#ctSand)"/><g fill="#C9A86A" opacity=".5">${Array.from({length:30},(_,i)=>`<circle cx="${(i*67)%960}" cy="${440+(i*37)%90}" r="1.6"/>`).join('')}</g>
+ <!-- drum stand -->
+ ${shadow(170,152,100,4,.18,'blurS')}<rect x="60" y="120" width="220" height="30" rx="4" fill="#2B2D42"/><rect x="63" y="123" width="214" height="24" rx="3" fill="none" stroke="#E9C77B" stroke-width="1" opacity=".55"/>
+ ${shadow(170,454,120,6,.3)}<rect x="56" y="380" width="228" height="70" fill="url(#ctWood)"/><rect x="50" y="374" width="240" height="8" fill="#5E3A1E"/>
+ ${tambor(96,374,1,'#E2483D')}${tambor(160,374,1.25,'#F2C230')}${tambor(232,374,1.05,'#3FA36B')}
+ ${npcFig('ruben',{x:350,y:500,sc:1.05})}
+ ${npcFig('vale',{x:780,y:506,sc:.98})}
+ ${ME(pl,{x:640,y:512,sc:1.1})}`;
+}
+
+/* ---------- 4. La cancha del barrio ---------- */
+function sceneCancha(pl){
+ return `<rect width="960" height="540" fill="url(#ctSky)"/>
+ ${colonialHouse(-20,180,220,'ctYellow','#2E7D6A')}${colonialHouse(170,160,190,'ctGreen','#8A4228')}${colonialHouse(640,170,230,'ctPink','#2E5A8A')}${colonialHouse(820,160,200,'ctBlue','#2E7D6A')}
+ ${palm(380,380,.9)}${palm(560,390,.8)}
+ <rect y="380" width="960" height="160" fill="url(#ctGrass)"/><path d="M0,380 H960" stroke="#2E5E26" stroke-width="3"/>
+ <path d="M120,520 L210,400 H750 L840,520" stroke="#F4F4F0" stroke-width="3" fill="none" opacity=".75"/><ellipse cx="480" cy="452" rx="60" ry="14" stroke="#F4F4F0" stroke-width="3" fill="none" opacity=".75"/>
+ ${shadow(480,404,60,4,.25,'blurS')}<path d="M430,404 V340 H530 V404" stroke="#F4F4F0" stroke-width="6" fill="none" stroke-linecap="round"/>
+ ${[0,1,2,3,4].map(i=>`<path d="M${438+i*22},342 L${444+i*20},400" stroke="#E8E2D6" stroke-width="1" opacity=".7"/>`).join('')}
+ ${shadow(560,500,10,3,.3,'blurS')}<circle cx="560" cy="490" r="10" fill="#F4F4F0"/><path d="M556,484 l3,4 l5,-1 l-1,5 l3,3 l-5,1 l-1,4 l-3,-4 l-5,1 l2,-5 z" fill="#F2C230"/>
+ ${shadow(250,510,10,3,.3,'blurS')}<circle cx="250" cy="500" r="10" fill="#F4F4F0"/><path d="M245,496 l7,-3 l6,4 l-2,7 l-8,0 z" fill="#2B2D42"/>
+ ${[120,200,880].map((x,i)=>`<g transform="translate(${x} ${400+i*4}) scale(.45)">${person({x:0,y:0,coat:['yellow','blue','rust'][i],skin:[4,5,3][i],hair:'#1E1612',style:'short',noHat:true})}</g>`).join('')}
+ ${npcFig('samuel',{x:680,y:505,sc:.9})}
+ ${ME(pl,{x:330,y:512,sc:1.1})}`;
+}
+
+/* ---------- 5. La gran cena (night patio) ---------- */
+function sceneCena(pl){
+ let s=4; const r=()=>(s=(s*9301+49297)%233280)/233280; let stars='';
+ for(let i=0;i<50;i++) stars+=`<circle cx="${(r()*960).toFixed(0)}" cy="${(r()*110).toFixed(0)}" r="${(.5+r()*1).toFixed(1)}" fill="#fff" opacity="${(.3+r()*.6).toFixed(2)}"/>`;
+ const bulbs=Array.from({length:22},(_,i)=>{const x=i*45+10,y=118+Math.sin(i/21*Math.PI)*38;return `<circle cx="${x}" cy="${y+5}" r="10" fill="url(#glowStrong)"/><circle cx="${x}" cy="${y+5}" r="2.8" fill="${['#FFE2A0','#FFB4A8','#A9D8FF'][i%3]}"/>`;}).join('');
+ return `<rect width="960" height="540" fill="url(#ctNight)"/>${stars}
+ <rect x="0" y="130" width="960" height="300" fill="url(#ctNightWall)"/><rect x="0" y="124" width="960" height="10" fill="#6A3A28"/>
+ ${bougainvillea(20,130,14,7)}
+ <rect x="80" y="220" width="120" height="210" rx="4" fill="#173A32"/>
+ <path d="M0,118 Q480,170 960,118" stroke="#1A1D26" stroke-width="1.2" fill="none"/>${bulbs}
+ <rect y="430" width="960" height="110" fill="url(#ctTiles)"/><rect y="430" width="960" height="110" fill="#0E1630" opacity=".45"/>
+ <circle cx="480" cy="380" r="300" fill="url(#glow)" opacity=".6"/>
+ ${npcFig('wilson',{x:250,y:450,sc:.95})}${npcFig('carmen',{x:360,y:446,sc:.92})}${npcFig('yolanda',{x:600,y:450,sc:.95})}${npcFig('samuel',{x:700,y:456,sc:.8})}
+ <!-- table: fried fish, coconut rice, patacones -->
+ ${shadow(480,520,240,10,.35)}<rect x="250" y="452" width="460" height="16" rx="5" fill="#E8D9B8"/><rect x="270" y="468" width="16" height="60" fill="#5E3A1E"/><rect x="674" y="468" width="16" height="60" fill="#5E3A1E"/>
+ <ellipse cx="400" cy="448" rx="60" ry="12" fill="#F4F4F0"/><path d="M356,446 Q390,428 430,444 L452,434 L448,452 L430,450 Q392,462 356,446 Z" fill="#C9822E"/><circle cx="370" cy="443" r="2" fill="#1F2433"/>
+ <ellipse cx="520" cy="448" rx="50" ry="11" fill="#F4F4F0"/><ellipse cx="520" cy="444" rx="38" ry="8" fill="#B88A5A"/><g fill="#8A5A2E">${Array.from({length:10},(_,i)=>`<circle cx="${492+i*6}" cy="${443+(i%2)*2}" r="1.6"/>`).join('')}</g>
+ <ellipse cx="620" cy="448" rx="36" ry="9" fill="#F4F4F0"/>${[0,1,2,3].map(i=>`<ellipse cx="${604+i*10}" cy="${444-(i%2)*2}" rx="8" ry="5" fill="#E2B05A" stroke="#B8862E"/>`).join('')}
+ ${npcFig('vale',{x:830,y:500,sc:1})}
+ ${ME(pl,{x:130,y:512,sc:1.08})}`;
+}
+
+/* ---------- Map: Cartagena bay, the walled city, the road to Palenque ---------- */
+function sceneMap(){
+ return `<rect width="960" height="540" fill="url(#ctSea)"/>
+ <g stroke="#7FD6DE" stroke-width="1" opacity=".35">${Array.from({length:25},(_,i)=>`<path d="M${i*40},0 V540"/>`).join('')}${Array.from({length:14},(_,i)=>`<path d="M0,${i*40} H960"/>`).join('')}</g>
+ <path d="M220,0 H960 V540 H520 C480,500 470,450 430,420 C390,390 350,400 320,360 C290,320 300,270 260,230 C230,200 200,160 220,110 Z" fill="url(#ctSand)" stroke="#C9A86A" stroke-width="3"/>
+ <path d="M430,420 C470,440 520,470 560,540" stroke="#1E95A8" stroke-width="40" fill="none" opacity=".9"/>
+ <g fill="#6FA35A" opacity=".7">${[[700,120],[780,200],[860,140],[820,320],[900,420],[700,420],[640,300]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="38"/>`).join('')}</g>
+ <!-- the walled city -->
+ <path d="M280,150 L400,130 L450,190 L430,270 L350,290 L290,240 Z" fill="#E8C67A" stroke="#8A6A3C" stroke-width="7" stroke-linejoin="round"/>
+ <g fill="#D8A85A">${[[310,170],[350,165],[390,160],[320,210],[360,205],[400,200],[340,250],[380,245]].map(([x,y])=>`<rect x="${x}" y="${y}" width="24" height="16" rx="2"/>`).join('')}</g>
+ ${[[280,150],[400,130],[450,190],[430,270],[350,290],[290,240]].map(([x,y])=>`<path d="M${x-9},${y} l9,-9 l9,9 l-9,9 z" fill="#8A6A3C"/>`).join('')}
+ <!-- Getsemaní and the fortress -->
+ <g fill="#E2CC9E">${[[440,300],[470,320],[500,300],[420,330]].map(([x,y])=>`<rect x="${x}" y="${y}" width="24" height="16" rx="2"/>`).join('')}</g>
+ <!-- road to Palenque -->
+ <path d="M520,360 C600,330 700,250 780,170 C820,130 880,80 950,40" stroke="#2B2D42" stroke-width="3" stroke-dasharray="6 7" fill="none"/>
+ <path d="M370,210 C420,250 460,300 470,330 C520,370 600,390 640,410 M640,410 C720,330 790,220 840,120 M840,120 C760,260 600,450 260,440 M260,440 C380,380 480,300 560,280" stroke="#9B2F2F" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round" fill="none"/>`;
+}
+const MAP_PINS={casa:[470,330], bazurto:[640,410], palenque:[840,120], cancha:[260,440], cena:[560,280]};
+const SCENES={casa:sceneCasa, bazurto:sceneBazurto, palenque:scenePalenque, cancha:sceneCancha, cena:sceneCena};
+
+/* ===== Como en casa · Cartagena, Colombia (Español 30-3Y extra, report id 40) =====
+   Ported from the French 20-3Y stop "La teranga" (Dakar): a host family, a gift for each person before the big dinner.
+   Spanish 30-3Y focus: relationships (a host family, getting along, respect: tú / usted); possessive adjectives (mi, tu, su, nuestro)
+   and long-form possessives / possessive pronouns (mío, tuyo, suyo, el mío, la tuya…); comparatives and superlatives
+   (más / menos … que, tan … como, mejor, peor, mayor, menor, el más … de, -ísimo).
+   Culture: costeño Spanish, Getsemaní and the walled city, Bazurto market, the mochila wayuu, San Basilio de Palenque and Benkos Biohó,
+   champeta, la Selección Colombia, arroz con coco and the palenqueras.
+   Text markup: [[word|standard Spanish|English]] (costeño words), {masc|fem}, [nom]. */
+const GAME={id:'cartagena', title:'Como en casa', place:'Cartagena', eyebrow:'Español 30-3Y · Extra · Cartagena, Colombia',
+ introName:'Llegada a Cartagena', mapAria:'Mapa de Cartagena y de San Basilio de Palenque', playerExtra:{noHat:true, scarf:'', coat:'cream'},
+ mapLabels:`<span class="maplabel river" style="left:3%;top:8%">mar Caribe</span><span class="maplabel" style="left:26%;top:16%">la ciudad amurallada</span><span class="maplabel" style="left:58%;top:4%;font-size:1.3cqw">hacia Palenque (50 km) →</span>`,
+ lede:"Tu familia anfitriona, los Palacios, te recibe con los brazos abiertos. ¡Encuentra un regalo para cada persona antes de la gran cena del viernes!",
+ ledeEn:"Your host family, the Palacios, welcome you with open arms. Find a gift for each person before Friday's big dinner!",
+ endText:"Gracias a ti, cada persona de la familia Palacios recibió un regalo, y la cena duró toda la noche. Ahora tienes una familia en Cartagena.",
+ endTextEn:"Thanks to you, everyone in the Palacios family got a gift, and dinner lasted all night. Now you have a family in Cartagena."};
+
+const INTRO={who:'vale', steps:[
+ {t:'npc', text:"¡Bienvenid{o|a} a Cartagena, [nom]! Soy Valentina, tu hermana anfitriona. Pero todo el mundo me dice Vale. [[¿Qué más?|¿Qué tal? (Colombia)|What's up?]]", en:"Welcome to Cartagena, [nom]! I'm Valentina, your host sister. But everyone calls me Vale. What's up?"},
+ {t:'choice', prompt:"Contesta a Vale.", en:"Answer Vale.", opts:[
+  {txt:"¡Todo bien, gracias! Es mi primera visita a Colombia.", ok:true},
+  {txt:"¡Todo bien, gracias! Es mío primera visita a Colombia.", why:"Antes del nombre va la forma corta: mi primera visita. Mío va después del nombre o solo (una visita mía, es la mía).", whyEn:"Before a noun, use the short form mi. Mío goes after the noun or alone."},
+  {txt:"¡Todo bien, gracias! Es mis primera visita a Colombia.", why:"Mis es para el plural. Una visita: mi primera visita.", whyEn:"Mis is plural. Use mi."}]},
+ {t:'npc', text:"[[¡Ajá!|Sí, claro (costeño)|Yeah!]] Aquí en la costa somos así: alegres y muy familiares. Mi familia te está esperando en la casa. ¡Mi casa es tu casa!", en:"Yeah! Here on the coast we're like that: cheerful and very family-oriented. My family is waiting for you at home. My house is your house!"},
+ {t:'npc', text:"El viernes, mi mamá va a preparar una cena grandísima para ti. ¡Va a ser tu fiesta!", en:"On Friday, my mom is making a huge dinner for you. It'll be your party!"},
+ {t:'choice', prompt:"Quieres darle las gracias a la familia. Díselo a Vale.", en:"You want to thank the family. Tell Vale.", opts:[
+  {txt:"Quiero comprarle un regalo a cada persona de tu familia.", ok:true},
+  {txt:"Quiero comprarle un regalo a cada persona de tuya familia.", why:"Antes del nombre: tu familia. Tuya va después del nombre o solo (la familia tuya, la tuya).", whyEn:"Before a noun, use tu. Tuya goes after the noun or alone."},
+  {txt:"Quiero comprarle un regalo a cada persona de su familia.", why:"Le hablas a Vale de tú: tu familia. Su familia sería la familia de otra persona (o de usted).", whyEn:"You talk to Vale with tú: tu familia."}]},
+ {t:'npc', text:"¡Qué detalle! Yo te ayudo. ¡Vamos, [[mi llave|mi amigo, mi amiga (costeño)|my friend]]! Primero, a la casa.", en:"How thoughtful! I'll help you. Come on, my friend! First, home."},
+ {t:'card', title:"Cartagena de Indias", text:"Cartagena está en la costa del Caribe, en el norte de Colombia. Su centro histórico está rodeado por una muralla de piedra de más de diez kilómetros, construida para proteger la ciudad de los piratas. Desde 1984, el puerto, las fortalezas y el centro histórico son patrimonio de la humanidad de la UNESCO. En la costa, la gente habla un español rápido y musical: el español costeño.", en:"Cartagena is on the Caribbean coast in northern Colombia. Its historic centre is surrounded by a stone wall over ten kilometres long, built to protect the city from pirates. Since 1984, the port, fortresses and historic centre have been a UNESCO World Heritage Site. On the coast, people speak a fast, musical Spanish: costeño Spanish."}
+]};
+
+const STOPS=[
+{id:'casa', name:'La casa de los Palacios', sub:'La familia anfitriona', who:'yolanda', toast:'Rumbo a la casa de los Palacios, en Getsemaní…',
+ steps:[
+ {t:'npc', text:"¡Bienvenid{o|a} a nuestra casa, [nom]! Yo soy Yolanda, la mamá de Vale. Estás en tu casa.", en:"Welcome to our home, [nom]! I'm Yolanda, Vale's mom. Make yourself at home."},
+ {t:'choice', prompt:"La señora Palacios es una adulta. Contesta con respeto.", en:"Mrs. Palacios is an adult. Answer respectfully.", opts:[
+  {txt:"Muchas gracias, señora. ¡Su casa es preciosa!", ok:true},
+  {txt:"Muchas gracias, señora. ¡Tu casa es preciosa!", why:"Con una adulta que no conoces bien, usa usted: su casa.", whyEn:"With an adult you don't know well, use usted: su casa."},
+  {txt:"Muchas gracias, señora. ¡Su casa es precioso!", why:"Casa es femenino: preciosa.", whyEn:"Casa is feminine: preciosa."}]},
+ {t:'npc', text:"Mira la foto. Este es mi esposo, Wilson. Es músico y toca en un grupo de champeta. Este es nuestro hijo, Samuel: tiene diez años y vive para el fútbol. Y esta es la abuela Carmen, la mamá de Wilson.", en:"Look at the photo. This is my husband, Wilson. He's a musician and plays in a champeta band. This is our son, Samuel: he's ten and lives for soccer. And this is Grandma Carmen, Wilson's mother."},
+ {t:'fill', prompt:"Habla de Samuel.", en:"Talk about Samuel.", before:"Samuel vive para el fútbol.", after:"equipo favorito es la Selección Colombia.", opts:['Su','Sus','Suyo'], ans:'Su',
+  why:{'Sus':"Sus es para el plural. Un equipo: su equipo.", 'Suyo':"Suyo va después del nombre o solo (el equipo suyo, el suyo). Antes del nombre: su equipo."}},
+ {t:'fill', prompt:"Habla de Wilson y Yolanda.", en:"Talk about Wilson and Yolanda.", before:"Wilson y Yolanda tienen dos hijos.", after:"hijos se llaman Vale y Samuel.", opts:['Sus','Su','Suyos'], ans:'Sus',
+  why:{'Su':"Hijos es plural: sus hijos.", 'Suyos':"Suyos va después del nombre (los hijos suyos). Antes del nombre: sus hijos."}},
+ {t:'choice', prompt:"Yolanda te pregunta por tu familia. Compara.", en:"Yolanda asks about your family. Compare.", opts:[
+  {txt:"Mi hermana es mayor que yo, y mi hermano es menor.", ok:true},
+  {txt:"Mi hermana es mayor de yo, y mi hermano es menor.", why:"Para comparar dos personas, usa que: mayor que yo.", whyEn:"To compare two people, use que."},
+  {txt:"Mi hermana es más mayor que yo, y mi hermano es menor.", why:"Mayor ya es comparativo: no digas más mayor. Es mayor que yo.", whyEn:"Mayor is already comparative: don't say más mayor."}]},
+ {t:'npc', text:"¡Qué bonito! Aquí la abuela vive con nosotros. Ella es la persona más sabia de la familia, ¡y la más madrugadora!", en:"How lovely! Here, Grandma lives with us. She's the wisest person in the family, and the earliest riser!"},
+ {t:'choice', prompt:"Usa el superlativo para hablar de tu familia.", en:"Use the superlative to talk about your family.", opts:[
+  {txt:"En mi familia, mi abuelo es el más divertido de todos.", ok:true},
+  {txt:"En mi familia, mi abuelo es el más divertido que todos.", why:"En el superlativo, el grupo va con de: el más divertido de todos.", whyEn:"In the superlative, the group takes de."},
+  {txt:"En mi familia, mi abuelo es la más divertida de todos.", why:"Abuelo es masculino: el más divertido.", whyEn:"Abuelo is masculine: el más divertido."}]},
+ {t:'npc', who:'vale', text:"(En voz baja) Oye, a mi mamá le encantan las mochilas wayuu. ¡Vamos al mercado de Bazurto, es el mercado más grande de la ciudad!", en:"(Quietly) Hey, my mom loves Wayuu bags. Let's go to Bazurto market, it's the biggest market in the city!"},
+ {t:'clue', text:"Regalo para Yolanda: una mochila wayuu, en el mercado de Bazurto."},
+ {t:'card', title:"La familia en la costa", text:"En la costa caribe de Colombia, muchas familias son grandes y unidas. Es normal que los abuelos vivan con sus hijos y sus nietos. Los domingos, la familia se reúne a comer, y por la tarde los vecinos sacan las sillas a la puerta de la casa para conversar. A los adultos que no conoces bien, se les habla de usted.", en:"On Colombia's Caribbean coast, many families are big and close. It's normal for grandparents to live with their children and grandchildren. On Sundays the family gets together to eat, and in the afternoon neighbours bring chairs out to the front door to chat. You use usted with adults you don't know well."}
+ ]},
+{id:'bazurto', name:'El mercado de Bazurto', sub:'Comparar y regatear', who:'dona', toast:'Rumbo al mercado de Bazurto…',
+ steps:[
+ {t:'npc', text:"¡Buenas, [[mi amor|cariño (forma amable de hablar en la costa)|honey]]! ¿Qué buscas? Tengo las mochilas más lindas de Bazurto.", en:"Hi, honey! What are you looking for? I have the prettiest bags in Bazurto."},
+ {t:'npc', who:'vale', text:"Doña Rosa siempre dice eso. ¡Pero es verdad! Mira los precios.", en:"Doña Rosa always says that. But it's true! Look at the prices."},
+ {t:'npc', text:"La mochila roja cuesta ciento veinte mil pesos. La azul cuesta noventa mil, y la verde también noventa mil.", en:"The red bag costs 120,000 pesos. The blue one costs 90,000, and the green one also 90,000."},
+ {t:'choice', prompt:"Compara los precios.", en:"Compare the prices.", opts:[
+  {txt:"La mochila azul es tan cara como la verde.", ok:true},
+  {txt:"La mochila azul es más cara que la verde.", why:"Cuestan lo mismo (noventa mil): tan cara como.", whyEn:"They cost the same: tan cara como."},
+  {txt:"La mochila azul es tan cara que la verde.", why:"Con tan, se usa como: tan cara como.", whyEn:"Tan takes como, not que."}]},
+ {t:'choice', prompt:"¿Cuál es la más cara?", en:"Which is the most expensive?", opts:[
+  {txt:"La roja es la más cara de las tres.", ok:true},
+  {txt:"La roja es la más cara que las tres.", why:"En el superlativo, el grupo va con de: la más cara de las tres.", whyEn:"In the superlative, the group takes de."},
+  {txt:"La roja es la menos cara de las tres.", why:"La roja cuesta ciento veinte mil: es la más cara, no la menos cara.", whyEn:"The red one costs the most."}]},
+ {t:'fill', prompt:"Le dices a Doña Rosa cuál prefieres.", en:"You tell Doña Rosa which one you prefer.", before:"La azul es bonita, pero la roja es", after:"bonita que la azul.", opts:['más','tan','mejor'], ans:'más',
+  why:{'tan':"Tan va con como (tan bonita como). Aquí comparas con que: más bonita que.", 'mejor':"No se dice mejor bonita. Con un adjetivo: más bonita que."}},
+ {t:'npc', text:"¡Tienes buen ojo! La tejieron mujeres wayuu en La Guajira. Para ti, ciento diez mil.", en:"You have a good eye! Wayuu women wove it in La Guajira. For you, 110,000."},
+ {t:'npc', who:'vale', text:"(En voz baja) En el mercado se regatea. Pide un precio mejor, pero con cariño.", en:"(Quietly) At the market you bargain. Ask for a better price, but kindly."},
+ {t:'choice', prompt:"Regatea con Doña Rosa, con respeto.", en:"Bargain with Doña Rosa, respectfully.", opts:[
+  {txt:"Está un poco cara. ¿Me la puede dejar en un precio mejor, señora?", ok:true},
+  {txt:"Está un poco cara. ¿Me la puede dejar en un precio más mejor, señora?", why:"Mejor ya es comparativo: no digas más mejor. Di: un precio mejor.", whyEn:"Mejor is already comparative: don't say más mejor."},
+  {txt:"Está un poco cara. ¿Me la puede dejar en un precio peor, señora?", why:"Peor es más malo. ¡Tú quieres un precio mejor (más bajo)!", whyEn:"Peor means worse. You want a better price."}]},
+ {t:'npc', text:"[[¡Eche!|¡Vaya! (costeño)|Wow!]] Bueno, cien mil, porque eres la visita de los Palacios. Y para la abuela, llévale café de la Sierra Nevada. ¡Es el mejor café de Colombia!", en:"Wow! OK, 100,000, because you're the Palacios's guest. And for Grandma, take her coffee from the Sierra Nevada. It's the best coffee in Colombia!"},
+ {t:'clue', text:"Tienes la mochila wayuu para Yolanda y café para la abuela Carmen. Próxima parada: San Basilio de Palenque."},
+ {t:'card', title:"La mochila wayuu", text:"Los wayuu son un pueblo indígena de La Guajira, en el norte de Colombia y en Venezuela. Las mujeres wayuu tejen a mano las mochilas, con colores vivos y dibujos geométricos llamados kanaas. Una mochila grande puede tardar varias semanas. En los mercados de Colombia es normal regatear, siempre con una sonrisa. La moneda es el peso colombiano.", en:"The Wayuu are an Indigenous people of La Guajira, in northern Colombia and Venezuela. Wayuu women hand-weave the bags in bright colours with geometric designs called kanaas. A big bag can take several weeks. In Colombian markets bargaining is normal, always with a smile. The currency is the Colombian peso."}
+ ]},
+{id:'palenque', name:'San Basilio de Palenque', sub:'La música y la memoria', who:'ruben', toast:'En bus hacia San Basilio de Palenque…', sign:'Tambores', signPos:[6.3,22.2,22.9,5.6],
+ steps:[
+ {t:'npc', text:"Bienvenid{o|a} a Palenque. Yo hago tambores, como mi papá y mi abuelo. Este es el tambor alegre, ¡el que más se escucha en las fiestas!", en:"Welcome to Palenque. I make drums, like my dad and my grandfather. This is the tambor alegre, the one you hear most at parties!"},
+ {t:'npc', text:"Mira la estatua de la plaza. Es Benkos Biohó. Hace más de cuatrocientos años, él y otras personas esclavizadas escaparon de Cartagena y fundaron este pueblo libre.", en:"Look at the statue in the square. It's Benkos Biohó. Over four hundred years ago, he and other enslaved people escaped from Cartagena and founded this free town."},
+ {t:'choice', prompt:"Hazle una pregunta a Rubén sobre la historia del pueblo.", en:"Ask Rubén a question about the town's history.", opts:[
+  {txt:"¿Por qué es tan importante Benkos Biohó para ustedes?", ok:true},
+  {txt:"¿Por qué es tanto importante Benkos Biohó para ustedes?", why:"Delante de un adjetivo se usa tan: tan importante. Tanto va con verbos o nombres (tanto como, tantos tambores).", whyEn:"Before an adjective, use tan, not tanto."},
+  {txt:"¿Por qué es tan importante Benkos Biohó para vosotros?", why:"En Colombia (y en toda América Latina) se usa ustedes, no vosotros: para ustedes.", whyEn:"In Colombia, use ustedes, not vosotros."}]},
+ {t:'npc', text:"Porque es el símbolo de nuestra libertad. Aquí hablamos también palenquero, nuestra lengua, que mezcla el español con lenguas de África. Es un lugar de memoria y de orgullo.", en:"Because he's the symbol of our freedom. Here we also speak Palenquero, our language, which mixes Spanish with African languages. It's a place of memory and pride."},
+ {t:'npc', who:'vale', text:"Mi papá es músico… ¡Un tambor de Palenque sería el regalo perfecto para él!", en:"My dad is a musician… A drum from Palenque would be the perfect gift for him!"},
+ {t:'choice', prompt:"Rubén te muestra dos tambores. Elige uno para Wilson.", en:"Rubén shows you two drums. Choose one for Wilson.", opts:[
+  {txt:"Me llevo este tambor. Suena mejor que el otro.", ok:true},
+  {txt:"Me llevo este tambor. Suena más bien que el otro.", why:"El comparativo de bien es mejor: suena mejor que el otro.", whyEn:"The comparative of bien is mejor."},
+  {txt:"Me llevo este tambor. Suena mejor como el otro.", why:"Con mejor, se usa que: mejor que el otro.", whyEn:"Mejor takes que, not como."}]},
+ {t:'npc', text:"¡Buena elección! ¿Y para tu hermana anfitriona? También tengo manillas de colores.", en:"Good choice! And for your host sister? I also have colourful bracelets."},
+ {t:'npc', who:'vale', text:"¡Ay, qué lindas! Pero [nom], tú ya tienes una manilla, ¿no? ¿Esta roja es tuya?", en:"Oh, how pretty! But [nom], you already have a bracelet, right? Is this red one yours?"},
+ {t:'fill', prompt:"Contesta a Vale. La manilla roja es de Rubén; la tuya es azul.", en:"Answer Vale. The red bracelet is Rubén's; yours is blue.", before:"No, esa es de Rubén.", after:"es la azul.", opts:['La mía','Mi','El mío'], ans:'La mía',
+  why:{'Mi':"Mi va antes de un nombre (mi manilla). Sin nombre, usa el pronombre: la mía.", 'El mío':"Manilla es femenino: la mía."}},
+ {t:'clue', text:"Tienes un tambor para Wilson y una manilla para Vale. ¡Falta el regalo de Samuel!"},
+ {t:'card', title:"San Basilio de Palenque", text:"Cartagena fue uno de los puertos más importantes del comercio de personas esclavizadas en América. Muchas personas escaparon y formaron pueblos libres llamados palenques. San Basilio de Palenque, a unos cincuenta kilómetros de Cartagena, fue reconocido como pueblo libre en 1713: es considerado el primer pueblo libre de América. En 2005, la UNESCO lo declaró Obra Maestra del Patrimonio Oral e Inmaterial de la Humanidad. Su lengua, el palenquero, es una lengua criolla con base en el español y en lenguas bantúes.", en:"Cartagena was one of the most important ports of the trade in enslaved people in the Americas. Many people escaped and formed free towns called palenques. San Basilio de Palenque, about 50 km from Cartagena, was recognized as a free town in 1713: it is considered the first free town in the Americas. In 2005, UNESCO declared it a Masterpiece of the Oral and Intangible Heritage of Humanity. Its language, Palenquero, is a creole based on Spanish and Bantu languages."}
+ ]},
+{id:'cancha', name:'La cancha del barrio', sub:'Fútbol con Samuel', who:'samuel', toast:'De vuelta en Cartagena, rumbo a la cancha…',
+ steps:[
+ {t:'npc', text:"¡Ey, [nom]! ¿Juegas con nosotros? ¡Yo soy el mejor jugador del barrio!", en:"Hey, [nom]! Want to play with us? I'm the best player in the neighbourhood!"},
+ {t:'choice', prompt:"Samuel corre rapidísimo. Compárate con él.", en:"Samuel runs super fast. Compare yourself with him.", opts:[
+  {txt:"¡Listo! Pero tú corres más rápido que yo.", ok:true},
+  {txt:"¡Listo! Pero tú corres más rápido que mí.", why:"Después de que, se usa yo: más rápido que yo.", whyEn:"After que, use yo, not mí."},
+  {txt:"¡Listo! Pero tú corres más rápido de yo.", why:"Para comparar, usa que: más rápido que yo.", whyEn:"To compare, use que."}]},
+ {t:'fill', prompt:"Samuel habla de su jugador favorito.", en:"Samuel talks about his favourite player.", before:"Para mí, Luis Díaz es el", after:"jugador de Colombia.", opts:['mejor','más bueno','bueno más'], ans:'mejor',
+  why:{'más bueno':"Para hablar de calidad, el superlativo de bueno es el mejor.", 'bueno más':"El superlativo de bueno es el mejor: el mejor jugador."}},
+ {t:'npc', text:"¡Ay, se me perdió la pelota! ¿Esa es la tuya o la mía? Las dos son blancas…", en:"Oh, I lost track of the ball! Is that one yours or mine? They're both white…"},
+ {t:'choice', prompt:"La pelota con estrellas es de Samuel. Díselo.", en:"The ball with stars is Samuel's. Tell him.", opts:[
+  {txt:"La de las estrellas es la tuya. La mía no tiene dibujos.", ok:true},
+  {txt:"La de las estrellas es el tuyo. El mío no tiene dibujos.", why:"Pelota es femenino: la tuya, la mía.", whyEn:"Pelota is feminine: la tuya, la mía."},
+  {txt:"La de las estrellas es tu. Mi no tiene dibujos.", why:"Sin nombre, usa el pronombre posesivo: la tuya, la mía.", whyEn:"Without a noun, use the possessive pronoun."}]},
+ {t:'npc', text:"Mi sueño es tener la camiseta amarilla de la Selección. Pero es carísima…", en:"My dream is to have the yellow national team jersey. But it's super expensive…"},
+ {t:'npc', text:"¡Mira, un vendedor! Esta camiseta cuesta ochenta mil pesos, y esa otra cuesta ochenta mil también.", en:"Look, a seller! This jersey costs 80,000 pesos, and that other one costs 80,000 too."},
+ {t:'choice', prompt:"Compara las dos camisetas.", en:"Compare the two jerseys.", opts:[
+  {txt:"Esta camiseta cuesta tanto como esa.", ok:true},
+  {txt:"Esta camiseta cuesta tan como esa.", why:"Con un verbo (cuesta), se dice tanto como.", whyEn:"With a verb, use tanto como."},
+  {txt:"Esta camiseta cuesta más que esa.", why:"Cuestan lo mismo (ochenta mil): cuesta tanto como esa.", whyEn:"They cost the same: tanto como."}]},
+ {t:'clue', text:"Compraste una camiseta amarilla de la Selección para Samuel. ¡Ya tienes todos los regalos!"},
+ {t:'card', title:"El fútbol en Colombia", text:"En Colombia, el fútbol se juega en todas partes: en la calle, en la playa y en las canchas de los barrios. Cuando juega la Selección Colombia, mucha gente se pone la camiseta amarilla. Luis Díaz nació en Barrancas, en La Guajira, y empezó a jugar en torneos de su región antes de llegar a los grandes clubes de Europa.", en:"In Colombia, people play soccer everywhere: in the street, on the beach and on neighbourhood fields. When the national team plays, lots of people wear the yellow jersey. Luis Díaz was born in Barrancas, La Guajira, and started playing in local tournaments before reaching Europe's big clubs."}
+ ]},
+{id:'cena', name:'La gran cena', sub:'Los regalos', who:'yolanda', night:true, toast:'De vuelta a casa para la cena…',
+ steps:[
+ {t:'npc', text:"¡A la mesa! Hay pescado frito, arroz con coco y patacones. Aquí comemos todos juntos en el patio.", en:"Dinner's ready! There's fried fish, coconut rice and patacones. Here we all eat together on the patio."},
+ {t:'choice', prompt:"Yolanda te pregunta: «¿Qué tal la comida?»", en:"Yolanda asks: How's the food?", opts:[
+  {txt:"¡Está deliciosa! Es la mejor comida de mi viaje.", ok:true},
+  {txt:"¡Está deliciosa! Es la más buena comida que mi viaje.", why:"El superlativo de buena es la mejor, y el grupo va con de: la mejor comida de mi viaje.", whyEn:"Use la mejor … de."},
+  {txt:"¡Está deliciosa! Es el mejor comida de mi viaje.", why:"Comida es femenino: la mejor comida.", whyEn:"Comida is feminine: la mejor."}]},
+ {t:'choice', prompt:"Dale la mochila a Yolanda (le hablas de usted).", en:"Give the bag to Yolanda (you use usted with her).", opts:[
+  {txt:"Señora Yolanda, este es su regalo: una mochila wayuu.", ok:true},
+  {txt:"Señora Yolanda, este es tu regalo: una mochila wayuu.", why:"Le hablas de usted: su regalo.", whyEn:"You use usted with her: su."},
+  {txt:"Señora Yolanda, este es suyo regalo: una mochila wayuu.", why:"Antes del nombre va la forma corta: su regalo. (Suyo va solo: este regalo es suyo.)", whyEn:"Before a noun, use su."}]},
+ {t:'fill', prompt:"Dale la camiseta a Samuel (le hablas de tú).", en:"Give the jersey to Samuel (you use tú with him).", before:"Samuel, esta camiseta es", after:"!", opts:['tuya','tu','suya'], ans:'tuya',
+  why:{'tu':"Después del verbo ser, sin nombre, usa la forma larga: es tuya.", 'suya':"Samuel tiene diez años: le hablas de tú, así que es tuya."}},
+ {t:'fill', prompt:"Dale el café a la abuela Carmen (le hablas de usted, con respeto).", en:"Give the coffee to Grandma Carmen (use usted, respectfully).", before:"Abuela Carmen, este café es para", after:"desayuno.", opts:['su','sus','tu'], ans:'su',
+  why:{'sus':"Desayuno es singular: su desayuno.", 'tu':"A las personas mayores se les habla de usted por respeto: su desayuno."}},
+ {t:'npc', who:'wilson', text:"¡Un tambor alegre de Palenque! [nom], este es el regalo más bonito que me han dado. ¡Ya verás cómo suena!", en:"A tambor alegre from Palenque! [nom], this is the nicest gift I've ever been given. You'll see how it sounds!"},
+ {t:'fill', prompt:"Samuel quiere tocar el tambor. Wilson le contesta.", en:"Samuel wants to play the drum. Wilson answers him.", before:"No, Samuel, este tambor no es tuyo, es", after:". ¡Pero te lo presto!", opts:['mío','mi','mía'], ans:'mío',
+  why:{'mi':"Mi va antes de un nombre. Después de ser, sin nombre: es mío.", 'mía':"Tambor es masculino: es mío."}},
+ {t:'npc', who:'vale', text:"¿Y para mí? ¡Una manilla! Gracias, [nom]. ¡Es el regalo más lindo del mundo!", en:"And for me? A bracelet! Thanks, [nom]. It's the prettiest gift in the world!"},
+ {t:'order', prompt:"Cuéntale tu semana a la familia, en orden.", en:"Tell the family about your week, in order.", done:"¡Muy bien! Toda la familia aplaude.", items:[
+  "Llegué a la casa de los Palacios, en Getsemaní.",
+  "Compré una mochila wayuu en el mercado de Bazurto.",
+  "Tomé el bus a San Basilio de Palenque.",
+  "Jugué al fútbol con Samuel en la cancha del barrio.",
+  "Les di los regalos en la cena."]},
+ {t:'write', prompt:"Wilson levanta su vaso: «¡Un brindis! [nom], ¿unas palabras?» Escribe tu brindis para la familia (unas 30 palabras).", en:"Wilson raises his glass: \"A toast! [nom], a few words?\" Write your toast to the family (about 30 words).",
+  need:[['comp','a comparative or superlative (más … que, tan … como, mejor, el más …)'],['pos','a possessive (mi, su, nuestra, la mía, la suya…)'],['len','about 30 words']],
+  model:"Gracias por todo. Esta semana fue la mejor de mi vida. Su familia es tan cariñosa como la mía, y Cartagena es la ciudad más bonita que conozco. ¡Ahora esta casa también es mía!"},
+ {t:'npc', text:"Gracias, [nom]. Ahora eres parte de nuestra familia. Cuando quieras, aquí tienes tu casa.", en:"Thank you, [nom]. Now you're part of our family. Whenever you want, this is your home."},
+ {t:'card', title:"El arroz con coco y las palenqueras", text:"En la costa caribe, el arroz con coco acompaña el pescado frito y los patacones (rodajas de plátano verde fritas). En las calles de Cartagena se ven las palenqueras, mujeres de San Basilio de Palenque que venden frutas con vestidos de colores y una ponchera en la cabeza. Son un símbolo de la ciudad y de la cultura afrocolombiana.", en:"On the Caribbean coast, coconut rice goes with fried fish and patacones (fried green plantain slices). In Cartagena's streets you see palenqueras, women from San Basilio de Palenque who sell fruit in colourful dresses with a bowl balanced on their head. They are a symbol of the city and of Afro-Colombian culture."}
+ ]}
+];
+
+/* ===== Word-tile step (Spanish), trimmed from the French kit's shared steps.
+   STEPS.run(s, ctx) renders step s into ctx.act. ctx = { act, P, done(), wrong(), me(text), fb(kind, es, en), onTilesOk(s) } ===== */
+const STEPS=(()=>{
+ const PRAISE=['¡Muy bien!','¡Excelente!','¡Perfecto!','¡Bien hecho!','¡Eso es!','¡Exacto!'];
+ const praise=()=>PRAISE[Math.floor(Math.random()*PRAISE.length)];
+ function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; }
+ function deaccent(s){ return s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’]/g,"'"); }
+ function normTxt(s){ return deaccent(s.toLowerCase()).replace(/\s+([.,!?])/g,'$1').replace(/([¿¡])\s+/g,'$1').replace(/\s+/g,' ').trim(); }
+ const PUNCT_ES={'.':'un punto (.)','!':'signos de exclamación (¡ !)','?':'signos de interrogación (¿ ?)'};
+ /* If the words match an accepted answer and only the end punctuation differs, return [es, en] feedback; else null. */
+ function punctMsg(txt,answers){
+  const end=s=>{ const m=normTxt(s).match(/[.!?]+$/); return m?m[0].slice(-1):''; }, core=s=>normTxt(s).replace(/[.!?¿¡]+/g,'').trim();
+  const mine=end(txt), c=core(txt), hit=answers.filter(a=>core(a)===c);
+  if(!hit.length) return null;
+  const want=end(hit[0]);
+  if(want&&mine!==want) return [`Tus palabras están bien, pero falta la puntuación: esta frase lleva ${PUNCT_ES[want]}.`,`Your words are right, but the punctuation is missing: this sentence needs ${want==='.'?'a period':want==='!'?'¡ and !':'¿ and ?'}.`];
+  return ['Tus palabras están bien. Revisa los signos: en español, ¿ y ¡ abren la frase, y ? y ! la cierran.','Your words are right. Check the marks: in Spanish, ¿ and ¡ open the sentence, ? and ! close it.'];
+ }
+ function joinTiles(a){ return a.reduce((acc,t)=>acc+(acc===''||/[¿¡]$/.test(acc)||/^[.,!?]/.test(t)?'':' ')+t,''); }
+ const promptHTML=(s,P)=>`<p class="prompt">${esc(fmt(s.prompt,P))}</p>${s.en?`<p class="en">${esc(fmt(s.en,P))}</p>`:''}`;
+
+ function run(s,ctx){
+  const act=ctx.act, P=ctx.P, fb=ctx.fb;
+  act.innerHTML='';
+  if(s.t!=='tiles') return false;
+  const built=[];
+  act.innerHTML=promptHTML(s,P)+`<p class="sentence built" aria-live="polite"><span class="muted">Toca las palabras en orden.</span></p><div class="tilebank"></div><div class="row2"><button class="btn" type="button" data-a="clear">Borrar</button><button class="btn primary check" type="button">Comprobar</button></div>`;
+  const bank=act.querySelector('.tilebank'), out=act.querySelector('.built');
+  const tiles=shuffle(s.tiles.map((t,i)=>({t:fmt(t,P),i})));
+  const render=()=>{
+   bank.innerHTML=''; tiles.forEach(o=>{ const b=document.createElement('button'); b.type='button'; b.className='tile'; b.textContent=o.t; b.disabled=built.includes(o);
+    b.addEventListener('click',()=>{ built.push(o); act.querySelector('.fb')?.remove(); render(); }); bank.appendChild(b); });
+   out.innerHTML=built.length?'':'<span class="muted">Toca las palabras en orden.</span>';
+   built.forEach((o,k)=>{ const b=document.createElement('button'); b.type='button'; b.className='tile on'; b.textContent=o.t; b.setAttribute('aria-label','Quitar '+o.t);
+    b.addEventListener('click',()=>{ built.splice(k,1); render(); }); out.appendChild(b); });
+  };
+  render();
+  act.querySelector('[data-a=clear]').addEventListener('click',()=>{ built.length=0; act.querySelector('.fb')?.remove(); render(); });
+  act.querySelector('.check').addEventListener('click',()=>{
+   const txt=joinTiles(built.map(o=>o.t)), answers=(s.answers||[s.answer]).map(a=>fmt(a,P));
+   const hit=answers.find(a=>normTxt(a)===normTxt(txt));
+   if(hit!==undefined){ act.querySelectorAll('button').forEach(b=>b.disabled=true); ctx.me(hit); ctx.onTilesOk&&ctx.onTilesOk(s,hit); fb('ok',s.okMsg||praise()); setTimeout(()=>ctx.done(hit),850); return; }
+   ctx.wrong(); const dg=s.diagnose&&s.diagnose(txt);
+   if(dg){ fb('err',dg); return; }
+   const pm=punctMsg(txt,answers);
+   if(pm){ fb('err',pm[0],pm[1]); return; }
+   const h=built.map(o=>o.t).find(t=>s.hints&&s.hints[t]);
+   fb('err',h?s.hints[h]:(built.length<(s.min||3)?'Tu frase no está completa.':(s.why||'Todavía no. Revisa el pronombre y el orden de las palabras.')),h?null:(built.length<(s.min||3)?'Your sentence is not complete.':s.whyEn));
+  });
+  return true;
+ }
+ return { run, shuffle, deaccent, normTxt, joinTiles, praise };
+})();
+/* ===== Game engine: map -> stops -> dialogue steps. Data comes from GAME, INTRO, STOPS, NPC, SCENES. ===== */
+(function(){
+const $=s=>document.querySelector(s);
+const SPEAK_ICON=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>`;
+let P=null, PR=null, stop=null, stepI=0, mistakes=0;
+const ALL=[Object.assign({id:'intro',name:GAME.introName||'Llegada',sub:'La misión',scene:'map'},INTRO)].concat(STOPS);
+const MAP_LABELS=GAME.mapLabels||'';
+
+function save(){ P.prog=P.prog||{}; P.prog[GAME.id]=PR; Store.set(P); }
+function starsFor(m){ return m<=1?3:m<=3?2:1; }
+function show(id){ ['scrCreate','scrMap','scrStop','scrEnd'].forEach(s=>$('#'+s).hidden=(s!==id)); window.scrollTo({top:0}); }
+function toast(t){ const el=$('#toast'); el.textContent=t; el.hidden=false; clearTimeout(toast._t); toast._t=setTimeout(()=>el.hidden=true,2600); }
+
+/* ---------- text with costeño glosses ---------- */
+function rich(s){
+ s=fmt(s,P);
+ return esc(s).replace(/\[\[([^|\]]+)\|([^|\]]+)\|([^\]]+)\]\]/g,(m,w,std,en)=>{
+  const key=w.toLowerCase();
+  return `<button type="button" class="qc" data-std="${std}" data-en="${en}">${w}</button>`;
+ });
+}
+function plain(s){ return fmt(s,P).replace(/\[\[([^|\]]+)\|[^\]]+\]\]/g,'$1'); }
+function updateCount(){ $('#carnetCount').textContent=PR.clues.length+Object.keys(PR.qc).length; }
+document.addEventListener('click',e=>{
+ const q=e.target.closest('.qc'), pop=$('#pop');
+ if(!q){ pop.hidden=true; return; }
+ const key=q.textContent.toLowerCase(); if(PR&&!PR.qc[key]){ PR.qc[key]=[q.textContent,q.dataset.std,q.dataset.en]; save(); updateCount(); }
+ pop.innerHTML=`<b>${esc(q.textContent)}</b> = ${esc(q.dataset.std)}<br><span style="opacity:.8">${esc(q.dataset.en)}</span>`;
+ pop.hidden=false; const r=q.getBoundingClientRect();
+ pop.style.left=Math.min(window.innerWidth-270,Math.max(8,r.left))+'px'; pop.style.top=(r.bottom+8)+'px';
+});
+
+/* ---------- voice: one Spanish voice only (Natural/Online, then Google; es-MX > es-US > es-419 > es-ES). Never an English voice. ---------- */
+let VOICE=null;
+function rankVoice(v){ const l=v.lang.replace('_','-'), n=v.name||'';
+ let r=/natural|online/i.test(n)?0:/google/i.test(n)?10:20;
+ r+=/^es-MX/i.test(l)?0:/^es-US/i.test(l)?1:/^es-419/i.test(l)?2:/^es-ES/i.test(l)?3:4; return r; }
+function pickVoice(){ if(!('speechSynthesis' in window)) return; const es=speechSynthesis.getVoices().filter(x=>/^es/i.test(x.lang));
+ VOICE=es.sort((a,b)=>rankVoice(a)-rankVoice(b))[0]||null; document.body.classList.toggle('no-tts',!VOICE); syncText(); }
+/* 30-3Y: audio first. People's lines are hidden until the student turns on text (or this computer has no Spanish voice). */
+let voicesSettled=false; setTimeout(()=>{ voicesSettled=true; syncText(); },1500);
+function textShown(){ return $('#optText').checked||(voicesSettled&&!VOICE)||!('speechSynthesis' in window); }
+function syncText(){ const on=textShown(); document.body.classList.toggle('show-text',on); if(PR&&on){ PR.textUsed=PR.textUsed||($('#optText').checked?'student':'novoice'); } }
+if('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; } else document.body.classList.add('no-tts');
+function speak(text,who){
+ if(!('speechSynthesis' in window)) return;
+ pickVoice(); if(!VOICE) return;
+ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(plain(text));
+ u.lang=VOICE.lang; u.voice=VOICE; u.rate=.95; u.pitch=(NPC[who]&&NPC[who].pitch)||1;
+ speechSynthesis.speak(u);
+}
+
+/* ---------- creator ---------- */
+function ensureProfile(then){
+ P=Store.get();
+ if(P&&P.name){ then(); return; }
+ show('scrCreate'); mountCreator($('#scrCreate'),p=>{P=p; then();});
+}
+
+/* ---------- map ---------- */
+function renderMap(){
+ show('scrMap');
+ $('#mapSvg').innerHTML=sceneMap();
+ const nextI=PR.i;
+ const ov=$('#mapOverlay');
+ ov.innerHTML=MAP_LABELS
+  +STOPS.map((s,k)=>{ const i=k+1, [x,y]=MAP_PINS[s.id], st=i<nextI?'done':i===nextI?'next':'locked';
+   return `<button class="pin ${st}" style="left:${x/9.6}%;top:${y/5.4}%" data-i="${i}" ${st==='next'?'':'disabled'} aria-label="${s.name}${st==='done'?' (hecha)':''}"><span class="dot"><i>${st==='done'?'✓':i}</i></span><span class="lbl">${s.name}</span></button>`; }).join('');
+ ov.querySelectorAll('.pin.next').forEach(b=>b.addEventListener('click',()=>travel(+b.dataset.i)));
+ $('#mapLede').innerHTML=esc(fmt(GAME.lede,P))+(GAME.ledeEn?`<span class="en">${esc(fmt(GAME.ledeEn,P))}</span>`:'');
+ $('#mapSvg').setAttribute('aria-label',GAME.mapAria||'Mapa');
+ $('#missionList').innerHTML=STOPS.map((s,k)=>{const i=k+1, st=i<nextI?'done':i===nextI?'next':'';
+  return `<li class="${st}"><span class="n">${st==='done'?'✓':i}</span><span>${s.name}<small>${s.sub}</small></span><span class="st">${PR.stars[s.id]?'★'.repeat(PR.stars[s.id]):''}</span></li>`;}).join('');
+ const nx=STOPS[nextI-1];
+ $('#mapAction').innerHTML= nx?`<button class="btn accent" id="goNext" type="button">Ir a: ${nx.name}</button>`:'';
+ if(nx) $('#goNext').addEventListener('click',()=>travel(nextI));
+}
+function travel(i){ toast(ALL[i].toast||`Rumbo a: ${ALL[i].name}`); runStop(i); }
+
+/* ---------- stop ---------- */
+function runStop(i){
+ stop=ALL[i]; stepI=0; mistakes=0; PR.cur=i;
+ show('scrStop');
+ const svg=$('#stageSvg');
+ svg.ondrop=svg.onclick=svg.ondragover=null;
+ if(stop.page){ PR.comic=PR.comic||{}; PR.comic[stop.id]={placed:[null,null,null,null],bubbles:{}}; }
+ svg.innerHTML = stop.scene==='map' ? sceneMap() : stop.page ? comicSVG() : SCENES[stop.id](P);
+ svg.setAttribute('aria-label', stop.name);
+ const ov=$('#stageOverlay');
+ ov.innerHTML = stop.scene==='map' ? MAP_LABELS : '';
+ if(stop.sign){ const [l,t,w,h]=stop.signPos; ov.innerHTML+=`<div class="sign" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%">${esc(stop.sign)}</div>`; }
+ (stop.signs||[]).forEach(([txt,l,t,w,h,cls])=>{ ov.innerHTML+=`<div class="sign ${cls||''}" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%">${esc(txt)}</div>`; });
+ $('#stopName').textContent=stop.name; $('#stopSub').textContent=stop.sub; $('#stopStars').textContent='';
+ setNpc(stop.who);
+ $('#log').innerHTML=''; $('#act').innerHTML='';
+ step();
+}
+function setNpc(id){ const n=NPC[id]; $('#npcFace').innerHTML=faceSVG(n.look); $('#npcName').textContent=n.name; $('#npcRole').textContent=n.role; }
+function scrollLog(){ const l=$('#log'); l.scrollTop=l.scrollHeight; }
+function npcBubble(who,text,en){
+ const n=NPC[who]; const row=document.createElement('div'); row.className='row npc';
+ row.innerHTML=`<div class="mini">${faceSVG(n.look)}</div><div class="bubble"><span class="who">${esc(n.name)}</span><span class="tx">${rich(text)}</span><span class="aud"><span class="wave">${Array.from({length:18},(_,i)=>`<i style="height:${5+Math.abs(Math.sin(i*1.7+text.length))*14}px"></i>`).join('')}</span></span><button class="say" type="button" aria-label="Escuchar otra vez">${SPEAK_ICON}</button>${en?`<span class="en">${esc(fmt(en,P))}</span>`:''}</div>`;
+ row.querySelector('.say').addEventListener('click',()=>speak(text,who));
+ $('#log').appendChild(row); scrollLog();
+ if($('#optVoice').checked) speak(text,who);
+}
+function meBubble(text){
+ const row=document.createElement('div'); row.className='row me';
+ row.innerHTML=`<div class="mini">${faceSVG(playerLook(P,GAME.playerExtra))}</div><div class="bubble">${esc(fmt(text,P))}</div>`;
+ $('#log').appendChild(row); scrollLog();
+}
+function contBtn(label,fn){
+ const b=document.createElement('button'); b.className='btn primary cont'; b.type='button'; b.textContent=label||'Continuar'; b.addEventListener('click',fn);
+ $('#act').innerHTML=''; $('#act').appendChild(b); b.focus({preventScroll:true});
+}
+function promptHTML(s){ return `<p class="prompt">${esc(fmt(s.prompt,P))}</p>${s.en?`<p class="en">${esc(fmt(s.en,P))}</p>`:''}`; }
+function feedback(kind,fr,en){ let fb=$('#act .fb'); if(!fb){ fb=document.createElement('div'); $('#act').appendChild(fb);} fb.className='fb '+kind; fb.innerHTML=esc(fmt(fr,P))+(en?`<span class="en">${esc(fmt(en,P))}</span>`:''); }
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; }
+const PRAISE=['¡Muy bien!','¡Excelente!','¡Perfecto!','¡Bien hecho!','¡Eso es!','¡Exacto!'];
+
+/* ---------- comic pages (Bruxelles): stage shows a 2x2 page; panels and bubbles fill in ---------- */
+const FRAMES=[[20,20],[490,20],[20,280],[490,280]], FW=450, FH=240;
+function comicState(){ PR.comic=PR.comic||{}; return PR.comic[stop.id]=PR.comic[stop.id]||{placed:[null,null,null,null],bubbles:{}}; }
+function wrapWords(t,n){ const w=String(t).split(' '), out=[]; let line=''; w.forEach(x=>{ if((line+' '+x).trim().length>n){ if(line) out.push(line); line=x; } else line=(line+' '+x).trim(); }); if(line) out.push(line); return out; }
+function bubbleSVG(b,txt,solved){
+ const fs=b.fs||16, lines=wrapWords(txt,b.chars||Math.round(b.w/(fs*.52))), h=lines.length*fs*1.18+16, tx=b.tail==='r'?b.x+b.w-30:b.x+30;
+ return `<g class="bub"><path d="M${b.x+12},${b.y} H${b.x+b.w-12} Q${b.x+b.w},${b.y} ${b.x+b.w},${b.y+12} V${b.y+h-12} Q${b.x+b.w},${b.y+h} ${b.x+b.w-12},${b.y+h} H${tx+10} L${tx+(b.tail==='r'?14:-6)},${b.y+h+18} L${tx-4},${b.y+h} H${b.x+12} Q${b.x},${b.y+h} ${b.x},${b.y+h-12} V${b.y+12} Q${b.x},${b.y} ${b.x+12},${b.y} Z" fill="#fff" stroke="#1F2433" stroke-width="2"/>
+ <text font-family="'Comic Neue','Comic Sans MS','Chalkboard SE',Inter,sans-serif" font-size="${fs}" font-weight="${solved?700:400}" fill="${solved?'#1F2433':'#9AA3AE'}">${lines.map((l,i)=>`<tspan x="${b.x+10}" y="${b.y+8+fs*(i+1)*1.1}">${esc(l)}</tspan>`).join('')}</text></g>`;
+}
+function panelSVG(p,withBubbles,cs,pi,caption){
+ let s=`<svg x="0" y="0" width="${FW}" height="${FH}" viewBox="0 0 ${FW} ${FH}" overflow="hidden">${PANEL_ART[p.art](P)}`;
+ if(withBubbles) (p.bubbles||[]).forEach((b,j)=>{ const solved=cs.bubbles[`${pi}-${j}`]; s+=bubbleSVG(b,solved?fmt((b.lead||'')+b.text,P):(b.lead?fmt(b.lead,P)+'…':'…'),solved); });
+ const cap=wrapWords(fmt(caption||p.caption||'',P),46); const ch=cap.length*17+10;
+ s+=`<rect x="0" y="0" width="${Math.min(FW,Math.max(...cap.map(l=>l.length))*8.2+20)}" height="${ch}" fill="#FFE98A" stroke="#1F2433" stroke-width="2"/><text font-family="Inter,Arial,sans-serif" font-size="14" font-weight="600" fill="#1F2433">${cap.map((l,i)=>`<tspan x="9" y="${19+i*17}">${esc(l)}</tspan>`).join('')}</text>`;
+ return s+'</svg>';
+}
+function comicSVG(pg,cs){
+ pg=pg||stop.page; cs=cs||comicState(); const arranged=!!cs.done;
+ let s=`<rect width="960" height="540" fill="#F4F1E8"/><rect width="960" height="540" fill="url(#bdDots)" opacity=".5"/>`;
+ FRAMES.forEach(([x,y],k)=>{ const id=cs.placed[k], p=id&&pg.panels.concat(pg.decoys||[]).find(q=>q.id===id);
+  s+=`<g transform="translate(${x} ${y})" data-frame="${k}"><rect x="4" y="5" width="${FW}" height="${FH}" fill="#1F2433" opacity=".25"/>`;
+  s+= p ? panelSVG(p,arranged,cs,k,pg.panels[k].caption) : `<rect width="${FW}" height="${FH}" fill="#FFFFFF"/><rect x="10" y="10" width="${FW-20}" height="${FH-20}" fill="none" stroke="#C3CCD6" stroke-width="2" stroke-dasharray="8 8"/><text x="${FW/2}" y="${FH/2+16}" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="48" font-weight="700" fill="#D5DCE3">${k+1}</text>`;
+  s+=`<rect width="${FW}" height="${FH}" fill="none" stroke="#1F2433" stroke-width="4"/></g>`; });
+ return s;
+}
+function renderComic(){ $('#stageSvg').innerHTML=comicSVG(); }
+function thumbSVG(p){ return `<svg viewBox="0 0 ${FW} ${FH}" aria-hidden="true"><svg width="${FW}" height="${FH}" viewBox="0 0 ${FW} ${FH}" overflow="hidden">${PANEL_ART[p.art](P)}</svg><rect width="${FW}" height="${FH}" fill="none" stroke="#1F2433" stroke-width="6"/></svg>`; }
+/* ---------- helpers for the newer step types ---------- */
+const DOCS=[];
+function docLink(){ return document.querySelector('#log .doc')?`<p class="doclink"><button type="button" class="linkbtn" onclick="document.querySelector('#log .doc:last-of-type')?.scrollIntoView({behavior:'smooth',block:'center'})">Releer el documento</button></p>`:''; }
+function next(){ stepI++; step(); }
+function wrong(){ mistakes++; }
+
+function step(){
+ const s=stop.steps[stepI];
+ if(!s){ finishStop(); return; }
+ const act=$('#act'); act.innerHTML='';
+ if(s.t==='npc'){
+  const who=s.who||stop.who; if(who!==stop.who||$('#npcName').textContent!==NPC[who].name) setNpc(who);
+  npcBubble(who,s.text,s.en); contBtn('Continuar',next);
+ }
+ else if(s.t==='choice'){
+  act.innerHTML=promptHTML(s)+`<div class="opts"></div>`;
+  const box=act.querySelector('.opts');
+  shuffle(s.opts).forEach(o=>{ const b=document.createElement('button'); b.type='button'; b.className='opt'; b.textContent=fmt(o.txt,P);
+   b.addEventListener('click',()=>{
+    if(o.ok){ b.classList.add('right'); box.querySelectorAll('button').forEach(x=>x.disabled=true); meBubble(o.txt); feedback('ok',PRAISE[Math.floor(Math.random()*PRAISE.length)]); setTimeout(next,750); }
+    else{ b.classList.add('wrong'); b.disabled=true; wrong(); feedback('err',o.why||'Inténtalo otra vez.',o.whyEn); }
+   }); box.appendChild(b); });
+ }
+ else if(s.t==='fill'){
+  act.innerHTML=promptHTML(s)+`<p class="sentence">${esc(fmt(s.before,P))} <span class="blank">?</span> ${esc(fmt(s.after,P))}</p><div class="optrow"></div>`;
+  const box=act.querySelector('.optrow');
+  shuffle(s.opts).forEach(o=>{ const b=document.createElement('button'); b.type='button'; b.className='opt'; b.textContent=o;
+   b.addEventListener('click',()=>{
+    if(o===s.ans){ b.classList.add('right'); box.querySelectorAll('button').forEach(x=>x.disabled=true); act.querySelector('.blank').textContent=o;
+     const joined=(fmt(s.before,P)+' '+o+' '+fmt(s.after,P)).replace(/\s+/g,' ').replace(/ ([!?.,])/g,'$1');
+     meBubble(joined); feedback('ok',PRAISE[Math.floor(Math.random()*PRAISE.length)]); setTimeout(next,750); }
+    else{ b.classList.add('wrong'); b.disabled=true; wrong(); feedback('err',(s.why&&s.why[o])||'Inténtalo otra vez.'); }
+   }); box.appendChild(b); });
+ }
+ else if(s.t==='order'){
+  const items=s.items.map(x=>fmt(x,P)); let k=0;
+  act.innerHTML=promptHTML(s)+`<ol class="orderBuilt"></ol><div class="opts"></div>`;
+  const built=act.querySelector('.orderBuilt'), box=act.querySelector('.opts');
+  shuffle(items).forEach(it=>{ const b=document.createElement('button'); b.type='button'; b.className='opt'; b.textContent=it;
+   b.addEventListener('click',()=>{
+    if(it===items[k]){ k++; const li=document.createElement('li'); li.textContent=it; built.appendChild(li); b.remove(); act.querySelector('.fb')?.remove();
+     if(k===items.length){ meBubble(items.join(' ')); feedback('ok',s.done||'¡Muy bien!'); setTimeout(next,900); } }
+    else{ wrong(); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); feedback('err','Todavía no. ¿Qué hiciste antes?','What did you do before that?'); }
+   }); box.appendChild(b); });
+ }
+ /* ----- 30-3Y: a short free-writing step, checked for a comparative and a possessive ----- */
+ else if(s.t==='write'){
+  act.innerHTML=promptHTML(s)+`<ul class="need">${s.need.map(([k,t])=>`<li data-k="${k}">○ ${esc(t)}</li>`).join('')}</ul>
+   <div class="accentbar">${['á','é','í','ó','ú','ñ','¡','¿'].map(c=>`<button type="button" class="ac" data-c="${c}">${c}</button>`).join('')}</div>
+   <textarea id="wr" rows="4" placeholder="Escribe tu brindis…" spellcheck="false"></textarea><div class="row2"><button class="btn primary" id="wrSend" type="button">Brindar</button><button class="btn" id="wrModel" type="button" hidden>Ver un ejemplo</button></div>`;
+  const ta=act.querySelector('#wr'); let tries=0;
+  act.querySelectorAll('.ac').forEach(b=>{ b.addEventListener('pointerdown',e=>e.preventDefault()); b.addEventListener('click',()=>{ const a=ta.selectionStart, z=ta.selectionEnd; ta.value=ta.value.slice(0,a)+b.dataset.c+ta.value.slice(z); ta.focus(); ta.setSelectionRange(a+1,a+1); live(); }); });
+  const live=()=>{ const r=WRITE_CHECK(ta.value); act.querySelectorAll('.need li').forEach(li=>{ const on=r[li.dataset.k]; li.classList.toggle('ok',on); li.textContent=(on?'✓ ':'○ ')+s.need.find(n=>n[0]===li.dataset.k)[1]; }); };
+  ta.addEventListener('input',live); setTimeout(()=>ta.focus({preventScroll:true}),50);
+  act.querySelector('#wrModel').addEventListener('click',()=>feedback('info','Ejemplo: '+fmt(s.model,P)));
+  act.querySelector('#wrSend').addEventListener('click',()=>{
+   const v=ta.value.trim(); if(!v) return; const r=WRITE_CHECK(v);
+   if(r.english){ feedback('err','En español, por favor.','Write it in Spanish.'); return; }
+   tries++;
+   const ok=r.comp&&r.pos&&r.len&&!r.slips.length;
+   if(ok||tries>=3){ if(!ok) wrong(); PR.writing=PR.writing||[]; PR.writing.push(v); save(); meBubble(v); act.querySelector('#wrSend').disabled=true; ta.disabled=true;
+    feedback(ok?'ok':'info', ok?'¡Salud! Toda la familia levanta los vasos.':'¡Salud! (Next time, check the list above.)'); setTimeout(next,1100); return; }
+   wrong(); act.querySelector('#wrModel').hidden=tries<2;
+   const tips=[...r.slips, !r.comp&&'Add a comparison: más … que, tan … como, mejor, el más …', !r.pos&&'Add a possessive: mi, su, nuestra familia, la mía, la suya…', !r.len&&`A little longer (${r.words} words; about 30).`].filter(Boolean);
+   feedback('err',tips.join(' · '));
+  });
+ }
+ else if(s.t==='card'){
+  const c=document.createElement('div'); c.className='culture';
+  c.innerHTML=`<span class="k">¿Sabías que…?</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p>${s.en?`<p class="en">${esc(s.en)}</p>`:''}`;
+  $('#log').appendChild(c); scrollLog(); contBtn('Continuar',next);
+ }
+ /* ----- shared learning steps (doc, plan, tiles, pack, number, letter): steps.js ----- */
+ else if(['doc','plan','tiles','pack','number','letter'].includes(s.t)){
+  PR.letter=PR.letter||{};
+  STEPS.run(s,{ act, P, store:PR.letter, save, toast, docLink, me:meBubble, fb:feedback, wrong, done:()=>next(),
+   log:el=>{ $('#log').appendChild(el); scrollLog(); if(el.classList.contains('doc')) DOCS.push(el.outerHTML); },
+   cont:contBtn,
+   onTilesOk:st=>{ if(st.bubble){ comicState().bubbles[st.bubble.join('-')]=1; save(); renderComic(); } } });
+ }
+ /* ----- animated finale (unlocked by the step before) ----- */
+ else if(s.t==='finale'){
+  const svg=$('#stageSvg'); const f=FINALES[s.scene]; svg.innerHTML=f.svg(P); $('#stageOverlay').innerHTML=s.sign?`<div class="sign" style="left:${s.signPos[0]}%;top:${s.signPos[1]}%;width:${s.signPos[2]}%;height:${s.signPos[3]}%">${esc(s.sign)}</div>`:'';
+  if(f.start) f.start(svg);
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(s.text) npcBubble(s.who||stop.who,s.text,s.en);
+  contBtn(s.btn||'Continuar',()=>{ if(f.stop) f.stop(); next(); });
+  if(f.download){ const d=document.createElement('button'); d.type='button'; d.className='btn accent'; d.textContent=s.downloadLabel||'Descargar'; d.style.marginRight='8px'; d.addEventListener('click',()=>f.download(P,PR)); $('#act').prepend(d); }
+ }
+ /* ----- comic: drag (or tap) each picture into the frame whose caption it shows ----- */
+ else if(s.t==='arrange'){
+  const cs=comicState(), pg=stop.page, all=shuffle(pg.panels.concat(pg.decoys||[])); let sel=null;
+  act.innerHTML=promptHTML(s)+`<ol class="caps">${pg.panels.map((p,k)=>`<li><span class="capn">${k+1}</span><span class="capt">${esc(fmt(p.caption,P))}</span><button type="button" class="slot capslot" data-k="${k}"></button></li>`).join('')}</ol><p class="muted">Arrastra cada dibujo a su viñeta (o toca un dibujo y luego una viñeta). ${pg.decoys&&pg.decoys.length?'¡Ojo! Sobra un dibujo.':''}</p><div class="thumbs"></div><div class="row2"><button class="btn primary check" type="button">Comprobar la página</button></div>`;
+  const thumbs=act.querySelector('.thumbs');
+  const placeAt=(id,k)=>{ const old=cs.placed.indexOf(id); if(old>-1) cs.placed[old]=null; cs.placed[k]=id; sel=null; act.querySelector('.fb')?.remove(); save(); render(); };
+  const render=()=>{
+   thumbs.innerHTML=''; all.forEach(p=>{ if(cs.placed.includes(p.id)) return; const b=document.createElement('button'); b.type='button'; b.className='thumb'+(sel===p.id?' sel':''); b.draggable=true; b.innerHTML=thumbSVG(p); b.setAttribute('aria-label','Dibujo: '+fmt(p.alt||p.caption,P)); b.setAttribute('aria-pressed',sel===p.id);
+    b.addEventListener('click',()=>{ sel=sel===p.id?null:p.id; render(); });
+    b.addEventListener('dragstart',e=>{ e.dataTransfer.setData('text/plain',p.id); sel=p.id; }); thumbs.appendChild(b); });
+   act.querySelectorAll('.capslot').forEach(b=>{ const k=+b.dataset.k, id=cs.placed[k], p=all.find(q=>q.id===id); b.classList.toggle('full',!!p); b.classList.toggle('ready',!p&&!!sel); b.innerHTML=p?thumbSVG(p):(sel?'Ponerlo aquí':'Viñeta vacía'); });
+   renderComic();
+  };
+  act.querySelectorAll('.capslot').forEach(b=>{ const k=+b.dataset.k;
+   b.addEventListener('click',()=>{ if(sel) placeAt(sel,k); else if(cs.placed[k]){ cs.placed[k]=null; save(); render(); } });
+   b.addEventListener('dragover',e=>e.preventDefault()); b.addEventListener('drop',e=>{ e.preventDefault(); placeAt(e.dataTransfer.getData('text/plain'),k); }); });
+  const svg=$('#stageSvg');
+  const frameAt=e=>{ const r=svg.getBoundingClientRect(), x=(e.clientX-r.left)*960/r.width, y=(e.clientY-r.top)*540/r.height; return FRAMES.findIndex(([fx,fy])=>x>=fx&&x<=fx+FW&&y>=fy&&y<=fy+FH); };
+  svg.ondragover=e=>e.preventDefault();
+  svg.ondrop=e=>{ e.preventDefault(); const k=frameAt(e); if(k>-1) placeAt(e.dataTransfer.getData('text/plain'),k); };
+  svg.onclick=e=>{ if(stop.page&&sel&&!cs.done){ const k=frameAt(e); if(k>-1) placeAt(sel,k); } };
+  render();
+  act.querySelector('.check').addEventListener('click',()=>{
+   if(cs.placed.some(x=>!x)){ feedback('err','Llena las cuatro viñetas antes de comprobar.','Fill all four frames first.'); return; }
+   const badK=cs.placed.map((id,k)=>id===pg.panels[k].id?-1:k).filter(k=>k>-1);
+   act.querySelectorAll('.capslot').forEach((b,k)=>b.classList.toggle('bad',badK.includes(k)));
+   if(badK.length){ wrong(); const k=badK[0], id=cs.placed[k], p=all.find(q=>q.id===id);
+    feedback('err',`Viñeta ${k+1}: ${p.decoy?p.why:(pg.panels[k].why||'Relee la leyenda: ¿quién hace qué?')}`+(badK.length>1?` (Hay ${badK.length-1} más para revisar.)`:''),p.decoy?p.whyEn:pg.panels[k].whyEn); return; }
+   cs.done=true; save(); svg.ondrop=svg.onclick=null; renderComic();
+   act.querySelectorAll('button').forEach(b=>b.disabled=true); feedback('ok',s.done||'¡Muy bien! La página está en orden.'); setTimeout(next,1100);
+  });
+ }
+ else if(s.t==='clue'){
+  if(!PR.clues.includes(s.text)) PR.clues.push(s.text); save(); updateCount();
+  toast('Nueva nota en tu libreta'); next();
+ }
+}
+function finishStop(){
+ const i=PR.cur, st=starsFor(mistakes);
+ if(stop.id!=='intro'){ PR.stars[stop.id]=Math.max(PR.stars[stop.id]||0,st); $('#stopStars').textContent='★'.repeat(st); }
+ if(PR.i<=i) PR.i=i+1; save();
+ const last=i===ALL.length-1;
+ contBtn(last?'Ver mi resumen':'Volver al mapa', ()=> last?endScreen():renderMap());
+ if(stop.id!=='intro') feedback('ok', `¡Parada terminada! ${'★'.repeat(st)}${'☆'.repeat(3-st)}`);
+}
+
+/* ---------- end: summary (#summary feeds the end-of-session report in kit/report.js) ---------- */
+function endScreen(){
+ show('scrEnd');
+ const vals=STOPS.map(s=>PR.stars[s.id]||1), tot=vals.reduce((a,b)=>a+b,0), max=STOPS.length*3;
+ const perfect=STOPS.filter(s=>(PR.stars[s.id]||0)===3).length, nqc=Object.keys(PR.qc).length, wr=PR.writing||[];
+ const badges=[['Como de la familia','Every stop scored 3 stars',perfect===STOPS.length],['Costeñ{o|a} honorari{o|a}','Tapped all 5 costeño words in the dialogue to learn them',nqc>=5],['¡Salud!','Wrote the toast for the family',wr.length>0]];
+ $('#scrEnd .endart').innerHTML=`<svg viewBox="0 0 960 540" role="img" aria-label="La cena con la familia Palacios">${sceneCena(P)}</svg>`;
+ const sum=$('#summary'); sum.innerHTML=`<p class="eyebrow">Resumen · Cartagena</p><h2>${esc(fmt('¡Gracias, [nom]!',P))}</h2>
+  <p>${esc(fmt(GAME.endText,P))}</p><p class="en">${esc(fmt(GAME.endTextEn,P))}</p>
+  <div class="stats"><div class="stat"><span class="v">${tot} / ${max}</span><span class="k">Estrellas</span></div><div class="stat"><span class="v">${STOPS.length}</span><span class="k">Paradas</span></div><div class="stat"><span class="v">${nqc}</span><span class="k">Palabras costeñas (de 5)</span></div></div>
+  <div class="mrows">${STOPS.map(s=>`<div class="mrow"><span>${esc(s.name)}</span><span>${'★'.repeat(PR.stars[s.id]||1)}${'☆'.repeat(3-(PR.stars[s.id]||1))}</span></div>`).join('')}</div>
+  <div class="badges">${badges.map(([n,t,on])=>`<span class="badge${on?'':' off'}" title="${esc(t)}">★ ${esc(fmt(n,P))}</span>`).join('')}</div>
+  ${wr.length?`<div><h3 class="lbl">Tu brindis</h3><p class="toast-text">${esc(wr[wr.length-1])}</p></div>`:''}
+  <p class="outcomes">${PR.textUsed?'Text was turned on during this session'+(PR.textUsed==='novoice'?' (no Spanish voice on this computer). ':'. '):'Played audio-first (choices and culture cards are always written). '}Practised (30-3Y): relationships with a host family (tú and usted) · possessive adjectives (mi, tu, su, nuestro) and possessive pronouns (el mío, la tuya, es suyo) · comparatives and superlatives (más/menos … que, tan … como, tanto como, mejor, peor, mayor, menor, el más … de, -ísimo). Culture: costeño Spanish, the walled city and Getsemaní, Bazurto market and the mochila wayuu, San Basilio de Palenque and Benkos Biohó, la Selección, arroz con coco and the palenqueras.</p>
+  <div class="endbtns"><button class="btn" id="again" type="button" data-again>Jugar otra vez</button><a class="btn" href="../index.html#n30">← Los juegos</a></div>`;
+ sum.hidden=false;
+ $('#again').addEventListener('click',()=>{ sum.hidden=true; sum.innerHTML=''; PR={i:0,stars:{},clues:[],qc:PR.qc,cur:0}; save(); runStop(0); });
+}
+
+/* ---------- writing check (comparatives, possessives) ---------- */
+const WTOK=t=>t.toLowerCase().split(/[^a-záéíóúüñ]+/).filter(Boolean);
+const EN_W=new Set(['the','and','is','my','your','thank','thanks','you','for','family','best','more','than','very','this','was','are']);
+function WRITE_CHECK(raw){
+ const w=WTOK(raw), j=' '+w.join(' ')+' ', slips=[];
+ const comp=/ (más|menos) [a-záéíóúñ]+( [a-záéíóúñ]+)? (que|de) /.test(j)||/ (el|la|los|las) (más|menos) /.test(j)||/ tan [a-záéíóúñ]+ como /.test(j)||/ tant[oa]s? .*como /.test(j)||/ (mejor|mejores|peor|peores|mayor|mayores|menor|menores) /.test(j)||/ísim[oa]s? /.test(j);
+ const pos=/ (mi|mis|tu|tus|su|sus|nuestr[oa]s?|mí[oa]s?|tuy[oa]s?|suy[oa]s?) /.test(j);
+ if(/ más (mejor|peor|mayor|menor)/.test(j)) slips.push('Mejor, peor, mayor and menor are already comparative: no más.');
+ if(/ tan [a-záéíóúñ]+ que /.test(j)) slips.push('Tan … como (not tan … que) to say “as … as”.');
+ if(/ más [a-záéíóúñ]+ como /.test(j)) slips.push('Más … que (not más … como).');
+ const english=w.filter(x=>EN_W.has(x)).length>=3;
+ return {comp,pos,len:w.length>=25,words:w.length,slips,english};
+}
+
+/* ---------- carnet ---------- */
+function openCarnet(){
+ $('#clueList').innerHTML=PR.clues.length?PR.clues.map(c=>`<li>${esc(c)}</li>`).join(''):'<li style="list-style:none;color:var(--muted)">Todavía no hay notas.</li>';
+ const q=Object.values(PR.qc); $('#qcList').innerHTML=q.length?q.map(([w,s,e])=>`<dt>${esc(w)}</dt><dd>${esc(s)} · <i>${esc(e)}</i></dd>`).join(''):'<dd style="grid-column:1/-1">Todavía no hay palabras.</dd>';
+ $('#carnet').hidden=false; $('#closeCarnet').focus();
+}
+$('#btnCarnet').addEventListener('click',openCarnet);
+$('#closeCarnet').addEventListener('click',()=>{ $('#carnet').hidden=true; $('#btnCarnet').focus(); });
+$('#carnet').addEventListener('click',e=>{ if(e.target.id==='carnet') $('#carnet').hidden=true; });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ $('#carnet').hidden=true; $('#pop').hidden=true; } });
+$('#optEn').addEventListener('change',e=>{ document.body.classList.toggle('showEn',e.target.checked); try{localStorage.setItem('sgCasa.en',e.target.checked?'1':'0');}catch(_){} });
+$('#optText').addEventListener('change',()=>{ syncText(); try{localStorage.setItem('sgCasa.text',$('#optText').checked?'1':'0');}catch(_){} });
+if(new URLSearchParams(location.search).get('texto')==='1'){ $('#optText').checked=true; }
+try{ if(localStorage.getItem('sgCasa.text')==='1') $('#optText').checked=true; }catch(_){}
+$('#optVoice').addEventListener('change',e=>{ if(!e.target.checked&&'speechSynthesis' in window) speechSynthesis.cancel(); try{localStorage.setItem('sgCasa.voice',e.target.checked?'1':'0');}catch(_){} });
+try{ if(localStorage.getItem('sgCasa.en')==='1'){ $('#optEn').checked=true; document.body.classList.add('showEn'); } if(localStorage.getItem('sgCasa.voice')==='0') $('#optVoice').checked=false; }catch(_){}
+
+/* ---------- start ---------- */
+$('#eyebrow').textContent=GAME.eyebrow; $('#title').textContent=GAME.title;
+ensureProfile(()=>{
+ P.prog=P.prog||{}; PR=P.prog[GAME.id]||{i:0,stars:{},clues:[],qc:{},cur:0};
+ PR.qc=PR.qc||{}; PR.clues=PR.clues||[]; PR.stars=PR.stars||{};
+ updateCount(); syncText();
+ if(PR.i===0) runStop(0);
+ else if(PR.i>=ALL.length) endScreen();
+ else renderMap();
+});
+window.__game={runStop,renderMap,endScreen,WRITE_CHECK,get state(){return {P,PR,stepI,stop:stop&&stop.id,step:stop&&stop.steps[stepI]};}};
+})();
+
+</script>
+<!-- sg-report -->
+<style>
+/* ---- end-of-session report (parts/report.css) ---- */
+.sgr { border: 1px solid rgba(255, 194, 122, .35); background: rgba(255, 194, 122, .06); border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
+.sgr h3 { margin: 0; }
+.sgr-help { margin: 0; color: var(--muted); font-size: 14px; }
+.sgr-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+.sgr-row label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.sgr-row label.grow { flex: 1 1 220px; }
+.sgr input, .sgr select, .sgr-verify input { font: inherit; font-size: 16px; color: var(--ink); background: rgba(0, 0, 0, .22); border: 1px solid var(--line); border-radius: 12px; min-height: 44px; padding: 0 12px; width: 100%; box-sizing: border-box; }
+.sgr select { width: auto; min-width: 110px; }
+.sgr input:focus, .sgr select:focus, .sgr-verify input:focus { outline: 2px solid var(--sun); outline-offset: 1px; }
+.sgr-code { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
+.sgr-code span { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.sgr-code b { font-family: var(--font-mono, ui-monospace, monospace); font-size: 22px; letter-spacing: .08em; color: var(--sun); word-break: break-all; }
+.sgr-code b.wait { font-family: var(--font-body); font-size: 15px; letter-spacing: 0; color: var(--muted); font-weight: 600; }
+.sgr-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.sgr-copybox { font: 13px/1.4 var(--font-mono, ui-monospace, monospace); color: var(--ink); background: rgba(0, 0, 0, .25); border: 1px solid var(--line); border-radius: 12px; padding: 10px; width: 100%; box-sizing: border-box; min-height: 120px; }
+.sgr-msg { margin: 0; font-size: 14px; color: var(--accent); min-height: 1em; }
+.sgr-msg:empty { display: none; }
+.sgr-verify { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; max-width: 640px; }
+.sgr-verify p { margin: 0; color: var(--muted); font-size: 14px; }
+.sgr-verify .vrow { display: flex; flex-wrap: wrap; gap: 8px; }
+.sgr-verify .vrow input { flex: 1 1 180px; width: auto; }
+.sgr-verify output { font-size: 14px; line-height: 1.5; }
+.sgr-verify output.ok { color: var(--ok, #7be3a1); }
+.sgr-verify output.bad { color: var(--err, #ff8a8a); }
+#sgrSheet { display: none; }
+
+@media print {
+  html.sgr-ready body > *:not(#sgrSheet) { display: none !important; }
+  html.sgr-ready, html.sgr-ready body { background: #fff !important; color: #111 !important; }
+  html.sgr-ready body::before, html.sgr-ready body::after { display: none !important; }
+  html.sgr-ready #sgrSheet { display: block !important; }
+  @page { margin: 14mm; }
+}
+#sgrSheet { font: 11pt/1.45 'Manrope', system-ui, sans-serif; color: #111; background: #fff; }
+#sgrSheet h1 { font: 800 18pt/1.2 'Unbounded', 'Manrope', sans-serif; margin: 0 0 2pt; }
+#sgrSheet h2 { font: 800 11pt/1.2 'Manrope', sans-serif; text-transform: uppercase; letter-spacing: .08em; color: #555; margin: 14pt 0 5pt; border-bottom: 1px solid #ccc; padding-bottom: 3pt; }
+#sgrSheet .sub { margin: 0; color: #444; }
+#sgrSheet .top { display: flex; justify-content: space-between; gap: 16pt; align-items: flex-start; border-bottom: 2px solid #111; padding-bottom: 8pt; }
+#sgrSheet .codebox { border: 2px solid #111; border-radius: 6pt; padding: 6pt 10pt; text-align: center; min-width: 150pt; }
+#sgrSheet .codebox small { display: block; font-size: 8pt; text-transform: uppercase; letter-spacing: .1em; color: #555; }
+#sgrSheet .codebox b { font: 700 15pt/1.3 ui-monospace, 'Courier New', monospace; letter-spacing: .06em; }
+#sgrSheet table.who { border-collapse: collapse; margin-top: 8pt; width: 100%; }
+#sgrSheet table.who td { padding: 2pt 10pt 2pt 0; vertical-align: top; }
+#sgrSheet table.who td:first-child { color: #555; width: 30%; }
+#sgrSheet .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6pt; }
+#sgrSheet .grid div { border: 1px solid #bbb; border-radius: 5pt; padding: 5pt 7pt; }
+#sgrSheet .grid b { display: block; font-size: 14pt; }
+#sgrSheet .grid span { font-size: 8.5pt; color: #444; }
+#sgrSheet ul.rows, #sgrSheet ul.bdg { list-style: none; padding: 0; margin: 0; }
+#sgrSheet ul.rows li { display: flex; justify-content: space-between; border-bottom: 1px dotted #bbb; padding: 2pt 0; }
+#sgrSheet ul.bdg li { padding: 1pt 0; }
+#sgrSheet ul.bdg li.off { color: #888; }
+#sgrSheet ol.tr { margin: 0; padding-left: 18pt; }
+#sgrSheet ol.tr li { margin: 1pt 0; break-inside: avoid; }
+#sgrSheet .outc { font-size: 9pt; color: #444; }
+#sgrSheet .foot { margin-top: 14pt; font-size: 8.5pt; color: #666; border-top: 1px solid #ccc; padding-top: 5pt; }
+
+</style>
+<script>
+/* ---- end-of-session report with a code (parts/report.js) ----
+   Self-contained: works in every game (kit builds and the older 10-3Y pages).
+   It watches #summary; when a game shows its summary, it reads the summary from the page
+   (stats, mission stars, badges, the student's lines, outcomes) and adds a report panel:
+   name + course, a 12-character code, Print and Copy-for-Teams buttons. A print-only sheet
+   (#sgrSheet) is what Ctrl+P / Imprimir prints. A code checker goes in "Para el profe".
+   The game id comes from <meta name="sg-game" content="N">. */
+(() => {
+  'use strict';
+  // id: [level of the game, title, scene label]
+  const GAMES = {
+    1: ['10-3Y', 'Primer encuentro con Lucía', 'Escena 1'],
+    2: ['10-3Y', 'Una tarde en Guadalajara', 'Escena 2'],
+    3: ['10-3Y', 'Una tarde en Guadalajara 3D', 'Escena 2 (3D)'],
+    4: ['10-3Y', '¿Quién se comió el pastel?', 'Escena 3'],
+    5: ['10-3Y', 'Los quehaceres', 'Escena 4'],
+    6: ['10-3Y', 'La maleta', 'Escena 5'],
+    7: ['10-3Y', 'El primer día de clases', 'Escena 6'],
+    8: ['10-3Y', 'La fiesta de Lucía', 'Escena 7'],
+    9: ['10-3Y', 'El taller de alebrijes', 'Escena 8'],
+    21: ['20-3Y', 'Otra vez tarde', 'Escena 1 · Bogotá'],
+    22: ['20-3Y', '¿Quedamos?', 'Escena 2 · San Juan'],
+    23: ['20-3Y', 'El mercado', 'Escena 3 · Oaxaca'],
+    24: ['20-3Y', '¿Moda o no moda?', 'Escena 4 · Madrid'],
+    25: ['20-3Y', '¡Gol!', 'Escena 5 · Buenos Aires'],
+    26: ['20-3Y', 'La farmacia de guardia', 'Escena 6 · Puerto Viejo'],
+    27: ['20-3Y', 'Conexión perdida', 'Escena 7 · Lima'],
+    28: ['20-3Y', 'Mismo idioma, otro mundo', 'Escena 8 · Lethbridge'],
+    29: ['20-3Y', 'Las siete ciudades de oro', 'Final · Cíbola'],
+    30: ['20-3Y', 'La historieta del verano', 'Extra · Ciudad de México'],
+    31: ['30-3Y', 'Noche de leyendas', 'Juego 1 · Antigua Guatemala'],
+    32: ['30-3Y', 'Cuando era pequeño', 'Juego 2 · Montevideo'],
+    33: ['30-3Y', '¡Fallas!', 'Juego 3 · Valencia'],
+    34: ['30-3Y', 'Radio Habana', 'Juego 4 · La Habana'],
+    35: ['30-3Y', 'Se me rompió', 'Juego 5 · Medellín'],
+    36: ['30-3Y', 'Se busca', 'Juego 6 · Barcelona'],
+    37: ['30-3Y', 'El examen de manejo', 'Juego 7 · Santiago de Chile'],
+    38: ['30-3Y', 'Voluntarios', 'Juego 8 · Islas Galápagos'],
+    40: ['30-3Y', 'Como en casa', 'Extra · Cartagena']
+  };
+  const LEVELS = ['10-3Y', '20-3Y', '30-3Y'];
+  const B32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ'; // Crockford base 32 (no I, L, O, U)
+  const SALT = 'atardecer|lethbridge|espanol';
+  const EPOCH = Date.UTC(2026, 0, 1);
+  const meta = document.querySelector('meta[name="sg-game"]');
+  const GID = meta ? (parseInt(meta.content, 10) || 0) : 0;
+  const GAME = GAMES[GID] || [document.title.includes('30-3Y') ? '30-3Y' : document.title.includes('20-3Y') ? '20-3Y' : '10-3Y', document.title, ''];
+
+  const store = {
+    get(k) { try { return window.localStorage.getItem('sgr.' + k) || ''; } catch (e) { return ''; } },
+    set(k, v) { try { window.localStorage.setItem('sgr.' + k, v); } catch (e) { /* private mode */ } }
+  };
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const normName = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9ñ ]+/g, ' ').replace(/\s+/g, ' ').trim();
+
+  /* ---- code: 48 bits of facts, masked with the name, plus a 12-bit check ---- */
+  function fnv(str) { // FNV-1a 32-bit
+    let h = 0x811c9dc5;
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+    return h >>> 0;
+  }
+  const mask48 = name => (BigInt(fnv(SALT + '#a#' + name)) << 16n) ^ BigInt(fnv('#b#' + name + SALT) & 0xffff);
+  // scramble the 48 bits (invertible: odd multipliers mod 2^48 and xor-shifts) so nearby facts give unlike codes
+  const M48 = (1n << 48n) - 1n, K1 = 0x9E3779B97F4An | 1n, K2 = 0xC2B2AE3D27D5n | 1n;
+  const inv = k => { let x = 1n; for (let i = 0; i < 6; i++) x = (x * (2n - k * x)) & M48; return x; }; // Newton: inverse mod 2^48
+  const I1 = inv(K1), I2 = inv(K2);
+  const mix = v => { v = (v * K1) & M48; v ^= v >> 24n; v = (v * K2) & M48; v ^= v >> 24n; return v; };
+  const unmix = v => { v ^= v >> 24n; v = (v * I2) & M48; v ^= v >> 24n; v = (v * I1) & M48; return v; };
+  const clamp = (v, max) => Math.max(0, Math.min(max, Math.round(Number(v) || 0)));
+  const FIELDS = [['gid', 6], ['level', 2], ['stars', 6], ['maxStars', 6], ['badges', 4], ['maxBadges', 4], ['mins', 8], ['day', 12]];
+
+  function encode(f, name) {
+    const n = normName(name);
+    if (!n) return '';
+    let v = 0n;
+    for (const [k, bits] of FIELDS) v = (v << BigInt(bits)) | BigInt(clamp(f[k], (1 << bits) - 1));
+    const check = fnv(n + '|' + v.toString(36) + '|' + SALT) & 0xfff;
+    const all = (mix(v ^ mask48(n)) << 12n) | BigInt(check);
+    let s = '';
+    for (let i = 11; i >= 0; i--) s += B32[Number((all >> BigInt(i * 5)) & 31n)];
+    return s.slice(0, 4) + '-' + s.slice(4, 8) + '-' + s.slice(8);
+  }
+
+  function decode(code, name) {
+    const n = normName(name);
+    const clean = String(code || '').toUpperCase().replace(/[\s-]/g, '').replace(/O/g, '0').replace(/[IL]/g, '1');
+    if (!n || clean.length !== 12 || /[^0-9A-HJKMNP-TV-Z]/.test(clean)) return null;
+    let all = 0n;
+    for (const c of clean) all = (all << 5n) | BigInt(B32.indexOf(c));
+    const check = Number(all & 0xfffn);
+    const v = unmix(all >> 12n) ^ mask48(n);
+    if ((fnv(n + '|' + v.toString(36) + '|' + SALT) & 0xfff) !== check) return null;
+    const f = {}; let rest = v;
+    for (const [k, bits] of [...FIELDS].reverse()) { f[k] = Number(rest & BigInt((1 << bits) - 1)); rest >>= BigInt(bits); }
+    if (!GAMES[f.gid] || f.level > 2) return null;
+    return f;
+  }
+  const dayNum = d => Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - EPOCH) / 864e5);
+  const dayDate = n => new Date(EPOCH + n * 864e5);
+  const fmtDay = d => d.toLocaleDateString('es-CA', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+  /* ---- read the game's own summary ---- */
+  function scrape(sum) {
+    const mine = el => !el.closest('.sgr');
+    const txt = el => (el ? el.textContent.replace(/\s+/g, ' ').trim() : '');
+    const stats = [...sum.querySelectorAll('.stat')].filter(mine).map(s => [txt(s.querySelector('.v')), txt(s.querySelector('.k'))]);
+    const rows = [...sum.querySelectorAll('.mrow')].filter(mine).map(r => {
+      const sp = r.querySelectorAll('span'), st = sp.length ? sp[sp.length - 1].textContent : '';
+      return [txt(sp[0]), (st.match(/★/g) || []).length, (st.match(/[★☆]/g) || []).length];
+    });
+    const badges = [...sum.querySelectorAll('.badge')].filter(mine).map(b => [txt(b).replace(/^★\s*/, ''), b.getAttribute('title') || '', !b.classList.contains('off')]);
+    const ol = [...sum.querySelectorAll('ol')].filter(mine)[0];
+    let listTitle = '';
+    if (ol) { const h = ol.parentElement && ol.parentElement.querySelector('h3'); listTitle = txt(h) || 'Lo que escribiste'; }
+    const list = ol ? [...ol.children].map(li => txt(li)).filter(Boolean) : [];
+    let stars = rows.reduce((a, r) => a + r[1], 0), maxStars = rows.reduce((a, r) => a + r[2], 0);
+    if (!rows.length) {
+      const st = stats.find(([v, k]) => /star|estrell/i.test(k) && /^\d+\s*\/\s*\d+$/.test(v));
+      if (st) [stars, maxStars] = st[0].split('/').map(x => parseInt(x, 10));
+    }
+    return {
+      eyebrow: txt(sum.querySelector('.eyebrow')), heading: txt(sum.querySelector('h2')),
+      stats, rows, badges, listTitle, list,
+      outcomes: txt(sum.querySelector('.outcomes')).replace(/\s*In the (site version|next build) this becomes the printable report with a save code\.?/i, ''),
+      stars, maxStars, nBadges: badges.filter(b => b[2]).length, maxBadges: badges.length
+    };
+  }
+
+  /* ---- state for the current summary ---- */
+  let t0 = Date.now(), cur = null, sheet = null;
+
+  function fields() {
+    const lvl = LEVELS.indexOf($v('sgrLevel')), now = cur.at;
+    return { gid: GID, level: lvl < 0 ? LEVELS.indexOf(GAME[0]) : lvl, stars: cur.d.stars, maxStars: cur.d.maxStars, badges: cur.d.nBadges, maxBadges: cur.d.maxBadges, mins: cur.mins, day: dayNum(now) };
+  }
+  function $v(id) { const el = document.getElementById(id); return el ? el.value : ''; }
+  function currentCode() { return cur ? encode(fields(), $v('sgrName')) : ''; }
+
+  function refresh() {
+    if (!cur) return;
+    const name = $v('sgrName').trim(), code = currentCode();
+    const b = document.getElementById('sgrCode');
+    if (b) { b.textContent = code || 'Write your name to get your code'; b.classList.toggle('wait', !code); }
+    renderSheet(name, code);
+  }
+
+  function renderSheet(name, code) {
+    if (!sheet) { sheet = document.createElement('div'); sheet.id = 'sgrSheet'; document.body.appendChild(sheet); }
+    const d = cur.d, at = cur.at, lvl = $v('sgrLevel') || GAME[0];
+    const when = at.toLocaleDateString('es-CA', { day: 'numeric', month: 'long', year: 'numeric' }) + ', ' + at.toLocaleTimeString('es-CA', { hour: '2-digit', minute: '2-digit' });
+    sheet.innerHTML = `
+      <div class="top">
+        <div><p class="sub">Español ${esc(GAME[0])} · ${esc(GAME[2] || d.eyebrow)} · Informe de la sesión</p><h1>${esc(GAME[1])}</h1>
+          <table class="who">
+            <tr><td>Nombre</td><td><b>${name ? esc(name) : '______________________'}</b></td></tr>
+            <tr><td>Curso</td><td>Español ${esc(lvl)}</td></tr>
+            <tr><td>Fecha</td><td>${esc(when)}</td></tr>
+            <tr><td>Tiempo de juego</td><td>${cur.mins} min</td></tr>
+            ${d.maxStars ? `<tr><td>Estrellas</td><td>${d.stars} / ${d.maxStars}</td></tr>` : ''}
+            ${d.maxBadges ? `<tr><td>Logros</td><td>${d.nBadges} / ${d.maxBadges}</td></tr>` : ''}
+          </table></div>
+        <div class="codebox"><small>Código</small><b>${code ? esc(code) : '—'}</b></div>
+      </div>
+      ${d.stats.length ? `<h2>Resumen</h2><div class="grid">${d.stats.map(([v, k]) => `<div><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join('')}</div>` : ''}
+      ${d.rows.length ? `<h2>Misiones</h2><ul class="rows">${d.rows.map(([l, s, m]) => `<li><span>${esc(l)}</span><span>${'★'.repeat(s)}${'☆'.repeat(Math.max(0, m - s))}</span></li>`).join('')}</ul>` : ''}
+      ${d.badges.length ? `<h2>Logros</h2><ul class="bdg">${d.badges.map(([n, t, on]) => `<li class="${on ? '' : 'off'}">${on ? '★' : '☆'} ${esc(n)}${t ? ` — ${esc(t)}` : ''}</li>`).join('')}</ul>` : ''}
+      ${d.list.length ? `<h2>${esc(d.listTitle)}</h2><ol class="tr">${d.list.map(t => `<li>${esc(t)}</li>`).join('')}</ol>` : ''}
+      ${d.outcomes ? `<h2>Para el profe</h2><p class="outc">${esc(d.outcomes)}</p>` : ''}
+      <p class="foot">${esc(d.heading)} · The code holds the game, course, date, stars, badges and minutes, tied to the name above. To check it: open any game, then “Para el profe” → “Check a report code”.</p>`;
+  }
+
+  function teamsText() {
+    const d = cur.d, name = $v('sgrName').trim(), lvl = $v('sgrLevel') || GAME[0];
+    const at = cur.at, date = at.getFullYear() + '-' + String(at.getMonth() + 1).padStart(2, '0') + '-' + String(at.getDate()).padStart(2, '0');
+    const parts = [];
+    if (d.maxStars) parts.push(`Estrellas: ${d.stars}/${d.maxStars}`);
+    if (d.maxBadges) parts.push(`Logros: ${d.nBadges}/${d.maxBadges}`);
+    parts.push(`${cur.mins} min`);
+    return [`Informe · Español ${GAME[0]} · ${GAME[1]}`, `Nombre: ${name} (Español ${lvl})`, `Fecha: ${date}`, parts.join(' · '), `Código: ${currentCode()}`].join('\n');
+  }
+
+  function msg(t) { const m = document.querySelector('.sgr-msg'); if (m) m.textContent = t; }
+  function needName() {
+    if (currentCode()) return false;
+    msg('Escribe tu nombre primero. (Write your name first.)');
+    const n = document.getElementById('sgrName'); if (n) n.focus();
+    return true;
+  }
+
+  function doPrint() {
+    if (needName()) return;
+    refresh(); msg('');
+    try { window.print(); } catch (e) { /* blocked in some frames */ }
+    msg('If the print window didn’t open, press Ctrl+P (⌘P on a Mac): the page prints as your report.');
+  }
+
+  function doCopy() {
+    if (needName()) return;
+    const text = teamsText(), box = document.querySelector('.sgr-copybox');
+    const showBox = () => { if (box) { box.hidden = false; box.value = text; box.focus(); box.select(); } };
+    const done = () => msg('Copiado. Paste it into Teams (Ctrl+V).');
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, () => { showBox(); msg('Press Ctrl+C to copy the text above, then paste it into Teams.'); });
+        return;
+      }
+    } catch (e) { /* fall through */ }
+    showBox();
+    let ok = false; try { ok = document.execCommand && document.execCommand('copy'); } catch (e) { ok = false; }
+    msg(ok ? 'Copiado. Paste it into Teams (Ctrl+V).' : 'Press Ctrl+C to copy the text above, then paste it into Teams.');
+  }
+
+  function attach(sum) {
+    if (sum.querySelector('.sgr')) return;
+    const d = scrape(sum);
+    const oc = sum.querySelector('.outcomes'); if (oc) oc.textContent = d.outcomes;
+    cur = { d, at: new Date(), mins: Math.max(1, Math.min(255, Math.round((Date.now() - t0) / 60000))) };
+    const box = document.createElement('div');
+    box.className = 'sgr';
+    const lvlSaved = store.get('level'), lvl = LEVELS.includes(lvlSaved) && LEVELS.indexOf(lvlSaved) >= LEVELS.indexOf(GAME[0]) ? lvlSaved : GAME[0];
+    box.innerHTML = `
+      <h3 class="lbl">Informe de la sesión</h3>
+      <p class="sgr-help">Write your name and course, then print this report or copy it for Teams.</p>
+      <div class="sgr-row">
+        <label class="grow">Nombre <input type="text" id="sgrName" autocomplete="name" spellcheck="false" maxlength="60" placeholder="Nombre y apellido"></label>
+        <label>Curso <select id="sgrLevel">${LEVELS.map(l => `<option${l === lvl ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
+      </div>
+      <div class="sgr-code"><span>Código</span><b id="sgrCode" class="wait"></b></div>
+      <div class="sgr-btns"><button class="btn primary" type="button" data-sgr-print>Imprimir informe</button><button class="btn ghost" type="button" data-sgr-copy>Copiar para Teams</button></div>
+      <textarea class="sgr-copybox" readonly hidden aria-label="Report text for Teams"></textarea>
+      <p class="sgr-msg" aria-live="polite"></p>`;
+    const again = [...sum.children].find(c => c.querySelector && c.querySelector('[data-again], #again'));
+    sum.insertBefore(box, again || null);
+    const nameEl = box.querySelector('#sgrName');
+    nameEl.value = store.get('name');
+    nameEl.addEventListener('input', () => { store.set('name', nameEl.value); msg(''); refresh(); });
+    box.querySelector('#sgrLevel').addEventListener('change', e => { store.set('level', e.target.value); refresh(); });
+    box.querySelector('[data-sgr-print]').addEventListener('click', doPrint);
+    box.querySelector('[data-sgr-copy]').addEventListener('click', doCopy);
+    document.documentElement.classList.add('sgr-ready');
+    refresh();
+  }
+
+  function detach() {
+    cur = null; t0 = Date.now();
+    document.documentElement.classList.remove('sgr-ready');
+    if (sheet) sheet.innerHTML = '';
+  }
+
+  /* ---- teacher's code checker ---- */
+  function addVerifier() {
+    const det = document.querySelector('details.teacher');
+    if (!det || det.querySelector('.sgr-verify')) return;
+    const v = document.createElement('div');
+    v.className = 'sgr-verify';
+    v.innerHTML = `<b>Check a report code</b>
+      <p>Type the student’s name as it appears on the report, and the code. Codes from any game in the set work here.</p>
+      <div class="vrow"><input type="text" placeholder="Nombre" aria-label="Student name" spellcheck="false"><input type="text" placeholder="XXXX-XXXX-XXXX" aria-label="Report code" spellcheck="false" maxlength="16"><button class="btn ghost small" type="button">Comprobar</button></div>
+      <output aria-live="polite"></output>`;
+    det.appendChild(v);
+    const [nIn, cIn] = v.querySelectorAll('input'), out = v.querySelector('output');
+    const check = () => {
+      const f = decode(cIn.value, nIn.value);
+      if (!nIn.value.trim() || !cIn.value.trim()) { out.className = ''; out.textContent = ''; return; }
+      if (!f) { out.className = 'bad'; out.textContent = '✗ This code doesn’t match that name. Check the spelling of the name and the code.'; return; }
+      const g = GAMES[f.gid];
+      out.className = 'ok';
+      out.textContent = `✓ Valid · ${g[1]} (${g[0]} · ${g[2]}) · played as ${LEVELS[f.level]} · ${fmtDay(dayDate(f.day))} · `
+        + (f.maxStars ? `${f.stars}/${f.maxStars} stars · ` : '') + (f.maxBadges ? `${f.badges}/${f.maxBadges} badges · ` : '') + `${f.mins} min`;
+    };
+    v.querySelector('button').addEventListener('click', check);
+    cIn.addEventListener('keydown', e => { if (e.key === 'Enter') check(); });
+  }
+
+  function watch() {
+    addVerifier();
+    const sum = document.getElementById('summary');
+    if (!sum) return;
+    const look = () => {
+      const shown = !sum.hidden && sum.children.length > 0;
+      if (shown && !sum.querySelector('.sgr')) attach(sum);
+      else if (!shown && cur) detach();
+    };
+    new MutationObserver(look).observe(sum, { attributes: true, attributeFilter: ['hidden'], childList: true });
+    look();
+  }
+
+  window.__report = { encode, decode, scrape, normName, GAMES, gid: GID, code: currentCode, teamsText: () => (cur ? teamsText() : '') };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
+})();
+
+</script>
+<!-- /sg-report -->
+</body></html>

@@ -208,7 +208,7 @@ const LEVELS = [
     ] },
   { id: 'n30', label: '30-3Y', title: 'Solo con el oído', c: '#5FE0C8', pal: 2,
     blurb: 'Audio only: listen first. If you need the text, it is in each game’s ⚙ Ajustes, and your report will say so.',
-    colors: ['#6EB9E6', '#5DD3D6', '#78E6B6', '#B6EC98', '#64C6E0', '#5FE0C8', '#98EAA6', '#D2EC8E'],
+    colors: ['#6EB9E6', '#5DD3D6', '#78E6B6', '#B6EC98', '#64C6E0', '#5FE0C8', '#98EAA6', '#D2EC8E', '#7FD0EE'],
     games: [
       { s: 'leyendas', href: '30-3y/noche-de-leyendas.html', title: 'Noche de leyendas', spine: 'Leyendas', where: 'Antigua Guatemala · Las leyendas', teaser: 'A storyteller tells Guatemala’s legends after dark. Listen closely, piece the story back together, then tell it yourself.', tags: ['Solo audio'] },
       { s: 'rayuela', href: '30-3y/cuando-era-pequeno.html', title: 'Cuando era pequeño', spine: 'Cuando era pequeño', where: 'Montevideo · La niñez', teaser: 'Abuelos in Montevideo share the games of their childhood: rayuela, escondidas and more. Play them, then tell them about yours.', tags: ['Solo audio'] },
@@ -217,7 +217,8 @@ const LEVELS = [
       { s: 'roto', href: '30-3y/se-me-rompio.html', title: 'Se me rompió', spine: 'Se me rompió', where: 'Medellín · La tecnología', teaser: 'A day at a phone-repair shop. Study what happened, hear each customer’s story, ask the right questions and explain the fix.', tags: ['Solo audio'] },
       { s: 'busca', href: '30-3y/se-busca.html', title: 'Se busca', spine: 'Se busca', where: 'Barcelona · El trabajo', teaser: 'Summer job hunting on the Curro app: read the postings, match the applicants, survive a video interview and write your profile.', tags: ['App', 'Solo audio'] },
       { s: 'manejo', href: '30-3y/el-examen-de-manejo.html', title: 'El examen de manejo', spine: 'Examen de manejo', where: 'Santiago de Chile · Manejar', teaser: 'Your driving test in 3D: follow the examiner’s spoken directions through downtown Santiago, then tell the carabinero exactly what happened.', tags: ['3D', 'Solo audio'] },
-      { s: 'tortuga', href: '30-3y/voluntarios.html', title: 'Voluntarios', spine: 'Voluntarios', where: 'Galápagos · El medio ambiente', teaser: 'A week at a volunteer station: meet the team, hear how the island used to be, clean a beach, count giant tortoises and write your pledges.', tags: ['2D', 'Solo audio'] }
+      { s: 'tortuga', href: '30-3y/voluntarios.html', title: 'Voluntarios', spine: 'Voluntarios', where: 'Galápagos · El medio ambiente', teaser: 'A week at a volunteer station: meet the team, hear how the island used to be, clean a beach, count giant tortoises and write your pledges.', tags: ['2D', 'Solo audio'] },
+      { s: 'cartagena', href: '30-3y/como-en-casa.html', title: 'Como en casa', spine: 'Como en casa', where: 'Cartagena · La familia · Extra', teaser: 'A week with a host family in Cartagena, Colombia. Shop Bazurto market, visit San Basilio de Palenque, play fútbol with your host brother and give a toast at the family dinner.', tags: ['Extra', 'Solo audio'] }
     ] }
 ];
 
@@ -332,6 +333,13 @@ const SCENES = {
     <path d="M58 118 L72 72 H84 L98 118z"/><g fill="${H}"><rect x="76.5" y="78" width="3" height="8"/><rect x="76" y="92" width="4" height="9"/><rect x="75.5" y="106" width="5" height="10"/></g>
     <rect x="12" y="84" width="40" height="22" rx="6"/><path d="M18 84 l5 -12 h18 l5 12z"/><path d="M22 82 l3 -7 h12 l3 7z" fill="${H}"/><circle cx="20" cy="95" r="3" fill="${H}"/><circle cx="44" cy="95" r="3" fill="${H}"/><rect x="14" y="104" width="8" height="10" rx="2"/><rect x="42" y="104" width="8" height="10" rx="2"/>
     <rect x="122" y="30" width="18" height="46" rx="5"/><g fill="${H}"><circle cx="131" cy="41" r="5"/><circle cx="131" cy="53" r="5"/><circle cx="131" cy="65" r="5"/></g><rect x="129" y="76" width="4" height="42"/>`,
+  cartagena: `<rect x="24" y="34" width="108" height="84"/><rect x="20" y="28" width="116" height="7" rx="2"/>
+    <g fill="${H}"><rect x="34" y="42" width="12" height="22"/><rect x="72" y="42" width="12" height="22"/><rect x="110" y="42" width="12" height="22"/>
+    <rect x="34" y="88" width="12" height="20"/><rect x="110" y="88" width="12" height="20"/><path d="M68 118 V96 a10 10 0 0 1 20 0 V118Z"/></g>
+    <g stroke="${H}" stroke-width="1.6"><path d="M40 42 V64 M78 42 V64 M116 42 V64 M40 88 V108 M116 88 V108"/></g>
+    <rect x="28" y="66" width="100" height="4"/><rect x="28" y="78" width="100" height="3"/><g stroke="#000" stroke-width="2.4"><path d="M32 70 V78 M40 70 V78 M48 70 V78 M56 70 V78 M64 70 V78 M72 70 V78 M80 70 V78 M88 70 V78 M96 70 V78 M104 70 V78 M112 70 V78 M120 70 V78"/></g>
+    <circle cx="22" cy="40" r="7"/><circle cx="16" cy="52" r="6"/><circle cx="28" cy="30" r="5"/><circle cx="20" cy="64" r="5"/><path d="M18 118 Q20 90 22 68" stroke="#000" stroke-width="3" fill="none"/>
+    ${rays(132, 14, 8, 13, 8, 2)}<circle cx="132" cy="14" r="5"/>`,
   tortuga: `<path d="M28 104 a50 44 0 0 1 100 0z"/><g stroke="${H}" stroke-width="3" fill="none"><path d="M60 70 l18 -10 l18 10 v18 l-18 10 l-18 -10z"/><path d="M60 70 l-16 -2 M96 70 l16 -2 M60 88 l-20 12 M96 88 l20 12 M78 60 V44 M78 98 V104"/></g>
     <rect x="24" y="102" width="108" height="6" rx="3"/><ellipse cx="138" cy="86" rx="14" ry="9"/>${ln('M128 90 L124 102', 8)}<circle cx="144" cy="84" r="2" fill="${H}"/>
     <rect x="36" y="104" width="12" height="14" rx="4"/><rect x="104" y="104" width="12" height="14" rx="4"/>
