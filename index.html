@@ -6,384 +6,556 @@
 <title>Juegos de español · Alberta</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Unbounded:wght@600;700;800&display=swap">
 <style>
-/* Atardecer, same tokens as the games */
 :root {
   color-scheme: dark;
-  --bg: #17122E; --bg-top: #2A2152; --night: #0E0B20;
-  --surface: #221B44; --ink: #F5F1FF; --muted: #BDB4DD; --line: rgba(255, 255, 255, .14);
-  --accent: #5FE0C8; --sun: #FFC27A; --fold-ink: #17122E;
-  --font-display: "Unbounded", "Segoe UI", system-ui, sans-serif;
-  --font-body: "Manrope", "Segoe UI", system-ui, sans-serif;
-  --fold-h: 380px;
+  --ink: #F5F1FF; --muted: #CFC6EA; --line: rgba(255,255,255,.16);
+  --sun: #FFC27A; --deep: #17122E;
+  --top: #3B2A72; --mid: #C8607A; --low: #FFB574;
+  --far: #7A4A86; --near: #3A2556; --ground: #2A1C45;
+  --display: "Unbounded", "Segoe UI", system-ui, sans-serif;
+  --body: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --rope: 168px;
 }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 76px; }
-body {
-  margin: 0; min-height: 100svh; color: var(--ink); font: 16px/1.5 var(--font-body);
-  background: linear-gradient(180deg, var(--bg-top) 0, var(--bg) 900px, var(--bg) 60%, var(--night) 100%) no-repeat, var(--night);
-}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-snap-type: y mandatory; }
+body { margin: 0; color: var(--ink); font: 16px/1.5 var(--body); background: var(--deep); overflow-x: clip; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
 
-/* ---------- skyline band (from the games) ---------- */
-.dusk-band { position: relative; height: 150px; overflow: hidden; }
-.dusk-band svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.dusk-band .bulb { animation: glow 3.2s ease-in-out infinite; }
-.dusk-band .bulb:nth-of-type(3n) { animation-delay: -1.1s; }
-.dusk-band .bulb:nth-of-type(3n+1) { animation-delay: -2.2s; }
-@keyframes glow { 50% { opacity: .55; } }
+/* ---------- the plaza (fixed stage) ---------- */
+#stage { position: fixed; inset: 0; overflow: hidden; }
+#sky { position: absolute; inset: 0; background: linear-gradient(180deg, var(--top) 0%, var(--mid) 58%, var(--low) 82%); }
+#sky svg, #plaza { position: absolute; left: 0; width: 100%; display: block; }
+#sky svg { top: 0; height: 100%; }
+#plaza { bottom: 0; height: 52vh; }
+.far { fill: var(--far); } .near { fill: var(--near); } .gr { fill: var(--ground); }
+.lit { fill: #FFC27A; } .lit2 { fill: #FFD9A0; opacity: .85; }
+.stones { stroke: var(--far); stroke-width: 1.5; opacity: .35; fill: none; }
+.glowline { fill: none; stroke: #FFE7A8; stroke-width: 1.4; opacity: .7; }
+.bulb { fill: #FFE1A0; animation: tw 3s ease-in-out infinite; }
+.bulb:nth-child(3n) { animation-delay: -1s; } .bulb:nth-child(3n+1) { animation-delay: -2s; }
+@keyframes tw { 50% { opacity: .45; } }
 
-/* ---------- sticky level bar ---------- */
+/* ---------- strings ---------- */
+.string { position: absolute; left: 0; top: var(--rope); width: 100%; height: 0; transform-origin: 50% 0; will-change: transform, opacity; }
+.string .rope { position: absolute; left: 0; top: 0; width: 100%; height: 1px; overflow: visible; }
+.string .rope path { fill: none; stroke: rgba(255, 238, 214, .7); stroke-width: 2; }
+.sheet {
+  position: absolute; top: 0; padding: 0; border: 0; background: none; cursor: pointer;
+  transform-origin: 50% 0; transform: rotate(var(--r, 0deg));
+  animation: sway var(--dur, 5s) ease-in-out var(--del, 0s) infinite alternate;
+  filter: drop-shadow(0 14px 16px rgba(8, 4, 20, .45));
+  transition: scale .25s;
+}
+.sheet svg { display: block; width: 100%; height: auto; }
+.sheet:hover, .sheet:focus-visible, .sheet[aria-expanded="true"] { scale: 1.06; animation-play-state: paused; }
+.sheet:focus-visible { outline: 3px solid var(--sun); outline-offset: 6px; border-radius: 4px; }
+@keyframes sway { from { transform: rotate(calc(var(--r, 0deg) - 2.2deg)); } to { transform: rotate(calc(var(--r, 0deg) + 2.2deg)); } }
+.sheet text { font-family: var(--display); font-weight: 700; }
+
+/* ---------- top bar ---------- */
 .bar {
-  position: sticky; top: 0; z-index: 20;
-  display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  padding: 12px 5%; background: rgba(23, 18, 46, .72); backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--line);
+  position: fixed; top: 0; left: 0; right: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; padding: 10px clamp(16px, 4vw, 40px); background: rgba(23, 18, 46, .55); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line); flex-wrap: wrap;
 }
-.bar .mark { font: 700 14px/1 var(--font-display); letter-spacing: -.01em; text-decoration: none; white-space: nowrap; }
-.bar .mark span { color: var(--sun); }
-.bar nav { display: flex; gap: 6px; }
-.bar nav a {
-  display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
-  padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line);
-  font: 800 13px/1 var(--font-body); letter-spacing: .06em; color: var(--muted);
-  transition: color .2s, border-color .2s, background .2s;
+.mark { font: 700 14px/1 var(--display); text-decoration: none; white-space: nowrap; }
+.mark span { color: var(--sun); }
+.bar nav { display: flex; gap: 6px; flex-wrap: wrap; }
+.bar nav button {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px; border-radius: 999px;
+  border: 1px solid var(--line); background: none; color: var(--muted); font: 800 13px/1 var(--body); cursor: pointer;
 }
-.bar nav a i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); }
-.bar nav a:hover { color: var(--ink); border-color: rgba(255, 255, 255, .34); }
-.bar nav a[aria-current="true"] { color: var(--fold-ink); background: var(--c); border-color: var(--c); }
-.bar nav a[aria-current="true"] i { background: var(--fold-ink); box-shadow: none; }
+.bar nav button i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); }
+.bar nav button[aria-current="true"] { background: var(--c); border-color: var(--c); color: var(--deep); }
+.bar nav button[aria-current="true"] i { background: var(--deep); box-shadow: none; }
 
-/* ---------- intro ---------- */
-.intro { margin: 56px 5% 8px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 40px; }
-.eyebrow { margin: 0 0 10px; font: 800 12px/1.2 var(--font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
-.intro h1 { margin: 0; font: 700 clamp(34px, 6vw, 72px)/1 var(--font-display); letter-spacing: -.03em; text-wrap: balance; }
-.intro h1 em { font-style: normal; color: var(--sun); }
-.intro p.lede { margin: 0; max-width: 46ch; color: var(--muted); font-size: 17px; }
+/* ---------- level caption + intro ---------- */
+#cap { position: fixed; z-index: 20; top: 64px; left: 0; right: 0; text-align: center; padding: 0 16px; transition: opacity .35s; pointer-events: none; }
+#cap h2 { margin: 0; font: 700 clamp(19px, 2.4vw, 28px)/1.1 var(--display); letter-spacing: -.01em; text-shadow: 0 2px 18px rgba(10, 6, 30, .6); }
+#cap h2 b { color: var(--c); }
+#cap p { margin: 6px auto 0; max-width: 64ch; color: var(--muted); font-weight: 600; font-size: 15px; text-shadow: 0 1px 10px rgba(10, 6, 30, .8); }
+#intro { position: fixed; z-index: 15; left: 0; right: 0; top: 48%; text-align: center; padding: 0 16px; will-change: transform, opacity; pointer-events: none; }
+#intro h1 { margin: 0; font: 800 clamp(36px, 6.4vw, 76px)/1 var(--display); letter-spacing: -.03em; text-shadow: 0 6px 40px rgba(30, 10, 40, .55); }
+#intro p { margin: 14px auto 0; max-width: 46ch; font-size: 17px; font-weight: 600; color: #FFF3E6; text-shadow: 0 1px 12px rgba(40, 14, 40, .7); }
+#intro .go { display: inline-block; margin-top: 18px; font-weight: 800; font-size: 14px; color: var(--deep); background: var(--sun); padding: 9px 16px; border-radius: 999px; animation: bob 1.8s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(5px); } }
 
-/* ---------- a level ---------- */
-.level { position: relative; padding: 70px 0 30px; overflow-x: clip; }
-.level + .level::before {
-  /* the horizon between levels: the sky gets darker as the course goes on */
-  content: ""; position: absolute; left: 5%; right: 5%; top: 0; height: 1px;
-  background: linear-gradient(90deg, transparent, var(--c), transparent); opacity: .6;
-}
-.lhead { margin: 0 5%; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: end; gap: 10px 28px; }
-.sky { width: 74px; height: 74px; flex: none; }
-.lhead h2 { margin: 0; font: 700 clamp(26px, 3.6vw, 44px)/1.05 var(--font-display); letter-spacing: -.02em; }
-.lhead h2 .lv { color: var(--c); }
-.lhead p { margin: 6px 0 0; color: var(--muted); max-width: 62ch; }
-.lhead .count {
-  justify-self: end; white-space: nowrap; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line);
-  font: 800 12px/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
-}
+/* ---------- side dots ---------- */
+#dots { position: fixed; z-index: 25; right: clamp(8px, 1.6vw, 22px); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 4px; }
+#dots button { width: 26px; height: 26px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+#dots button i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); opacity: .4; transition: transform .2s, opacity .2s; }
+#dots button[aria-current="true"] i { opacity: 1; transform: scale(1.5); box-shadow: 0 0 10px var(--c); }
 
-/* ---------- the folds ---------- */
-.art { padding: 54px 4vw 40px; display: flex; justify-content: center; }
-.folds {
-  display: flex; width: 100%; max-width: 1280px; height: var(--fold-h);
-  isolation: isolate; transform: rotate(var(--tilt, -2.5deg));
-  filter: drop-shadow(0 24px 40px rgba(6, 4, 18, .55));
+/* ---------- detail card ---------- */
+#card {
+  position: fixed; z-index: 40; left: 50%; bottom: clamp(12px, 3vh, 28px); width: min(560px, calc(100% - 24px));
+  transform: translate(-50%, 0); background: rgba(23, 18, 46, .94); backdrop-filter: blur(12px);
+  border: 1px solid var(--line); border-top: 6px solid var(--c); border-radius: 16px; padding: 18px 20px 20px;
+  box-shadow: 0 24px 60px rgba(6, 4, 18, .6); transition: transform .3s cubic-bezier(.2, .8, .2, 1), opacity .25s;
 }
-.fold {
-  --i: var(--fi); --n: var(--fn);
-  position: relative; z-index: calc(var(--n) - var(--i));
-  flex: 1 1 0; min-width: 0; margin-right: -1px; color: var(--fold-ink);
-  clip-path: polygon(0 0, 100% 5%, 100% 100%, 0 95%);
-  background: linear-gradient(90deg, #fff4, transparent 40%, #0003 92%, #0005), var(--color);
-  transition: flex .65s cubic-bezier(.2, .8, .2, 1);
-}
-.fold:nth-child(even) {
-  clip-path: polygon(0 5%, 100% 0, 100% 95%, 0 100%);
-  background: linear-gradient(90deg, #0004, transparent 62%, #fff3), var(--color);
-}
-.fold .hit {
-  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0;
-  border: 0; background: none; cursor: pointer; color: inherit; font: inherit; z-index: 1;
-}
-.fold .hit:focus-visible { outline: 3px solid var(--fold-ink); outline-offset: -8px; }
+#card[hidden] { display: block; opacity: 0; transform: translate(-50%, 30px); pointer-events: none; visibility: hidden; }
+#card .where { margin: 0; font-weight: 800; font-size: 13px; color: var(--c); }
+#card h3 { margin: 4px 0 8px; font: 700 clamp(22px, 3vw, 30px)/1.08 var(--display); letter-spacing: -.02em; padding-right: 40px; }
+#card .teaser { margin: 0; color: var(--muted); font-weight: 600; }
+#card .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+#card .tags span { font: 800 12px/1 var(--body); padding: 7px 10px; border-radius: 999px; border: 1.5px solid var(--line); color: var(--muted); }
+#card .play { margin-left: auto; display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 22px; border-radius: 999px; text-decoration: none; background: var(--c); color: var(--deep); font: 800 15px/1 var(--body); }
+#card .play:hover { filter: brightness(1.08); }
+#card .x { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: none; color: var(--ink); font-size: 20px; cursor: pointer; }
 
-/* collapsed: number at the top, the title up the spine */
-.fold .num {
-  position: absolute; top: 26px; left: 50%; pointer-events: none;
-  font: 600 20px/1 var(--font-display); opacity: .7;
-  transform: translateX(-50%) skewY(var(--fold-angle, 5deg)); transition: opacity .25s;
-}
-.fold .spine {
-  position: absolute; top: 64%; left: 50%; pointer-events: none; white-space: nowrap;
-  font: 700 17px/1.1 var(--font-display); letter-spacing: .01em;
-  transform: translate(-50%, -50%) skewY(var(--fold-angle, 5deg)) rotate(-90deg);
-  transition: opacity .25s;
-}
+.note { position: fixed; z-index: 20; left: clamp(12px, 2vw, 24px); bottom: 10px; font-size: 13px; color: rgba(245, 241, 255, .7); pointer-events: none; }
+#track .stop { height: 100vh; height: 100svh; scroll-snap-align: start; }
 
-/* expanded: the teaser card inside the fold */
-.fold .body {
-  position: absolute; inset: 0; z-index: 2; pointer-events: none;
-  display: flex; flex-direction: column; justify-content: flex-end; gap: 10px;
-  padding: 44px clamp(22px, 2.6vw, 34px) 46px; width: max(100%, 330px);
-  opacity: 0; transform: skewY(var(--fold-angle, 5deg)) translateY(10px);
-  transition: opacity .2s, transform .35s;
-}
-.fold .body .bnum { font: 600 15px/1 var(--font-display); opacity: .65; margin-bottom: auto; }
-.fold .body .where { margin: 0; font: 800 11.5px/1.3 var(--font-body); letter-spacing: .14em; text-transform: uppercase; opacity: .78; }
-.fold .body h3 { margin: 0; font: 700 clamp(22px, 2.2vw, 30px)/1.08 var(--font-display); letter-spacing: -.02em; text-wrap: balance; }
-.fold .body p.teaser { margin: 0; font-size: 15.5px; line-height: 1.45; font-weight: 600; max-width: 38ch; }
-.fold .tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.fold .tags span { font: 800 11px/1 var(--font-body); letter-spacing: .08em; text-transform: uppercase; padding: 6px 9px; border-radius: 999px; border: 1.5px solid rgba(23, 18, 46, .45); }
-.fold .play {
-  align-self: flex-start; margin-top: 6px; display: inline-flex; align-items: center; gap: 10px;
-  min-height: 46px; padding: 0 22px; border-radius: 999px; text-decoration: none;
-  background: var(--fold-ink); color: #FFE7A8; font: 800 15px/1 var(--font-body);
-  box-shadow: 0 8px 22px rgba(23, 18, 46, .35); transition: transform .15s, box-shadow .15s;
-}
-.fold .play:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(23, 18, 46, .45); }
-.fold .play svg { width: 16px; height: 16px; }
-
-/* which fold is open: the chosen one, unless you are pointing at another */
-.fold.open { flex: 0 0 clamp(330px, 36%, 470px); }
-.fold.open .num, .fold.open .spine { opacity: 0; }
-.fold.open .body { opacity: 1; transform: skewY(var(--fold-angle, 5deg)); transition-delay: .18s, .18s; }
-.fold.open .play { pointer-events: auto; }
-@media (hover: hover) {
-  .folds:hover .fold:hover { flex: 0 0 clamp(330px, 36%, 470px); }
-  .folds:hover .fold:hover .num, .folds:hover .fold:hover .spine { opacity: 0; }
-  .folds:hover .fold:hover .body { opacity: 1; transform: skewY(var(--fold-angle, 5deg)); transition-delay: .18s, .18s; }
-  .folds:hover .fold:hover .play { pointer-events: auto; }
-  .folds:hover .fold.open:not(:hover) { flex: 1 1 0; }
-  .folds:hover .fold.open:not(:hover) .num, .folds:hover .fold.open:not(:hover) .spine { opacity: 1; }
-  .folds:hover .fold.open:not(:hover) .body { opacity: 0; transition-delay: 0s; }
-  .folds:hover .fold.open:not(:hover) .play { pointer-events: none; }
-}
-
-.hint { margin: 0 5%; text-align: center; color: var(--muted); font: 800 11px/1 var(--font-body); letter-spacing: .16em; text-transform: uppercase; opacity: .7; }
-
-footer {
-  margin: 50px 5% 0; padding: 22px 0 34px; border-top: 1px solid var(--line);
-  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
-  color: var(--muted); font: 800 11px/1.4 var(--font-body); letter-spacing: .14em; text-transform: uppercase;
-}
-
-/* ---------- smaller screens: the folds stack, each one a strip ---------- */
-@media (max-width: 760px) {
-  .bar { padding: 10px 4%; }
-  .bar .mark { display: none; }
-  .bar nav { width: 100%; justify-content: space-between; }
-  .bar nav a { flex: 1; justify-content: center; padding: 8px 6px; }
-  .intro { margin-top: 36px; }
-  .lhead { grid-template-columns: auto minmax(0, 1fr); }
-  .lhead .count { grid-column: 1 / -1; justify-self: start; }
-  .sky { width: 54px; height: 54px; }
-  .art { padding: 28px 4% 20px; }
-  .folds { flex-direction: column; height: auto; transform: rotate(calc(var(--tilt) * .3)); }
-  .fold { flex: none; margin: 0 0 -1px; min-height: 68px; display: grid; transition: none; }
-  .fold, .fold:nth-child(even) { clip-path: polygon(0 0, 100% 6px, 100% 100%, 0 calc(100% - 6px)); }
-  .fold:nth-child(even) { clip-path: polygon(0 6px, 100% 0, 100% calc(100% - 6px), 0 100%); }
-  .fold .num { top: 50%; left: 22px; transform: translateY(-50%); font-size: 15px; }
-  .fold .spine { top: 50%; left: 64px; transform: translateY(-50%); font-size: 16px; white-space: normal; right: 16px; text-align: left; }
-  .fold .body { position: relative; inset: auto; width: auto; display: none; transform: none; padding: 22px 22px 26px; }
-  .fold .body .bnum { margin-bottom: 4px; }
-  .fold.open { flex: none; }
-  .fold.open .body { display: flex; opacity: 1; transform: none; animation: drop .35s ease-out; }
-  .fold.open .hit { height: 68px; }
-  @keyframes drop { from { opacity: 0; transform: translateY(-6px); } }
+@media (max-width: 600px) {
+  #cap p, #dots, .mark span { display: none; }
+  .mark { font-size: 12px; }
+  .bar { flex-wrap: nowrap; padding: 8px 12px; }
+  .bar nav button { padding: 0 10px; font-size: 12px; gap: 6px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .sheet, .bulb, #intro .go { animation: none; }
+  #card, #cap { transition: none; }
 }
 </style>
 </head>
 <body>
 
-<div class="dusk-band" aria-hidden="true"><svg viewBox="0 0 1440 150" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="bandSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241D4D"/><stop offset=".55" stop-color="#6A3F7E"/><stop offset="1" stop-color="#E7896A"/></linearGradient><radialGradient id="bandSun"><stop offset="0" stop-color="#FFE3A3"/><stop offset=".45" stop-color="#FFC27A" stop-opacity=".75"/><stop offset="1" stop-color="#FFC27A" stop-opacity="0"/></radialGradient><radialGradient id="bandBulb"><stop offset="0" stop-color="#FFE7A8"/><stop offset="1" stop-color="#FFC75F" stop-opacity="0"/></radialGradient></defs><rect width="1440" height="150" fill="url(#bandSky)"/><circle cx="1080" cy="138" r="90" fill="url(#bandSun)"/><path d="M0 150 V104 H80 V96 H140 V108 H220 V90 H300 V102 H380 V94 H460 V106 H540 V92 H620 V100 H700 V88 H780 V98 H860 V92 H940 V102 H1200 V94 H1280 V104 H1360 V90 H1440 V150 Z" fill="#4A3170" opacity=".85"/><path d="M0 150 V116 H60 V108 H110 V122 H150 V102 H210 V112 H260 V98 H300 V118 H360 V106 H420 V114 H470 V96 H520 V110 H580 V104 H640 V118 H700 V100 H760 V112 H820 V106 H880 V116 H930 V98 H990 V108 H1000 V78 L1012 48 L1024 78 V94 H1060 V86 A16 16 0 0 1 1092 86 V94 H1120 V78 L1132 48 L1144 78 V108 H1190 V102 H1250 V114 H1300 V100 H1360 V112 H1440 V150 Z" fill="#2A2152"/><g fill="#FFC27A" opacity=".55"><rect x="120" y="128" width="6" height="8"/><rect x="330" y="126" width="6" height="8"/><rect x="610" y="130" width="6" height="8"/><rect x="900" y="128" width="6" height="8"/><rect x="1072" y="108" width="6" height="9"/><rect x="1330" y="128" width="6" height="8"/></g><path d="M-10 26 Q 720 96 1450 30" stroke="#14102A" stroke-width="1.5" fill="none"/><g id="bulbs"></g></svg></div>
-
 <header class="bar">
-  <a class="mark" href="#top">Juegos de <span>español</span></a>
-  <nav aria-label="Niveles" id="levelNav"></nav>
+  <a class="mark" href="#">Juegos de español <span>· Alberta</span></a>
+  <nav id="nav" aria-label="Niveles"></nav>
 </header>
 
-<main id="top">
-  <section class="intro">
-    <div>
-      <p class="eyebrow">Español 10-3Y · 20-3Y · 30-3Y · Alberta</p>
-      <h1>Juegos de <em>español.</em></h1>
-    </div>
-    <p class="lede">Every game is a scene to live in Spanish, not a quiz. Pick your level, open a fold, and press <b>Jugar</b>. Every playthrough is different.</p>
-  </section>
-  <div id="levels"></div>
-</main>
+<div id="stage" aria-hidden="false">
+  <div id="sky">
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <radialGradient id="sunG"><stop offset="0" stop-color="#FFE7A8"/><stop offset=".35" stop-color="#FFC27A" stop-opacity=".55"/><stop offset="1" stop-color="#FFC27A" stop-opacity="0"/></radialGradient>
+        <radialGradient id="moonG"><stop offset="0" stop-color="#CFFAF1" stop-opacity=".5"/><stop offset="1" stop-color="#5FE0C8" stop-opacity="0"/></radialGradient>
+        <mask id="moonM"><rect width="1600" height="900" fill="#fff"/><circle cx="1262" cy="148" r="40" fill="#000"/></mask>
+      </defs>
+      <g id="stars" opacity="0"></g>
+      <g id="sun"><circle cx="800" cy="600" r="260" fill="url(#sunG)"/><circle cx="800" cy="600" r="70" fill="#FFD38A"/></g>
+      <g id="moon" opacity="0"><circle cx="1240" cy="170" r="160" fill="url(#moonG)"/><circle cx="1240" cy="170" r="44" fill="#E6FFF9" mask="url(#moonM)"/></g>
+    </svg>
+  </div>
+  <svg id="plaza" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <div id="strings"></div>
+</div>
 
-<footer>
-  <span>Proyecto para las clases de español en Alberta</span>
-  <span id="total"></span>
-</footer>
+<div id="cap" aria-live="polite"><h2></h2><p></p></div>
+<div id="intro">
+  <h1>Juegos de español</h1>
+  <p>Welcome to the plaza. Every sheet of papel picado is a game: walk under the strings, from 10-3Y to 30-3Y.</p>
+  <span class="go">Desliza para entrar ↓</span>
+</div>
+<div id="dots" aria-label="Cuerdas"></div>
+<p class="note" id="total"></p>
+
+<aside id="card" hidden aria-live="polite">
+  <button class="x" type="button" aria-label="Cerrar">×</button>
+  <p class="where"></p>
+  <h3></h3>
+  <p class="teaser"></p>
+  <div class="row"><div class="tags row" style="margin:0"></div><a class="play" href="#">Jugar ▸</a></div>
+</aside>
+
+<main id="track"></main>
+
+<!-- shared paper texture -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="paperLight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient>
+    <pattern id="crease" width="34" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M0 0 V34" stroke="#fff" stroke-opacity=".14" stroke-width="1.2"/><path d="M17 0 V34" stroke="#000" stroke-opacity=".06" stroke-width="1"/></pattern>
+  </defs>
+</svg>
 
 <script>
-(() => {
+{
 'use strict';
-/* =====================================================================
-   THE GAMES. To add one, add a line to its level's list:
-   { href, title, spine (short name for the folded edge), where, teaser, tags }
-   ===================================================================== */
+const LIVE = '';
 const LEVELS = [
-  {
-    id: 'n10', label: '10-3Y', title: 'Conoce a Lucía',
+  { id: 'n10', label: '10-3Y', title: 'Conoce a Lucía', c: '#FFB574', pal: 0,
     blurb: 'Your first scenes in Spanish, with Lucía as your guide: meeting people, family, home, school and a party.',
-    tilt: '-2.5deg', sky: 'sun', c: '#FFB574',
-    colors: ['#FFDB8C', '#FFCB7C', '#FFB874', '#FFA46F', '#FB906E', '#F37E72', '#EB717E', '#E26A8D', '#D8679C'],
+    colors: ['#FFDB8C', '#FFB874', '#FB906E', '#EB717E', '#D8679C', '#FFCB7C', '#FFA46F', '#F37E72', '#E26A8D'],
     games: [
-      { href: '10-3y/primer-encuentro.html', title: 'Primer encuentro con Lucía', spine: 'Primer encuentro', where: 'Saludos · Conversación', teaser: 'Meet Lucía, your guide for the whole course, and introduce yourself in a real typed conversation.', tags: ['Conversación'] },
-      { href: '10-3y/una-tarde-en-guadalajara.html', title: 'Una tarde en Guadalajara', spine: 'Guadalajara', where: 'Guadalajara · Direcciones', teaser: 'Find your way around Guadalajara by map and by bus, following directions in Spanish. The route changes every time.', tags: ['Mapa'] },
-      { href: '10-3y/una-tarde-en-guadalajara-3d.html', title: 'Una tarde en Guadalajara 3D', spine: 'Guadalajara 3D', where: 'Guadalajara · Direcciones', teaser: 'The same afternoon in 3D: walk the streets yourself, follow the directions and find the right door.', tags: ['3D'] },
-      { href: '10-3y/quien-se-comio-el-pastel.html', title: '¿Quién se comió el pastel?', spine: 'El pastel', where: 'La familia · Misterio', teaser: 'Someone ate the cake. Question the family, compare their stories and catch the culprit. Careful: the guilty one lies.', tags: ['Misterio'] },
-      { href: '10-3y/los-quehaceres.html', title: 'Los quehaceres de Abuela Rosa', spine: 'Los quehaceres', where: 'La casa · Las tareas', teaser: 'Abuela Rosa’s house needs work and the clock is ticking. Say what you’re doing, in the yo form, before time runs out.', tags: ['Contrarreloj'] },
-      { href: '10-3y/la-maleta.html', title: 'La maleta de Lucía', spine: 'La maleta', where: 'El tiempo · La ropa', teaser: 'Listen to the forecast, pack the right clothes for each city, then dress two travellers in the vestidor.', tags: ['Arrastrar'] },
-      { href: '10-3y/el-primer-dia-de-clases.html', title: 'El primer día de clases', spine: 'El primer día', where: 'La escuela · El horario', teaser: 'Your first day at a new school, in a 3D hallway. Read the timetable, listen for the bell and get to class on time.', tags: ['3D'] },
-      { href: '10-3y/la-fiesta-de-lucia.html', title: 'La fiesta de Lucía', spine: 'La fiesta', where: 'Profesiones · Cumpleaños', teaser: 'It’s Lucía’s party. Mingle with the guests and find out their jobs, their birthdays and what they love to do.', tags: ['Conversación'] },
-      { href: '10-3y/el-taller-de-alebrijes.html', title: 'El taller de alebrijes', spine: 'Los alebrijes', where: 'Oaxaca · El cuerpo · Colores', teaser: 'Warm up with Simón dice, then build your own alebrije, Oaxaca’s brightly painted fantasy creatures, and describe it.', tags: ['Crear'] }
-    ]
-  },
-  {
-    id: 'n20', label: '20-3Y', title: 'Un viaje por el mundo hispano',
-    blurb: 'One city per game, from Bogotá to Lima and home to Lethbridge. Look for the hidden Datos in every scene: the final game remembers them.',
-    tilt: '2deg', sky: 'dusk', c: '#B57ED4',
-    colors: ['#D36AA8', '#C873BD', '#BA7CCE', '#AA85DA', '#9A8EE2', '#8C98E6', '#82A3E8', '#7AAFE8', '#FFC27A'],
+      { s: 'hola', href: '10-3y/primer-encuentro.html', title: 'Primer encuentro con Lucía', spine: 'Primer encuentro', where: 'Saludos · Conversación', teaser: 'Meet Lucía, your guide for the whole course, and introduce yourself in a real typed conversation.', tags: ['Conversación'] },
+      { s: 'gdl', href: '10-3y/una-tarde-en-guadalajara.html', title: 'Una tarde en Guadalajara', spine: 'Guadalajara', where: 'Guadalajara · Direcciones', teaser: 'Find your way around Guadalajara by map and by bus, following directions in Spanish. The route changes every time.', tags: ['Mapa'] },
+      { s: 'calle', href: '10-3y/una-tarde-en-guadalajara-3d.html', title: 'Una tarde en Guadalajara 3D', spine: 'Guadalajara 3D', where: 'Guadalajara · Direcciones', teaser: 'The same afternoon in 3D: walk the streets yourself, follow the directions and find the right door.', tags: ['3D'] },
+      { s: 'pastel', href: '10-3y/quien-se-comio-el-pastel.html', title: '¿Quién se comió el pastel?', spine: 'El pastel', where: 'La familia · Misterio', teaser: 'Someone ate the cake. Question the family, compare their stories and catch the culprit. Careful: the guilty one lies.', tags: ['Misterio'] },
+      { s: 'casa', href: '10-3y/los-quehaceres.html', title: 'Los quehaceres de Abuela Rosa', spine: 'Los quehaceres', where: 'La casa · Las tareas', teaser: 'Abuela Rosa’s house needs work and the clock is ticking. Say what you’re doing, in the yo form, before time runs out.', tags: ['Contrarreloj'] },
+      { s: 'maleta', href: '10-3y/la-maleta.html', title: 'La maleta de Lucía', spine: 'La maleta', where: 'El tiempo · La ropa', teaser: 'Listen to the forecast, pack the right clothes for each city, then dress two travellers in the vestidor.', tags: ['Arrastrar'] },
+      { s: 'escuela', href: '10-3y/el-primer-dia-de-clases.html', title: 'El primer día de clases', spine: 'El primer día', where: 'La escuela · El horario', teaser: 'Your first day at a new school, in a 3D hallway. Read the timetable, listen for the bell and get to class on time.', tags: ['3D'] },
+      { s: 'fiesta', href: '10-3y/la-fiesta-de-lucia.html', title: 'La fiesta de Lucía', spine: 'La fiesta', where: 'Profesiones · Cumpleaños', teaser: 'It’s Lucía’s party. Mingle with the guests and find out their jobs, their birthdays and what they love to do.', tags: ['Conversación'] },
+      { s: 'alebrije', href: '10-3y/el-taller-de-alebrijes.html', title: 'El taller de alebrijes', spine: 'Los alebrijes', where: 'Oaxaca · El cuerpo · Colores', teaser: 'Warm up with Simón dice, then build your own alebrije, Oaxaca’s brightly painted fantasy creatures, and describe it.', tags: ['Crear'] }
+    ] },
+  { id: 'n20', label: '20-3Y', title: 'Un viaje por el mundo hispano', c: '#C88BE6', pal: 1,
+    blurb: 'One city per game, from Bogotá to Lima and home to Lethbridge. Look for the hidden Datos: the final game remembers them.',
+    colors: ['#D36AA8', '#BA7CCE', '#9A8EE2', '#82A3E8', '#FFC27A', '#C873BD', '#AA85DA', '#8C98E6', '#7AAFE8'],
     games: [
-      { href: '20-3y/otra-vez-tarde.html', title: 'Otra vez tarde', spine: 'Otra vez tarde', where: 'Bogotá · La rutina', teaser: 'Mateo keeps missing the school bus, and the morning keeps repeating. Give him the right commands to break the loop.', tags: ['Bucle'] },
-      { href: '20-3y/quedamos.html', title: '¿Quedamos?', spine: '¿Quedamos?', where: 'San Juan · La vida social', teaser: 'A group chat, four busy friends and one weekend. Find a plan that works for everyone, then deal with the cancellations.', tags: ['Chat'] },
-      { href: '20-3y/el-mercado.html', title: 'El mercado', spine: 'El mercado', where: 'Oaxaca · La comida', teaser: 'Shop a busy market on a budget (¿este, ese o aquel?), then order dinner for a family with very particular tastes.', tags: ['Regatear'] },
-      { href: '20-3y/moda.html', title: '¿Moda o no moda?', spine: '¿Moda o no moda?', where: 'Madrid · La ropa', teaser: 'Help out at a second-hand shop in Malasaña: style the customers, return lost things to their owners and poll the trends.', tags: ['Tienda'] },
-      { href: '20-3y/gol.html', title: '¡Gol!', spine: '¡Gol!', where: 'Buenos Aires · El deporte', teaser: 'Lead the warm-up, follow the first half on the radio, call the second half live and interview the star. ¡Dale, che!', tags: ['Radio'] },
-      { href: '20-3y/la-farmacia.html', title: 'La farmacia de guardia', spine: 'La farmacia', where: 'Puerto Viejo · La salud', teaser: 'The night shift at a beach-town pharmacy in Costa Rica. Ask about symptoms, give advice and know when to send someone to the doctor.', tags: ['Pura vida'] },
-      { href: '20-3y/conexion-perdida.html', title: 'Conexión perdida', spine: 'Conexión perdida', where: 'Lima · Los viajes', teaser: 'A cancelled flight, a lost bag and a surprise gate change. Talk your way through Lima’s airport and still reach Lucía in Cusco.', tags: ['Aeropuerto'] },
-      { href: '20-3y/mismo-idioma.html', title: 'Mismo idioma, otro mundo', spine: 'Mismo idioma', where: 'Lethbridge · La diversidad', teaser: 'Back home, friends from the trip video-call you. Guess where each caller is from by their words and customs.', tags: ['Videollamada'] },
-      { href: '20-3y/las-siete-ciudades.html', title: 'Las siete ciudades de oro', spine: 'Las siete ciudades', where: 'Final · El misterio de Cíbola', teaser: 'The final chase. A thief is one city ahead, and seven seals hide a family secret. Race the clock across the Spanish-speaking world.', tags: ['Final', '60–90 min'] }
-    ]
-  },
-  {
-    id: 'n30', label: '30-3Y', title: 'Solo con el oído',
+      { s: 'tarde', href: '20-3y/otra-vez-tarde.html', title: 'Otra vez tarde', spine: 'Otra vez tarde', where: 'Bogotá · La rutina', teaser: 'Mateo keeps missing the school bus, and the morning keeps repeating. Give him the right commands to break the loop.', tags: ['Bucle'] },
+      { s: 'chat', href: '20-3y/quedamos.html', title: '¿Quedamos?', spine: '¿Quedamos?', where: 'San Juan · La vida social', teaser: 'A group chat, four busy friends and one weekend. Find a plan that works for everyone, then deal with the cancellations.', tags: ['Chat'] },
+      { s: 'mercado', href: '20-3y/el-mercado.html', title: 'El mercado', spine: 'El mercado', where: 'Oaxaca · La comida', teaser: 'Shop a busy market on a budget (¿este, ese o aquel?), then order dinner for a family with very particular tastes.', tags: ['Regatear'] },
+      { s: 'moda', href: '20-3y/moda.html', title: '¿Moda o no moda?', spine: '¿Moda o no moda?', where: 'Madrid · La ropa', teaser: 'Help out at a second-hand shop in Malasaña: style the customers, return lost things to their owners and poll the trends.', tags: ['Tienda'] },
+      { s: 'gol', href: '20-3y/gol.html', title: '¡Gol!', spine: '¡Gol!', where: 'Buenos Aires · El deporte', teaser: 'Lead the warm-up, follow the first half on the radio, call the second half live and interview the star. ¡Dale, che!', tags: ['Radio'] },
+      { s: 'farmacia', href: '20-3y/la-farmacia.html', title: 'La farmacia de guardia', spine: 'La farmacia', where: 'Puerto Viejo · La salud', teaser: 'The night shift at a beach-town pharmacy in Costa Rica. Ask about symptoms, give advice and know when to send someone to the doctor.', tags: ['Pura vida'] },
+      { s: 'avion', href: '20-3y/conexion-perdida.html', title: 'Conexión perdida', spine: 'Conexión perdida', where: 'Lima · Los viajes', teaser: 'A cancelled flight, a lost bag and a surprise gate change. Talk your way through Lima’s airport and still reach Lucía in Cusco.', tags: ['Aeropuerto'] },
+      { s: 'video', href: '20-3y/mismo-idioma.html', title: 'Mismo idioma, otro mundo', spine: 'Mismo idioma', where: 'Lethbridge · La diversidad', teaser: 'Back home, friends from the trip video-call you. Guess where each caller is from by their words and customs.', tags: ['Videollamada'] },
+      { s: 'siete', href: '20-3y/las-siete-ciudades.html', title: 'Las siete ciudades de oro', spine: 'Siete ciudades', where: 'Final · El misterio de Cíbola', teaser: 'The final chase. A thief is one city ahead, and seven seals hide a family secret. Race the clock across the Spanish-speaking world.', tags: ['Final', '60–90 min'] }
+    ] },
+  { id: 'n30', label: '30-3Y', title: 'Solo con el oído', c: '#5FE0C8', pal: 2,
     blurb: 'Audio only: listen first. If you need the text, it is in each game’s ⚙ Ajustes, and your report will say so.',
-    tilt: '-2.5deg', sky: 'moon', c: '#5FE0C8',
-    colors: ['#6EB9E6', '#64C6E0', '#5DD3D6', '#5FE0C8', '#78E6B6', '#98EAA6', '#B6EC98', '#D2EC8E'],
+    colors: ['#6EB9E6', '#5DD3D6', '#78E6B6', '#B6EC98', '#64C6E0', '#5FE0C8', '#98EAA6', '#D2EC8E'],
     games: [
-      { href: '30-3y/noche-de-leyendas.html', title: 'Noche de leyendas', spine: 'Noche de leyendas', where: 'Antigua Guatemala · Las leyendas', teaser: 'A storyteller tells Guatemala’s legends after dark. Listen closely, piece the story back together, then tell it yourself.', tags: ['Solo audio'] },
-      { href: '30-3y/cuando-era-pequeno.html', title: 'Cuando era pequeño', spine: 'Cuando era pequeño', where: 'Montevideo · La niñez', teaser: 'Abuelos in Montevideo share the games of their childhood: rayuela, escondidas and more. Play them, then tell them about yours.', tags: ['Solo audio'] },
-      { href: '30-3y/fallas.html', title: '¡Fallas!', spine: '¡Fallas!', where: 'Valencia · Las celebraciones', teaser: 'Valencia’s fire festival in 3D: giant ninots, the thunder of the mascletà and the final cremà. Live the week, then write about it.', tags: ['3D', 'Solo audio'] },
-      { href: '30-3y/radio-habana.html', title: 'Radio Habana', spine: 'Radio Habana', where: 'La Habana · La música', teaser: 'You’re on the air at a Havana community radio station. Interview a musician and take the listeners’ requests.', tags: ['3D', 'Solo audio'] },
-      { href: '30-3y/se-me-rompio.html', title: 'Se me rompió', spine: 'Se me rompió', where: 'Medellín · La tecnología', teaser: 'A day at a phone-repair shop. Study what happened, hear each customer’s story, ask the right questions and explain the fix.', tags: ['Solo audio'] },
-      { href: '30-3y/se-busca.html', title: 'Se busca', spine: 'Se busca', where: 'Barcelona · El trabajo', teaser: 'Summer job hunting on the Curro app: read the postings, match the applicants, survive a video interview and write your profile.', tags: ['App', 'Solo audio'] },
-      { href: '30-3y/el-examen-de-manejo.html', title: 'El examen de manejo', spine: 'El examen de manejo', where: 'Santiago de Chile · Manejar', teaser: 'Your driving test in 3D: follow the examiner’s spoken directions through downtown Santiago, then tell the carabinero exactly what happened in the crash on the way back.', tags: ['3D', 'Solo audio'] },
-      { href: '30-3y/voluntarios.html', title: 'Voluntarios', spine: 'Voluntarios', where: 'Galápagos · El medio ambiente', teaser: 'A week at a volunteer station: meet the team, hear how the island used to be, clean a beach, count giant tortoises and write your pledges for the planet.', tags: ['2D', 'Solo audio'] }
-    ]
-  }
+      { s: 'leyendas', href: '30-3y/noche-de-leyendas.html', title: 'Noche de leyendas', spine: 'Leyendas', where: 'Antigua Guatemala · Las leyendas', teaser: 'A storyteller tells Guatemala’s legends after dark. Listen closely, piece the story back together, then tell it yourself.', tags: ['Solo audio'] },
+      { s: 'rayuela', href: '30-3y/cuando-era-pequeno.html', title: 'Cuando era pequeño', spine: 'Cuando era pequeño', where: 'Montevideo · La niñez', teaser: 'Abuelos in Montevideo share the games of their childhood: rayuela, escondidas and more. Play them, then tell them about yours.', tags: ['Solo audio'] },
+      { s: 'fallas', href: '30-3y/fallas.html', title: '¡Fallas!', spine: '¡Fallas!', where: 'Valencia · Las celebraciones', teaser: 'Valencia’s fire festival in 3D: giant ninots, the thunder of the mascletà and the final cremà. Live the week, then write about it.', tags: ['3D', 'Solo audio'] },
+      { s: 'radio', href: '30-3y/radio-habana.html', title: 'Radio Habana', spine: 'Radio Habana', where: 'La Habana · La música', teaser: 'You’re on the air at a Havana community radio station. Interview a musician and take the listeners’ requests.', tags: ['3D', 'Solo audio'] },
+      { s: 'roto', href: '30-3y/se-me-rompio.html', title: 'Se me rompió', spine: 'Se me rompió', where: 'Medellín · La tecnología', teaser: 'A day at a phone-repair shop. Study what happened, hear each customer’s story, ask the right questions and explain the fix.', tags: ['Solo audio'] },
+      { s: 'busca', href: '30-3y/se-busca.html', title: 'Se busca', spine: 'Se busca', where: 'Barcelona · El trabajo', teaser: 'Summer job hunting on the Curro app: read the postings, match the applicants, survive a video interview and write your profile.', tags: ['App', 'Solo audio'] },
+      { s: 'manejo', href: '30-3y/el-examen-de-manejo.html', title: 'El examen de manejo', spine: 'Examen de manejo', where: 'Santiago de Chile · Manejar', teaser: 'Your driving test in 3D: follow the examiner’s spoken directions through downtown Santiago, then tell the carabinero exactly what happened.', tags: ['3D', 'Solo audio'] },
+      { s: 'tortuga', href: '30-3y/voluntarios.html', title: 'Voluntarios', spine: 'Voluntarios', where: 'Galápagos · El medio ambiente', teaser: 'A week at a volunteer station: meet the team, hear how the island used to be, clean a beach, count giant tortoises and write your pledges.', tags: ['2D', 'Solo audio'] }
+    ] }
 ];
 
-/* ---------- small drawings: the sun sets as the levels go up ---------- */
-const SKY = {
-  sun: '<svg class="sky" viewBox="0 0 74 74" aria-hidden="true"><defs><radialGradient id="g1"><stop offset="0" stop-color="#FFE7A8"/><stop offset="1" stop-color="#FFC27A" stop-opacity="0"/></radialGradient></defs><circle cx="37" cy="30" r="30" fill="url(#g1)"/><circle cx="37" cy="30" r="13" fill="#FFD38A"/><path d="M6 58 H68" stroke="#FFC27A" stroke-width="2" stroke-linecap="round" opacity=".6"/><path d="M14 66 H60" stroke="#FFC27A" stroke-width="2" stroke-linecap="round" opacity=".3"/></svg>',
-  dusk: '<svg class="sky" viewBox="0 0 74 74" aria-hidden="true"><defs><radialGradient id="g2"><stop offset="0" stop-color="#F7A08A"/><stop offset="1" stop-color="#C873BD" stop-opacity="0"/></radialGradient><clipPath id="c2"><rect width="74" height="50"/></clipPath></defs><circle cx="37" cy="50" r="30" fill="url(#g2)"/><circle cx="37" cy="50" r="15" fill="#F2826F" clip-path="url(#c2)"/><path d="M6 50 H68" stroke="#E7A8C8" stroke-width="2" stroke-linecap="round"/><path d="M16 58 H58" stroke="#E7A8C8" stroke-width="2" stroke-linecap="round" opacity=".45"/><path d="M24 66 H50" stroke="#E7A8C8" stroke-width="2" stroke-linecap="round" opacity=".25"/></svg>',
-  moon: '<svg class="sky" viewBox="0 0 74 74" aria-hidden="true"><defs><radialGradient id="g3"><stop offset="0" stop-color="#9FF3E4"/><stop offset="1" stop-color="#5FE0C8" stop-opacity="0"/></radialGradient><mask id="m3"><rect width="74" height="74" fill="#fff"/><circle cx="45" cy="22" r="12" fill="#000"/></mask></defs><circle cx="37" cy="28" r="28" fill="url(#g3)" opacity=".55"/><circle cx="37" cy="28" r="13" fill="#CFFAF1" mask="url(#m3)"/><g fill="#F5F1FF"><circle cx="12" cy="14" r="1.4"/><circle cx="62" cy="40" r="1.2"/><circle cx="58" cy="10" r="1"/><circle cx="16" cy="44" r="1"/></g><path d="M6 60 H68" stroke="#5FE0C8" stroke-width="2" stroke-linecap="round" opacity=".5"/></svg>'
+const PAL = [
+  { top: '#3B2A72', mid: '#C8607A', low: '#FFB574', far: '#8A4F8A', near: '#3A2556', ground: '#2E1E48', sunY: 560, sunO: 1, moonO: 0, starO: 0 },
+  { top: '#1E174A', mid: '#74398A', low: '#E07C86', far: '#55357C', near: '#24173F', ground: '#1E1535', sunY: 760, sunO: .85, moonO: .15, starO: .45 },
+  { top: '#06051A', mid: '#121A44', low: '#1E5468', far: '#22305C', near: '#0F102C', ground: '#0B0C22', sunY: 980, sunO: 0, moonO: 1, starO: 1 }
+];
+
+/* ---------- little drawing helpers (scene coords: 156 × 132, ground at y 118) ---------- */
+const star = (cx, cy, ro, ri, n, rot = -90) => Array.from({ length: n * 2 }, (_, i) => {
+  const a = (rot + i * 180 / n) * Math.PI / 180, r = i % 2 ? ri : ro;
+  return (cx + r * Math.cos(a)).toFixed(1) + ',' + (cy + r * Math.sin(a)).toFixed(1);
+}).join(' ');
+const rays = (cx, cy, r1, r2, n, w = 3) => `<path d="${Array.from({ length: n }, (_, i) => {
+  const a = i * 2 * Math.PI / n;
+  return `M${(cx + r1 * Math.cos(a)).toFixed(1)} ${(cy + r1 * Math.sin(a)).toFixed(1)}L${(cx + r2 * Math.cos(a)).toFixed(1)} ${(cy + r2 * Math.sin(a)).toFixed(1)}`;
+}).join('')}" stroke="#fff" stroke-width="${w}" stroke-linecap="round"/>`;
+const ln = (d, w = 5, c = '#fff') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const H = '#000'; // a cut (hole)
+const face = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}"/>`;
+
+const SCENES = {
+  hola: `${face(40, 64, 11)}<path d="M26 78h28l5 40H21z"/>${ln('M52 84 L66 60', 6)}${face(116, 64, 11)}<path d="M102 78h28l5 40H97z"/>${ln('M104 86 L94 100', 6)}
+    <rect x="52" y="12" width="56" height="28" rx="12"/><path d="M68 38h10l-12 12z"/><text x="80" y="31" font-size="12" text-anchor="middle" fill="${H}">¡Hola!</text>`,
+  gdl: `<rect x="48" y="58" width="60" height="60"/><rect x="36" y="48" width="18" height="70"/><rect x="102" y="48" width="18" height="70"/>
+    <path d="M34 50 L45 10 L56 50z M100 50 L111 10 L122 50z"/><path d="M60 58 Q78 36 96 58z"/>
+    <circle cx="78" cy="74" r="7" fill="${H}"/><path d="M70 118V100a8 8 0 0 1 16 0v18z" fill="${H}"/><rect x="41" y="60" width="8" height="12" rx="4" fill="${H}"/><rect x="107" y="60" width="8" height="12" rx="4" fill="${H}"/>
+    ${rays(18, 26, 10, 16, 8, 2.5)}<circle cx="18" cy="26" r="7"/>`,
+  calle: `<path d="M0 10 L54 54 V118 H0z"/><path d="M156 10 L102 54 V118 H156z"/>
+    <g fill="${H}"><rect x="10" y="40" width="10" height="13"/><rect x="28" y="52" width="9" height="12"/><rect x="10" y="74" width="10" height="13"/><rect x="28" y="80" width="9" height="12"/>
+    <rect x="136" y="40" width="10" height="13"/><rect x="119" y="52" width="9" height="12"/><rect x="136" y="74" width="10" height="13"/><rect x="119" y="80" width="9" height="12"/></g>
+    <rect x="68" y="44" width="20" height="30" rx="2"/><circle cx="83" cy="60" r="2" fill="${H}"/><path d="M78 80 L92 96 H84 V114 H72 V96 H64z"/>`,
+  pastel: `<rect x="24" y="108" width="100" height="7" rx="3"/><rect x="36" y="70" width="58" height="38" rx="3"/>
+    <path d="M36 82 q7 7 14 0 t14 0 t14 0 t16 0" fill="none" stroke="${H}" stroke-width="3"/>
+    <path d="M94 74 L116 70 V108 H94z" opacity="0"/><rect x="60" y="50" width="6" height="20"/><path d="M63 38 q6 7 0 12 q-6 -5 0 -12z"/>
+    <path d="M100 100 l14 -6 l2 10z"/><text x="128" y="70" font-size="46" font-weight="800" text-anchor="middle">?</text>`,
+  casa: `${ln('M34 16 L58 98', 5)}<path d="M44 94h28l8 24H36z"/><g fill="${H}"><rect x="50" y="102" width="3" height="16"/><rect x="58" y="102" width="3" height="16"/><rect x="66" y="102" width="3" height="16"/></g>
+    <path d="M92 82h38l-5 36H97z"/>${ln('M94 84 Q111 60 128 84', 3)}
+    <circle cx="116" cy="34" r="18"/><circle cx="116" cy="34" r="13" fill="${H}"/>${ln('M116 34 V24 M116 34 L124 38', 3)}`,
+  maleta: `<rect x="42" y="56" width="72" height="54" rx="9"/>${ln('M66 56 V46 H90 V56', 5)}
+    <rect x="58" y="56" width="5" height="54" fill="${H}"/><rect x="93" y="56" width="5" height="54" fill="${H}"/>
+    <circle cx="54" cy="114" r="4"/><circle cx="102" cy="114" r="4"/>
+    ${rays(26, 28, 12, 19, 8, 2.5)}<circle cx="26" cy="28" r="8"/><circle cx="118" cy="30" r="10"/><circle cx="132" cy="25" r="13"/><circle cx="145" cy="32" r="8"/><rect x="118" y="30" width="27" height="10"/>`,
+  escuela: `<path d="M24 60 L78 26 L132 60z"/><rect x="32" y="60" width="92" height="58"/><rect x="70" y="10" width="16" height="22"/><path d="M66 12 L78 2 L90 12z"/>
+    <circle cx="78" cy="46" r="9" fill="${H}"/>${ln('M78 46 V40 M78 46 L83 48', 2, '#fff')}
+    <path d="M70 118V98a8 8 0 0 1 16 0v20z" fill="${H}"/><g fill="${H}"><rect x="40" y="70" width="16" height="14"/><rect x="100" y="70" width="16" height="14"/><rect x="40" y="94" width="16" height="14"/><rect x="100" y="94" width="16" height="14"/></g>`,
+  fiesta: `${ln('M78 0 V26', 2)}<polygon points="${star(78, 58, 34, 15, 7)}"/><circle cx="78" cy="58" r="9" fill="${H}"/>
+    ${ln('M62 86 q-4 12 2 24 M78 90 q4 12 -2 24 M94 86 q4 12 -2 24', 3)}
+    <ellipse cx="24" cy="40" rx="11" ry="13"/>${ln('M24 53 q6 20 -2 40', 2)}<ellipse cx="134" cy="34" rx="11" ry="13"/>${ln('M134 47 q-6 20 2 40', 2)}`,
+  alebrije: `<path d="M40 44 Q60 8 88 40 Q70 30 60 48z"/><ellipse cx="74" cy="78" rx="40" ry="20"/><circle cx="118" cy="62" r="15"/><path d="M110 50 l4 -14 l7 12z M122 49 l8 -12 l2 14z"/>
+    <rect x="44" y="90" width="9" height="28" rx="3"/><rect x="62" y="92" width="9" height="26" rx="3"/><rect x="84" y="92" width="9" height="26" rx="3"/><rect x="100" y="88" width="9" height="30" rx="3"/>
+    ${ln('M36 74 Q12 70 18 50 Q24 38 32 48', 5)}<g fill="${H}"><circle cx="122" cy="60" r="3"/><circle cx="60" cy="74" r="5"/><circle cx="80" cy="68" r="4"/><circle cx="92" cy="82" r="5"/><circle cx="70" cy="86" r="3"/></g>
+    ${ln('M48 70 l6 -6 l6 6 l6 -6', 2.5, H)}`,
+  tarde: `<rect x="16" y="64" width="124" height="42" rx="9"/><g fill="${H}"><rect x="26" y="72" width="20" height="14" rx="2"/><rect x="52" y="72" width="20" height="14" rx="2"/><rect x="78" y="72" width="20" height="14" rx="2"/><rect x="108" y="72" width="22" height="26" rx="2"/></g>
+    <circle cx="44" cy="108" r="9"/><circle cx="44" cy="108" r="4" fill="${H}"/><circle cx="114" cy="108" r="9"/><circle cx="114" cy="108" r="4" fill="${H}"/>
+    <circle cx="78" cy="32" r="18"/><circle cx="64" cy="14" r="6"/><circle cx="92" cy="14" r="6"/><circle cx="78" cy="32" r="13" fill="${H}"/>${ln('M78 32 V22 M78 32 L86 36', 3)}`,
+  chat: `<rect x="56" y="8" width="56" height="104" rx="9"/><rect x="61" y="18" width="46" height="84" rx="2" fill="${H}"/>
+    <rect x="64" y="24" width="28" height="11" rx="5"/><rect x="74" y="40" width="30" height="11" rx="5"/><rect x="64" y="56" width="32" height="11" rx="5"/><rect x="78" y="72" width="26" height="11" rx="5"/><circle cx="84" cy="107" r="2.5" fill="${H}"/>
+    ${ln('M26 118 Q22 80 34 50', 5)}<g transform="translate(34 48)"><ellipse rx="20" ry="5" transform="rotate(-20)"/><ellipse rx="20" ry="5" transform="rotate(30)"/><ellipse rx="18" ry="5" transform="rotate(100) translate(-10 0)"/></g>
+    ${ln('M118 112 q8 -6 16 0 t16 0', 3)}`,
+  mercado: `<rect x="12" y="24" width="132" height="18"/>${Array.from({ length: 6 }, (_, i) => `<circle cx="${23 + i * 22}" cy="42" r="11"/>`).join('')}
+    <g fill="${H}">${Array.from({ length: 3 }, (_, i) => `<rect x="${34 + i * 44}" y="24" width="22" height="18"/>`).join('')}</g>
+    <rect x="16" y="50" width="6" height="68"/><rect x="134" y="50" width="6" height="68"/><rect x="12" y="92" width="132" height="9"/>
+    <circle cx="36" cy="84" r="8"/><circle cx="52" cy="82" r="9"/><circle cx="44" cy="70" r="7"/><circle cx="70" cy="85" r="7"/>
+    <ellipse cx="108" cy="78" rx="10" ry="14"/><path d="M100 66 l8 -16 l8 16z"/><g fill="${H}"><circle cx="104" cy="76" r="1.8"/><circle cx="112" cy="76" r="1.8"/><circle cx="108" cy="84" r="1.8"/><circle cx="104" cy="90" r="1.8"/><circle cx="112" cy="90" r="1.8"/></g>`,
+  moda: `${ln('M78 30 V20 q0 -8 8 -8 q8 0 8 8', 3)}${ln('M78 30 L36 52 H120 Z', 3.5)}<path d="M64 52h28l-4 18 24 44H44l24-44z"/><rect x="62" y="68" width="32" height="5" fill="${H}"/>
+    <rect x="118" y="82" width="28" height="32" rx="3"/>${ln('M124 84 q8 -16 16 0', 3)}<polygon points="${star(132, 98, 7, 3, 5)}" fill="${H}"/>`,
+  gol: `${ln('M22 118 V34 H134 V118', 6)}<g stroke="#fff" stroke-width="1.4">${Array.from({ length: 7 }, (_, i) => `<path d="M${36 + i * 14} 36 V118"/>`).join('')}${Array.from({ length: 5 }, (_, i) => `<path d="M24 ${50 + i * 14} H132"/>`).join('')}</g>
+    <circle cx="96" cy="92" r="18" stroke="${H}" stroke-width="3"/><polygon points="${star(96, 92, 7, 7, 5)}" fill="${H}"/>${ln('M60 82 h14 M56 92 h16 M62 102 h12', 3)}
+    <text x="78" y="26" font-size="17" text-anchor="middle">¡GOL!</text>`,
+  farmacia: `<path d="M38 22h28v24h24v28H66v24H38V74H14V46h24z"/><path d="M44 30h16v22h22v16H60v22H44V68H22V52h22z" fill="${H}"/><path d="M48 38h8v18h18v8H56v18h-8V64H30v-8h18z"/>
+    <circle cx="126" cy="28" r="13"/><circle cx="132" cy="23" r="11" fill="${H}"/>${ln('M100 118 Q102 80 116 58', 5)}<g transform="translate(116 56)"><ellipse rx="18" ry="5" transform="rotate(-15)"/><ellipse rx="18" ry="5" transform="rotate(40)"/><ellipse rx="16" ry="4.5" transform="rotate(110) translate(-9 0)"/></g>
+    ${ln('M4 110 q8 -6 16 0 t16 0 t16 0 t16 0', 3)}`,
+  avion: `<path d="M0 118 L28 72 L44 88 L74 46 L104 90 L124 70 L156 118z"/><path d="M66 58 L74 46 L82 58 L76 54 L72 60z M22 82 L28 72 L34 78z" fill="${H}"/>
+    <g transform="rotate(-14 88 34)"><ellipse cx="88" cy="34" rx="44" ry="8"/><path d="M80 34 L64 6 H74 L102 34z M80 34 L64 62 H74 L102 34z"/><path d="M46 34 L40 20 H48 L56 32z"/><g fill="${H}"><circle cx="104" cy="32" r="1.8"/><circle cx="112" cy="32" r="1.8"/><circle cx="96" cy="32" r="1.8"/></g></g>
+    ${Array.from({ length: 4 }, (_, i) => `<circle cx="${12 + i * 10}" cy="${60 - i * 4}" r="2"/>`).join('')}`,
+  video: `<rect x="24" y="16" width="108" height="76" rx="5"/><rect x="30" y="22" width="96" height="64" rx="2" fill="${H}"/>
+    ${[[33, 25], [79, 25], [33, 55], [79, 55]].map(([x, y]) => `<rect x="${x}" y="${y}" width="44" height="28" rx="2"/><circle cx="${x + 22}" cy="${y + 11}" r="6" fill="${H}"/><path d="M${x + 11} ${y + 28} a11 9 0 0 1 22 0z" fill="${H}"/>`).join('')}
+    <path d="M14 96h128l8 12H6z"/>`,
+  siete: `<circle cx="78" cy="68" r="38"/><circle cx="78" cy="68" r="32" fill="${H}"/><polygon points="${star(78, 68, 30, 8, 8)}"/><circle cx="78" cy="68" r="5" fill="${H}"/>
+    ${Array.from({ length: 7 }, (_, i) => { const a = Math.PI * (1.08 + i * 0.14); return `<polygon points="${star(78 + 58 * Math.cos(a), 74 + 58 * Math.sin(a), 6.5, 2.8, 5)}"/>`; }).join('')}`,
+  leyendas: `<path d="M4 118 L56 34 L70 30 L84 36 L130 118z"/><path d="M60 40 L70 34 L80 40 L74 46 L66 44z" fill="${H}"/>
+    <g stroke="${H}" stroke-width="3.5"><rect x="28" y="66" width="100" height="52"/><rect x="66" y="46" width="24" height="20"/><path d="M62 47 L78 32 L94 47z"/></g>
+    <rect x="28" y="66" width="100" height="52"/><rect x="66" y="46" width="24" height="20"/><path d="M62 47 L78 32 L94 47z"/>
+    <circle cx="78" cy="56" r="5" fill="${H}"/><path d="M54 118V92a24 24 0 0 1 48 0v26z" fill="${H}"/><g fill="${H}"><rect x="36" y="76" width="10" height="12" rx="5"/><rect x="110" y="76" width="10" height="12" rx="5"/></g>
+    <circle cx="134" cy="22" r="11"/><circle cx="139" cy="18" r="9" fill="${H}"/><polygon points="${star(18, 18, 4, 1.6, 4)}"/><polygon points="${star(108, 12, 3.5, 1.4, 4)}"/>`,
+  rayuela: `<g stroke="${H}" stroke-width="2.5"><rect x="66" y="94" width="28" height="24"/><rect x="52" y="70" width="28" height="24"/><rect x="80" y="70" width="28" height="24"/><rect x="66" y="46" width="28" height="24"/><path d="M60 46 a20 20 0 0 1 40 0z"/></g>
+    <g font-size="12" text-anchor="middle" fill="${H}"><text x="80" y="111">1</text><text x="66" y="87">2</text><text x="94" y="87">3</text><text x="80" y="63">4</text></g>
+    <circle cx="26" cy="38" r="8"/>${ln('M26 46 V72 M26 72 L16 90 M26 72 L38 86 M26 54 L14 42 M26 54 L38 44', 5)}
+    <path d="M132 8 L146 24 L132 40 L118 24z"/>${ln('M132 40 q-6 10 2 18 q8 8 0 18', 2)}`,
+  fallas: `<circle cx="78" cy="30" r="18"/><g fill="${H}"><circle cx="72" cy="27" r="3"/><circle cx="84" cy="27" r="3"/><path d="M70 36 q8 7 16 0z"/></g>
+    <path d="M54 50h48l10 46H44z"/>${ln('M56 56 L34 30 M100 56 L122 30', 7)}<path d="M66 50 l12 16 l12 -16z" fill="${H}"/>
+    <path d="M30 118 q-6 -18 8 -28 q-2 12 8 14 q0 -16 14 -22 q-4 14 6 18 q6 -12 12 -16 q0 12 8 16 q6 -10 14 -14 q-2 12 6 16 q8 -6 10 -14 q8 14 0 30z"/>
+    <path d="M52 118 q0 -10 8 -14 q0 8 6 10 q4 -8 10 -10 q0 8 6 10 q4 -6 8 -8 q4 8 0 12z" fill="${H}"/>
+    ${rays(20, 20, 4, 14, 10, 2)}${rays(138, 18, 4, 13, 10, 2)}`,
+  radio: `<rect x="62" y="14" width="32" height="48" rx="16"/><g fill="${H}"><rect x="66" y="24" width="24" height="3" rx="1.5"/><rect x="65" y="32" width="26" height="3" rx="1.5"/><rect x="65" y="40" width="26" height="3" rx="1.5"/><rect x="66" y="48" width="24" height="3" rx="1.5"/></g>
+    ${ln('M54 40 q0 26 24 26 q24 0 24 -26', 4)}<rect x="75" y="64" width="6" height="40"/><ellipse cx="78" cy="110" rx="24" ry="6"/>
+    ${ln('M40 24 q-10 16 0 32 M30 18 q-16 22 0 44 M116 24 q10 16 0 32 M126 18 q16 22 0 44', 3)}
+    <ellipse cx="22" cy="96" rx="7" ry="5" transform="rotate(-20 22 96)"/>${ln('M28 94 V70 l10 4', 3)}<ellipse cx="134" cy="92" rx="7" ry="5" transform="rotate(-20 134 92)"/>${ln('M140 90 V66', 3)}`,
+  roto: `<g transform="rotate(-12 70 64)"><rect x="46" y="14" width="50" height="96" rx="9"/><rect x="51" y="24" width="40" height="76" rx="2" fill="${H}"/>${ln('M58 34 L70 52 L64 60 L80 78 L74 90', 2.5)}${ln('M70 52 L84 48', 2)}</g>
+    ${ln('M112 112 L136 74', 9)}<circle cx="139" cy="68" r="11"/><path d="M136 56 l8 0 l-2 12 l-4 0z" fill="${H}" transform="rotate(30 139 68)"/>
+    ${ln('M18 30 L36 62', 4)}<rect x="10" y="16" width="12" height="18" rx="3" transform="rotate(-30 16 25)"/>`,
+  busca: `<circle cx="64" cy="54" r="34"/><circle cx="64" cy="54" r="27" fill="${H}"/>${ln('M88 78 L120 110', 11)}
+    <rect x="48" y="50" width="32" height="22" rx="3"/>${ln('M58 50 V44 H70 V50', 3)}<rect x="48" y="58" width="32" height="3" fill="${H}"/>
+    <polygon points="${star(132, 26, 10, 4.5, 5)}"/><polygon points="${star(20, 104, 7, 3, 5)}"/>`,
+  manejo: `<path d="M0 70 L22 40 L36 56 L56 28 L78 58 L94 42 L120 70z"/><path d="M48 40 L56 28 L64 40 L58 37 L54 42z M88 50 L94 42 L100 50z" fill="${H}"/>
+    <path d="M58 118 L72 72 H84 L98 118z"/><g fill="${H}"><rect x="76.5" y="78" width="3" height="8"/><rect x="76" y="92" width="4" height="9"/><rect x="75.5" y="106" width="5" height="10"/></g>
+    <rect x="12" y="84" width="40" height="22" rx="6"/><path d="M18 84 l5 -12 h18 l5 12z"/><path d="M22 82 l3 -7 h12 l3 7z" fill="${H}"/><circle cx="20" cy="95" r="3" fill="${H}"/><circle cx="44" cy="95" r="3" fill="${H}"/><rect x="14" y="104" width="8" height="10" rx="2"/><rect x="42" y="104" width="8" height="10" rx="2"/>
+    <rect x="122" y="30" width="18" height="46" rx="5"/><g fill="${H}"><circle cx="131" cy="41" r="5"/><circle cx="131" cy="53" r="5"/><circle cx="131" cy="65" r="5"/></g><rect x="129" y="76" width="4" height="42"/>`,
+  tortuga: `<path d="M28 104 a50 44 0 0 1 100 0z"/><g stroke="${H}" stroke-width="3" fill="none"><path d="M60 70 l18 -10 l18 10 v18 l-18 10 l-18 -10z"/><path d="M60 70 l-16 -2 M96 70 l16 -2 M60 88 l-20 12 M96 88 l20 12 M78 60 V44 M78 98 V104"/></g>
+    <rect x="24" y="102" width="108" height="6" rx="3"/><ellipse cx="138" cy="86" rx="14" ry="9"/>${ln('M128 90 L124 102', 8)}<circle cx="144" cy="84" r="2" fill="${H}"/>
+    <rect x="36" y="104" width="12" height="14" rx="4"/><rect x="104" y="104" width="12" height="14" rx="4"/>
+    ${rays(26, 26, 13, 20, 10, 2.5)}<circle cx="26" cy="26" r="9"/>`
 };
-const PLAY_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5 L13 8 L4 13.5 Z" fill="currentColor"/></svg>';
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const pad = n => String(n).padStart(2, '0');
 
-/* ---------- string lights in the band ---------- */
-document.getElementById('bulbs').innerHTML = Array.from({ length: 11 }, (_, i) => {
-  const x = 112 + i * 121.6, t = (x + 10) / 1460, y = (1 - t) * (1 - t) * 26 + 2 * (1 - t) * t * 96 + t * t * 30 + 10;
-  return `<g class="bulb"><circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="11" fill="url(#bandBulb)"/><circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="2.8" fill="#FFE7A8"/></g>`;
-}).join('');
-
-/* ---------- build the page ---------- */
-const nav = document.getElementById('levelNav'), host = document.getElementById('levels');
-let total = 0;
-LEVELS.forEach(L => {
-  total += L.games.length;
-  nav.insertAdjacentHTML('beforeend', `<a href="#${L.id}" style="--c:${L.c}" data-level="${L.id}"><i></i>${L.label}</a>`);
-  const sec = document.createElement('section');
-  sec.className = 'level'; sec.id = L.id; sec.style.setProperty('--c', L.c); sec.setAttribute('aria-labelledby', L.id + '-h');
-  sec.innerHTML = `
-    <div class="lhead">
-      ${SKY[L.sky]}
-      <div><p class="eyebrow" style="color:${L.c}">Español ${L.label}</p><h2 id="${L.id}-h"><span class="lv">${L.label}</span> · ${esc(L.title)}</h2><p>${esc(L.blurb)}</p></div>
-      <span class="count">${L.games.length} juegos</span>
-    </div>
-    <div class="art"><div class="folds" style="--tilt:${L.tilt}" role="list"></div></div>`;
-  const row = sec.querySelector('.folds');
-  L.games.forEach((g, i) => {
-    const f = document.createElement('div');
-    const bid = `${L.id}-${i + 1}`;
-    f.className = 'fold' + (i === 0 ? ' open' : '');
-    f.setAttribute('role', 'listitem');
-    f.dataset.num = i + 1;
-    f.style.setProperty('--color', L.colors[i % L.colors.length]);
-    f.style.setProperty('--fi', i + 1); f.style.setProperty('--fn', L.games.length);
-    f.innerHTML = `
-      <button class="hit" type="button" aria-expanded="${i === 0}" aria-controls="${bid}"><span class="num" aria-hidden="true">${pad(i + 1)}</span><span class="spine">${esc(g.spine || g.title)}</span></button>
-      <div class="body" id="${bid}">
-        <span class="bnum" aria-hidden="true">${pad(i + 1)} / ${pad(L.games.length)}</span>
-        <p class="where">${esc(g.where)}</p>
-        <h3>${esc(g.title)}</h3>
-        <p class="teaser">${esc(g.teaser)}</p>
-        ${g.tags && g.tags.length ? `<div class="tags">${g.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
-        <a class="play" href="${esc(g.href)}">Jugar ${PLAY_ICON}</a>
-      </div>`;
-    row.appendChild(f);
-  });
-  host.appendChild(sec);
-});
-document.getElementById('total').textContent = `${total} juegos · 3 niveles`;
-
-/* ---------- open / close ---------- */
-function openFold(f) {
-  const row = f.parentElement;
-  row.querySelectorAll('.fold').forEach(x => {
-    const on = x === f;
-    x.classList.toggle('open', on);
-    x.querySelector('.hit').setAttribute('aria-expanded', on);
-  });
+/* ---------- one sheet of papel picado, as SVG; the scene and title are cut out of the paper ---------- */
+const W0 = 200, H0 = 246;
+const outline = (() => {
+  let d = `M0 0H${W0}V230`;
+  for (let i = 0; i < 10; i++) d += 'a10 10 0 0 1 -20 0';
+  return d + 'Z';
+})();
+const WINDOW = 'M0 132V22Q0 0 22 0H134Q156 0 156 22V132Z';
+const borderHoles = (() => {
+  let s = '';
+  for (let x = 18; x <= 182; x += 16) s += `<path d="M${x} 21l4 5-4 5-4-5z"/>`;
+  for (let x = 20; x <= 180; x += 16) s += `<circle cx="${x}" cy="214" r="2.6"/>`;
+  for (let i = 0; i < 10; i++) s += `<circle cx="${10 + i * 20}" cy="232" r="2.2"/>`;
+  return `<g fill="${H}">${s}</g>`;
+})();
+let uid = 0;
+function sheetSVG(color, inner, title) {
+  const id = 'm' + (uid++);
+  const fs = Math.min(16, 172 / (Math.max(title.length, 6) * 0.7)).toFixed(1);
+  return `<svg viewBox="0 0 ${W0} ${H0}" aria-hidden="true">
+    <mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="${W0}" height="${H0}">
+      <path d="${outline}" fill="#fff"/>${borderHoles}
+      ${inner}
+      ${title ? `<text x="100" y="198" text-anchor="middle" font-size="${fs}" fill="${H}">${esc(title)}</text>` : ''}
+    </mask>
+    <g mask="url(#${id})">
+      <rect width="${W0}" height="${H0}" fill="${color}"/>
+      <rect width="${W0}" height="${H0}" fill="url(#crease)"/>
+      <rect width="${W0}" height="${H0}" fill="url(#paperLight)"/>
+      <rect width="${W0}" height="13" fill="#000" opacity=".2"/>
+      <path d="M0 13.5H${W0}" stroke="#fff" stroke-opacity=".35"/>
+    </g>
+  </svg>`;
 }
-host.addEventListener('click', e => {
-  const hit = e.target.closest('.hit');
-  if (hit) openFold(hit.parentElement);
-});
-// arrow keys move along a row; Enter/Space opens (it's a button)
-host.addEventListener('keydown', e => {
-  const hit = e.target.closest('.hit');
-  if (!hit || !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(e.key)) return;
-  const hits = [...hit.closest('.folds').querySelectorAll('.hit')], i = hits.indexOf(hit);
-  const next = e.key === 'Home' ? 0 : e.key === 'End' ? hits.length - 1 : (i + (/Right|Down/.test(e.key) ? 1 : -1) + hits.length) % hits.length;
-  e.preventDefault(); hits[next].focus(); openFold(hits[next].parentElement);
-});
+const gameInner = s => `<g transform="translate(22 40)"><path d="${WINDOW}" fill="${H}"/><rect y="118" width="156" height="14" fill="#fff"/><g fill="#fff">${SCENES[s] || ''}</g></g>`;
+const letterInner = ch => `<g transform="translate(22 40)"><path d="${WINDOW}" fill="${H}"/><text x="78" y="112" font-size="104" font-weight="800" text-anchor="middle" fill="#fff">${esc(ch)}</text></g>`;
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 
-/* ---------- the text leans with each fold (as in Chromatic Folds) ---------- */
-const narrow = matchMedia('(max-width: 760px)');
-const foldObserver = new ResizeObserver(entries => {
-  for (const { target } of entries) {
-    if (narrow.matches) { target.style.setProperty('--fold-angle', '0deg'); continue; }
-    const dir = Number(target.dataset.num) % 2 ? 1 : -1;
-    const angle = dir * Math.atan2(target.offsetHeight * 0.05, Math.max(1, target.offsetWidth)) * 180 / Math.PI;
-    target.style.setProperty('--fold-angle', `${angle}deg`);
+/* ---------- the plaza ---------- */
+(() => {
+  const arches = (x0, n, w, y, h, cls) => Array.from({ length: n }, (_, i) => `<path class="${cls}" d="M${x0 + i * w + 6} ${y + h}V${y + w / 2 - 2}a${w / 2 - 6} ${w / 2 - 6} 0 0 1 ${w - 12} 0V${y + h}z"/>`).join('');
+  const wins = (x0, n, w, y, cls) => Array.from({ length: n }, (_, i) => `<rect class="${cls}" x="${x0 + i * w + w / 2 - 9}" y="${y}" width="18" height="26" rx="2"/>`).join('');
+  const tree = (x, y, r) => `<circle class="near" cx="${x}" cy="${y}" r="${r}"/><circle class="near" cx="${x - r * .7}" cy="${y + r * .35}" r="${r * .75}"/><circle class="near" cx="${x + r * .7}" cy="${y + r * .3}" r="${r * .8}"/><rect class="near" x="${x - 6}" y="${y + r * .6}" width="12" height="${520 - y - r * .6}"/>`;
+  let bulbs = '';
+  for (let i = 0; i <= 14; i++) { const t = i / 14, x = 690 + t * 220, y = 378 + Math.sin(t * Math.PI) * 18; bulbs += `<circle class="bulb" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="3.4"/>`; }
+  document.getElementById('plaza').innerHTML = `
+    <path class="far" d="M0 360 L140 300 L260 330 L420 250 L470 232 L520 250 L640 310 L760 290 L900 330 L1060 270 L1180 300 L1320 250 L1460 300 L1600 280 V600 H0z" opacity=".7"/>
+    <g>
+      <rect class="near" x="70" y="300" width="300" height="230"/>
+      <rect class="near" x="70" y="170" width="70" height="140"/><rect class="near" x="300" y="170" width="70" height="140"/>
+      <path class="near" d="M66 176 L105 120 L144 176z M296 176 L335 120 L374 176z"/>
+      <path class="near" d="M140 300 Q220 210 300 300z"/><rect class="near" x="216" y="196" width="8" height="34"/><rect class="near" x="206" y="206" width="28" height="7"/>
+      <path class="lit" d="M92 250v-24a13 13 0 0 1 26 0v24z M322 250v-24a13 13 0 0 1 26 0v24z" opacity=".9"/>
+      <path class="lit2" d="M190 530V440a30 30 0 0 1 60 0v90z"/><circle class="lit" cx="220" cy="350" r="16" opacity=".8"/>
+      ${tree(470, 410, 46)}${tree(30, 420, 40)}
+      <rect class="near" x="1060" y="320" width="560" height="210"/><rect class="near" x="1050" y="306" width="580" height="18"/>
+      ${wins(1060, 9, 60, 336, 'lit')}${arches(1060, 9, 60, 410, 120, 'lit2')}
+      ${tree(1000, 400, 48)}
+      <g>
+        <rect class="near" x="660" y="488" width="280" height="22"/><rect class="near" x="676" y="478" width="248" height="12"/>
+        ${Array.from({ length: 6 }, (_, i) => `<rect class="near" x="${688 + i * 44}" y="392" width="8" height="88"/>`).join('')}
+        <path class="near" d="M660 398 Q800 300 940 398z"/><rect class="near" x="796" y="300" width="8" height="30"/><circle class="near" cx="800" cy="298" r="8"/>
+        <path class="glowline" d="M664 398 Q800 410 936 398"/>${bulbs}
+        <rect class="lit2" x="700" y="410" width="200" height="66" opacity=".35"/>
+      </g>
+      ${[560, 1040].map(x => `<rect class="near" x="${x}" y="430" width="6" height="100"/><circle class="lit" cx="${x + 3}" cy="426" r="9"/>`).join('')}
+    </g>
+    <rect class="gr" x="0" y="520" width="1600" height="80"/>
+    <path class="stones" d="M0 540H1600 M0 562H1600 M0 586H1600 M800 520 L620 600 M800 520 L980 600 M800 520 L340 600 M800 520 L1260 600 M800 520 L60 600 M800 520 L1540 600"/>`;
+  document.getElementById('stars').innerHTML = Array.from({ length: 70 }, (_, i) => {
+    const x = (i * 397) % 1600, y = (i * 233) % 520, r = (i % 3) * .5 + .8;
+    return `<circle cx="${x}" cy="${y}" r="${r}" fill="#F5F1FF" opacity="${.4 + (i % 5) * .12}"/>`;
+  }).join('');
+})();
+
+/* ---------- strings: each level's games are split into strings that fit the screen ---------- */
+const host = document.getElementById('strings'), track = document.getElementById('track');
+const nav = document.getElementById('nav'), dots = document.getElementById('dots');
+const cap = document.getElementById('cap'), intro = document.getElementById('intro'), card = document.getElementById('card');
+let STR = [];        // [{ el, level, games, part, parts }]
+let geo = {};
+
+function perString() {
+  const w = Math.min(innerWidth, 1320);
+  return w >= 1120 ? 5 : w >= 860 ? 4 : w >= 560 ? 3 : 2;
+}
+function build() {
+  host.innerHTML = ''; track.innerHTML = ''; dots.innerHTML = ''; uid = 0;
+  const per = perString();
+  STR = [{ intro: true, level: LEVELS[0], items: '¡VAMOS!'.split('').map((ch, i) => ({ ch, color: ['#EB717E', '#FFB874', '#FFDB8C', '#5FE0C8', '#9A8EE2', '#D8679C', '#FB906E'][i] })) }];
+  LEVELS.forEach(L => {
+    const n = Math.ceil(L.games.length / per), size = Math.ceil(L.games.length / n);
+    for (let k = 0; k < n; k++) STR.push({ level: L, part: k + 1, parts: n, items: L.games.slice(k * size, (k + 1) * size).map((g, j) => ({ g, color: L.colors[(k * size + j) % L.colors.length] })) });
+  });
+  const vw = innerWidth, vh = innerHeight;
+  const rope = vw < 600 ? 150 : vh < 700 ? 140 : 172;
+  const span = Math.min(vw - (vw < 600 ? 24 : 80), 1320);
+  const slot = span / per;
+  const maxH = vh - rope - Math.max(60, vh * .1);
+  const sw = Math.min(slot * .86, maxH / (H0 / W0), 270);
+  const sag = Math.min(70, vw * .05), A = sag / ((vw / 2) ** 2), cx = vw / 2;
+  geo = { rope, sw, sh: sw * H0 / W0, vh };
+  document.documentElement.style.setProperty('--rope', rope + 'px');
+  const yAt = x => -A * (x - cx) ** 2 + sag;           // rope height (down is +)
+  const D = vw * 2;
+  STR.forEach((S, si) => {
+    const el = document.createElement('div');
+    el.className = 'string';
+    const m = S.items.length, w = S.intro ? Math.min(sw * .62, slot * .62) : sw, step = S.intro ? Math.min(w * 1.12, span / m) : slot;
+    let html = `<svg class="rope" aria-hidden="true"><path d="M${cx - D} ${(yAt(cx - D)).toFixed(1)} Q${cx} ${(2 * sag - yAt(cx - D)).toFixed(1)} ${cx + D} ${(yAt(cx + D)).toFixed(1)}"/></svg>`;
+    S.items.forEach((it, j) => {
+      const x = cx + (j - (m - 1) / 2) * step, y = yAt(x) - 6, slope = -2 * A * (x - cx);
+      const r = Math.atan(slope) * 180 / Math.PI;
+      const style = `left:${(x - w / 2).toFixed(1)}px;top:${y.toFixed(1)}px;width:${w.toFixed(1)}px;--r:${r.toFixed(2)}deg;--dur:${(4.2 + (j * 7 % 5) * .5).toFixed(1)}s;--del:${(-j * 1.3).toFixed(1)}s`;
+      if (S.intro) html += `<div class="sheet" style="${style};cursor:default">${sheetSVG(it.color, letterInner(it.ch), '')}</div>`;
+      else html += `<button class="sheet" type="button" style="${style}" data-s="${si}" data-j="${j}" aria-expanded="false" aria-label="${esc(it.g.title)}. ${esc(it.g.where)}">${sheetSVG(it.color, gameInner(it.g.s), it.g.spine)}</button>`;
+    });
+    el.innerHTML = html;
+    host.appendChild(el);
+    S.el = el;
+    track.insertAdjacentHTML('beforeend', `<section class="stop" aria-label="${S.intro ? 'Inicio' : esc(S.level.label + ', cuerda ' + S.part)}"></section>`);
+    dots.insertAdjacentHTML('beforeend', `<button type="button" data-i="${si}" style="--c:${S.intro ? '#F5F1FF' : S.level.c}" aria-label="${S.intro ? 'Inicio' : esc(S.level.label + ' · cuerda ' + S.part + ' de ' + S.parts)}"><i></i></button>`);
+  });
+  lastCur = -1;
+  frame();
+}
+nav.innerHTML = LEVELS.map(L => `<button type="button" data-l="${L.id}" style="--c:${L.c}"><i></i>${L.label}</button>`).join('');
+
+/* ---------- scrolling walks you forward through the plaza ---------- */
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mix = (a, b, t) => '#' + hex(a).map((v, i) => Math.round(v + (hex(b)[i] - v) * t).toString(16).padStart(2, '0')).join('');
+const lerp = (a, b, t) => a + (b - a) * t;
+const root = document.documentElement.style;
+const sunG = document.getElementById('sun'), moonG = document.getElementById('moon'), starsG = document.getElementById('stars');
+let lastCur = -1, ticking = false;
+
+function frame() {
+  ticking = false;
+  const p = scrollY / innerHeight, n = STR.length;
+  STR.forEach((S, k) => {
+    const d = p - k, el = S.el;
+    let ty, sc, op, br;
+    if (d >= 0) { ty = -d * (geo.rope + geo.sh + 120); sc = 1 + d * .45; op = 1 - d * 1.1; br = 1; }
+    else { const z = -d; sc = 1 / (1 + z * .85); ty = (geo.vh * .52 - geo.rope) * (1 - sc) * 1.15; op = z > 2 ? Math.max(0, 3 - z) : 1; br = 1 - Math.min(z, 2.5) * .22; }
+    const vis = op > .01 && d < 1.1 && d > -3;
+    el.style.visibility = vis ? 'visible' : 'hidden';
+    if (!vis) return;
+    el.style.transform = `translateY(${ty.toFixed(1)}px) scale(${sc.toFixed(4)})`;
+    el.style.opacity = Math.max(0, Math.min(1, op)).toFixed(3);
+    el.style.filter = br < .999 ? `brightness(${br.toFixed(3)}) saturate(${(.6 + br * .4).toFixed(3)})` : 'none';
+    el.style.zIndex = String(100 - k);
+  });
+  // sky follows the level
+  const i0 = Math.max(0, Math.min(n - 1, Math.floor(p))), i1 = Math.min(n - 1, i0 + 1), f = Math.max(0, Math.min(1, p - i0));
+  const lv = lerp(STR[i0].level.pal, STR[i1].level.pal, f);
+  const a = PAL[Math.floor(lv)], b = PAL[Math.min(2, Math.floor(lv) + 1)], t = lv - Math.floor(lv);
+  ['top', 'mid', 'low', 'far', 'near', 'ground'].forEach(key => root.setProperty('--' + key, mix(a[key], b[key], t)));
+  sunG.setAttribute('transform', `translate(0 ${(lerp(a.sunY, b.sunY, t) - 600).toFixed(1)})`);
+  sunG.setAttribute('opacity', lerp(a.sunO, b.sunO, t).toFixed(3));
+  moonG.setAttribute('opacity', lerp(a.moonO, b.moonO, t).toFixed(3));
+  starsG.setAttribute('opacity', lerp(a.starO, b.starO, t).toFixed(3));
+  // intro text lifts away
+  intro.style.transform = `translateY(${(-p * innerHeight * .9).toFixed(1)}px)`;
+  intro.style.opacity = Math.max(0, 1 - p * 1.6).toFixed(3);
+  // current string
+  const cur = Math.max(0, Math.min(n - 1, Math.round(p)));
+  if (cur !== lastCur) {
+    lastCur = cur;
+    const S = STR[cur];
+    STR.forEach((s, k) => s.el.toggleAttribute('inert', k !== cur));
+    cap.style.opacity = S.intro ? 0 : 1;
+    if (!S.intro) {
+      cap.style.setProperty('--c', S.level.c);
+      cap.querySelector('h2').innerHTML = `<b>${esc(S.level.label)}</b> · ${esc(S.level.title)}`;
+      cap.querySelector('p').textContent = (S.parts > 1 ? `Cuerda ${S.part} de ${S.parts}. ` : '') + S.level.blurb;
+    }
+    nav.querySelectorAll('button').forEach(bt => bt.setAttribute('aria-current', !S.intro && bt.dataset.l === S.level.id ? 'true' : 'false'));
+    dots.querySelectorAll('button').forEach(bt => bt.setAttribute('aria-current', +bt.dataset.i === cur ? 'true' : 'false'));
+    closeCard();
+  }
+}
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+let rz;
+addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { const keep = lastCur; build(); goTo(Math.min(keep, STR.length - 1), true); }, 150); });
+
+function goTo(i, instant) { scrollTo({ top: i * innerHeight, behavior: instant || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+nav.addEventListener('click', e => { const bt = e.target.closest('button'); if (bt) goTo(STR.findIndex(s => !s.intro && s.level.id === bt.dataset.l)); });
+dots.addEventListener('click', e => { const bt = e.target.closest('button'); if (bt) goTo(+bt.dataset.i); });
+
+/* ---------- open a sheet ---------- */
+let openBtn = null;
+function openCard(btn) {
+  const S = STR[+btn.dataset.s], g = S.items[+btn.dataset.j].g;
+  if (openBtn) openBtn.setAttribute('aria-expanded', 'false');
+  openBtn = btn; btn.setAttribute('aria-expanded', 'true');
+  card.style.setProperty('--c', S.items[+btn.dataset.j].color);
+  card.querySelector('.where').textContent = g.where;
+  card.querySelector('h3').textContent = g.title;
+  card.querySelector('.teaser').textContent = g.teaser;
+  card.querySelector('.tags').innerHTML = g.tags.map(x => `<span>${esc(x)}</span>`).join('');
+  card.querySelector('.play').href = LIVE + g.href;
+  card.hidden = false;
+}
+function closeCard() { if (openBtn) openBtn.setAttribute('aria-expanded', 'false'); openBtn = null; card.hidden = true; }
+host.addEventListener('click', e => { const b = e.target.closest('button.sheet'); if (b) (b === openBtn ? closeCard() : openCard(b)); });
+card.querySelector('.x').addEventListener('click', () => { const b = openBtn; closeCard(); b && b.focus(); });
+addEventListener('keydown', e => {
+  if (e.key === 'Escape' && openBtn) { const b = openBtn; closeCard(); b.focus(); }
+  const b = e.target.closest && e.target.closest('button.sheet');
+  if (b && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+    const all = [...b.parentElement.querySelectorAll('button.sheet')], i = all.indexOf(b);
+    const nx = all[(i + (e.key === 'ArrowRight' ? 1 : -1) + all.length) % all.length];
+    e.preventDefault(); nx.focus(); if (openBtn) openCard(nx);
   }
 });
-document.querySelectorAll('.fold').forEach(f => foldObserver.observe(f));
-narrow.addEventListener('change', () => document.querySelectorAll('.fold').forEach(f => { foldObserver.unobserve(f); foldObserver.observe(f); }));
 
-/* ---------- highlight the level you're looking at ---------- */
-const links = [...nav.querySelectorAll('a')];
-const seen = new Map();
-const io = new IntersectionObserver(entries => {
-  entries.forEach(en => seen.set(en.target.id, en.intersectionRatio));
-  let best = null, r = 0;
-  seen.forEach((v, k) => { if (v > r) { r = v; best = k; } });
-  links.forEach(a => a.setAttribute('aria-current', a.dataset.level === best ? 'true' : 'false'));
-}, { threshold: [0, .15, .3, .5, .7, 1] });
-document.querySelectorAll('.level').forEach(s => io.observe(s));
-
-window.__hub = { LEVELS, openFold };
-})();
+build();
+document.getElementById('total').textContent = `${LEVELS.reduce((a, L) => a + L.games.length, 0)} juegos · ${LEVELS.length} niveles`;
+// a link such as index.html#n20 opens at that level
+const start = STR.findIndex(s => !s.intro && '#' + s.level.id === location.hash);
+if (start > 0) goTo(start, true);
+window.__hub = { LEVELS, STR, goTo };
+}
 </script>
 </body>
 </html>
