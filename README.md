@@ -55,11 +55,18 @@ Interactive Spanish games for the Alberta Spanish classes (10-3Y, 20-3Y, 30-3Y).
 
 ## Seasonal
 
-`seasonal.html` is the Seasonal page, linked from the ❄ Seasonal button in the hub's top bar. Seasonal games live in `seasonal/`.
+`seasonal.html` is the Seasonal page, linked from the ❄ Seasonal button in the hub's top bar. It marks whichever game is in season. All seasonal games are hint-and-find: a hint pops up in the target language, students click the matching word among 50 themed shapes, one try each, 20 random hints, score at the end.
 
-| Game | File | Notes |
-|---|---|---|
-| ¡Navidad! (Christmas and winter vocabulary) | `seasonal/navidad.html` | Hint-and-find: 20 random hints from 50 words, one try each, score at the end. GitHub Pages only. |
+Shared files in `seasonal/`: `shapes.js` (shapes, themes, background effects), `game.js` (game logic), `game.css`. Each game page only holds its 50 words and hints.
+
+| Game | File |
+|---|---|
+| ¡Otoño! | `seasonal/otono.html` |
+| ¡Halloween! (incl. Día de Muertos) | `seasonal/halloween.html` |
+| ¡Navidad! | `seasonal/navidad.html` |
+| ¡Primavera! | `seasonal/primavera.html` |
+| ¡Felices Pascuas! | `seasonal/pascua.html` |
+| ¡Verano! | `seasonal/verano.html` |
 
 ## Rebuilding
 

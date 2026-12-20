@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¡Primavera! · Juegos de temporada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="back" href="../seasonal.html">← Seasonal</a>
+  <div class="hint"><div class="card" id="hintCard" aria-live="polite"><div class="lbl" id="hintLbl"> </div><div class="txt" id="hintTxt">¡Prepárate!</div><button class="say" id="say" type="button" aria-label="Listen again" title="Listen again" hidden>🔊</button></div></div>
+  <div class="score"><span class="chip" id="qChip">0 / 20</span><span class="chip">★ <b id="ok">0</b></span></div>
+</header>
+
+<main id="board" aria-label="Words"></main>
+
+<div class="ov" id="start">
+  <div class="panel">
+    <div class="shapes" id="startShapes"></div>
+    <h1>¡Primavera!</h1>
+    <h2>La primavera</h2>
+    <p><b>How to play:</b> a hint in Spanish pops up at the top of the screen. Find the word it describes and click it.</p>
+    <p>You get <b>one try</b> per hint. Right answers light up in colour. Wrong answers buzz and wiggle, and the right word glows so you can learn it.</p>
+    <p>20 hints, picked at random from 50 words. Every game is different.</p>
+    <button class="big" id="go" type="button">Empezar ▸</button>
+    <div class="opt"><label><input type="checkbox" id="voiceOn" checked> Read the hints aloud</label></div>
+  </div>
+</div>
+
+<div class="ov" id="end" hidden>
+  <div class="panel">
+    <h2>¡Terminaste!</h2>
+    <div class="res" id="res"></div>
+    <div class="stars" id="stars"></div>
+    <p id="msg"></p>
+    <div id="missWrap"></div>
+    <button class="big" id="again" type="button">Otra vez ↻</button>
+    <div><a class="sm" href="../seasonal.html">← Seasonal</a></div>
+  </div>
+</div>
+
+<script src="shapes.js"></script>
+<script>window.GAME = {"lang": "es", "locales": ["es-mx", "es-us", "es-419", "es-es"], "hintWord": "Pista", "doneLine": "¡Fin del juego!", "perfect": "¡Perfecto! No fallaste ninguna.", "msgs": ["¡Sigue practicando!", "¡Bien hecho!", "¡Muy bien!", "¡Excelente!"], "theme": "spring", "words": [{"word": "la primavera", "hint": "Es la estación entre el invierno y el verano.", "en": "spring"}, {"word": "la flor", "hint": "Es bonita y huele bien. Las abejas la visitan.", "en": "flower"}, {"word": "la lluvia", "hint": "Es agua que cae de las nubes.", "en": "rain"}, {"word": "el paraguas", "hint": "Lo abrimos cuando llueve para no mojarnos.", "en": "umbrella"}, {"word": "el impermeable", "hint": "Es un abrigo especial para la lluvia.", "en": "raincoat"}, {"word": "las botas de lluvia", "hint": "Las llevamos en los pies para saltar en los charcos.", "en": "rain boots"}, {"word": "el charco", "hint": "Es un poco de agua en el suelo después de la lluvia.", "en": "puddle"}, {"word": "la nube", "hint": "Es blanca o gris y está en el cielo.", "en": "cloud"}, {"word": "el arcoíris", "hint": "Tiene siete colores. Aparece cuando sale el sol después de la lluvia.", "en": "rainbow"}, {"word": "el sol", "hint": "Es amarillo, grande y caliente. Está en el cielo de día.", "en": "sun"}, {"word": "el viento", "hint": "No lo vemos, pero mueve las hojas y los árboles.", "en": "wind"}, {"word": "la cometa", "hint": "La hacemos volar en el cielo cuando hay viento.", "en": "kite"}, {"word": "la tormenta", "hint": "Hay lluvia fuerte, truenos y relámpagos.", "en": "storm"}, {"word": "el trueno", "hint": "Es el ruido fuerte en una tormenta: ¡BUM!", "en": "thunder"}, {"word": "el relámpago", "hint": "Es una luz muy brillante en el cielo durante una tormenta.", "en": "lightning"}, {"word": "el jardín", "hint": "Hay flores y plantas detrás de la casa.", "en": "garden / yard"}, {"word": "la semilla", "hint": "Es muy pequeña. La ponemos en la tierra y crece una planta.", "en": "seed"}, {"word": "la planta", "hint": "Es verde. Necesita agua y sol para crecer.", "en": "plant"}, {"word": "la tierra", "hint": "Es oscura y está en el suelo. Las plantas crecen en ella.", "en": "soil / earth"}, {"word": "el árbol", "hint": "Es alto y tiene hojas y ramas.", "en": "tree"}, {"word": "la hoja", "hint": "Es verde y está en el árbol.", "en": "leaf"}, {"word": "la rama", "hint": "Es la parte del árbol donde están las hojas.", "en": "branch"}, {"word": "el pájaro", "hint": "Tiene alas y plumas. Canta en el árbol.", "en": "bird"}, {"word": "la abeja", "hint": "Es un insecto amarillo y negro. Hace miel.", "en": "bee"}, {"word": "la miel", "hint": "Es dulce y dorada. La hace la abeja.", "en": "honey"}, {"word": "la mariposa", "hint": "Es un insecto con alas de muchos colores.", "en": "butterfly"}, {"word": "la oruga", "hint": "Es un insecto pequeño y largo. Después se transforma en mariposa.", "en": "caterpillar"}, {"word": "el gusano", "hint": "Es largo, delgado y sin patas. Vive en la tierra.", "en": "worm"}, {"word": "la mariquita", "hint": "Es un insecto rojo con puntos negros.", "en": "ladybug"}, {"word": "la rana", "hint": "Es verde. Salta y vive cerca del agua.", "en": "frog"}, {"word": "el caracol", "hint": "Es muy lento. Lleva su casa en la espalda.", "en": "snail"}, {"word": "el tulipán", "hint": "Es una flor con forma de copa. Hay muchos en Holanda.", "en": "tulip"}, {"word": "la rosa", "hint": "Es una flor roja con espinas.", "en": "rose"}, {"word": "la margarita", "hint": "Es una flor blanca con el centro amarillo.", "en": "daisy"}, {"word": "el girasol", "hint": "Es una flor muy alta y amarilla. Mira hacia el sol.", "en": "sunflower"}, {"word": "regar", "hint": "Es un verbo. Damos agua a las plantas.", "en": "to water"}, {"word": "plantar", "hint": "Es un verbo. Ponemos una semilla en la tierra.", "en": "to plant"}, {"word": "crecer", "hint": "Es un verbo. Los niños y las plantas se hacen más grandes.", "en": "to grow"}, {"word": "florecer", "hint": "Es un verbo. Las flores se abren.", "en": "to bloom"}, {"word": "llover", "hint": "Es un verbo. Cae agua del cielo.", "en": "to rain"}, {"word": "la regadera", "hint": "La usamos para dar agua a las plantas.", "en": "watering can"}, {"word": "la pala", "hint": "La usamos para hacer un hoyo en la tierra.", "en": "shovel"}, {"word": "la bicicleta", "hint": "Tiene dos ruedas y pedales.", "en": "bicycle"}, {"word": "el parque", "hint": "Es un lugar con árboles, césped y juegos para niños.", "en": "park"}, {"word": "el picnic", "hint": "Comemos afuera, en el parque, sobre una manta.", "en": "picnic"}, {"word": "marzo", "hint": "Es el tercer mes del año. La primavera empieza este mes.", "en": "March"}, {"word": "abril", "hint": "Es el cuarto mes del año.", "en": "April"}, {"word": "mayo", "hint": "Es el quinto mes del año.", "en": "May"}, {"word": "el Día de la Madre", "hint": "Es un día especial para mamá. En mayo le damos flores.", "en": "Mother's Day"}, {"word": "la limpieza de primavera", "hint": "Limpiamos toda la casa después del invierno.", "en": "spring cleaning"}]};</script>
+<script src="game.js"></script>
+</body>
+</html>

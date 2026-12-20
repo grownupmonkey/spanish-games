@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¡Otoño! · Juegos de temporada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="back" href="../seasonal.html">← Seasonal</a>
+  <div class="hint"><div class="card" id="hintCard" aria-live="polite"><div class="lbl" id="hintLbl"> </div><div class="txt" id="hintTxt">¡Prepárate!</div><button class="say" id="say" type="button" aria-label="Listen again" title="Listen again" hidden>🔊</button></div></div>
+  <div class="score"><span class="chip" id="qChip">0 / 20</span><span class="chip">★ <b id="ok">0</b></span></div>
+</header>
+
+<main id="board" aria-label="Words"></main>
+
+<div class="ov" id="start">
+  <div class="panel">
+    <div class="shapes" id="startShapes"></div>
+    <h1>¡Otoño!</h1>
+    <h2>El otoño</h2>
+    <p><b>How to play:</b> a hint in Spanish pops up at the top of the screen. Find the word it describes and click it.</p>
+    <p>You get <b>one try</b> per hint. Right answers light up in colour. Wrong answers buzz and wiggle, and the right word glows so you can learn it.</p>
+    <p>20 hints, picked at random from 50 words. Every game is different.</p>
+    <button class="big" id="go" type="button">Empezar ▸</button>
+    <div class="opt"><label><input type="checkbox" id="voiceOn" checked> Read the hints aloud</label></div>
+  </div>
+</div>
+
+<div class="ov" id="end" hidden>
+  <div class="panel">
+    <h2>¡Terminaste!</h2>
+    <div class="res" id="res"></div>
+    <div class="stars" id="stars"></div>
+    <p id="msg"></p>
+    <div id="missWrap"></div>
+    <button class="big" id="again" type="button">Otra vez ↻</button>
+    <div><a class="sm" href="../seasonal.html">← Seasonal</a></div>
+  </div>
+</div>
+
+<script src="shapes.js"></script>
+<script>window.GAME = {"lang": "es", "locales": ["es-mx", "es-us", "es-419", "es-es"], "hintWord": "Pista", "doneLine": "¡Fin del juego!", "perfect": "¡Perfecto! No fallaste ninguna.", "msgs": ["¡Sigue practicando!", "¡Bien hecho!", "¡Muy bien!", "¡Excelente!"], "theme": "fall", "words": [{"word": "el otoño", "hint": "Es la estación entre el verano y el invierno.", "en": "fall / autumn"}, {"word": "la hoja", "hint": "Es roja, amarilla o naranja. Cae del árbol.", "en": "leaf"}, {"word": "la rama", "hint": "Es la parte del árbol donde están las hojas.", "en": "branch"}, {"word": "el tronco", "hint": "Es la parte grande y gruesa del árbol, abajo.", "en": "trunk"}, {"word": "la bellota", "hint": "Es el fruto del roble. A la ardilla le encanta.", "en": "acorn"}, {"word": "la ardilla", "hint": "Es un animal pequeño con una cola grande. Come nueces.", "en": "squirrel"}, {"word": "la nuez", "hint": "Tiene una cáscara dura. La ardilla la esconde.", "en": "nut"}, {"word": "el rastrillo", "hint": "Lo usamos para juntar las hojas del jardín.", "en": "rake"}, {"word": "la calabaza", "hint": "Es grande y naranja. Hacemos pastel con ella.", "en": "pumpkin"}, {"word": "la sopa", "hint": "Es una comida caliente con mucho líquido. La comemos con cuchara.", "en": "soup"}, {"word": "la manzana", "hint": "Es una fruta roja o verde. Crece en un árbol.", "en": "apple"}, {"word": "la cosecha", "hint": "Recogemos las frutas y las verduras del campo.", "en": "harvest"}, {"word": "el campo", "hint": "Es un lugar grande fuera de la ciudad, con plantas y animales.", "en": "countryside / field"}, {"word": "el granjero", "hint": "Trabaja en la granja con los animales y las plantas.", "en": "farmer"}, {"word": "el maíz", "hint": "Es amarillo y crece en el campo. Lo comemos en mazorca.", "en": "corn"}, {"word": "las palomitas", "hint": "Son de maíz. Las comemos en el cine.", "en": "popcorn"}, {"word": "el espantapájaros", "hint": "Está en el campo. Da miedo a los pájaros.", "en": "scarecrow"}, {"word": "el Día de Acción de Gracias", "hint": "En Canadá es en octubre. Comemos pavo con la familia.", "en": "Thanksgiving"}, {"word": "el pavo", "hint": "Es un ave grande de la granja. Dice «glu, glu».", "en": "turkey"}, {"word": "el viento", "hint": "No lo vemos, pero mueve las hojas.", "en": "wind"}, {"word": "la lluvia", "hint": "Es agua que cae de las nubes.", "en": "rain"}, {"word": "la niebla", "hint": "Es como una nube en el suelo. No vemos bien.", "en": "fog"}, {"word": "el suéter", "hint": "Es ropa de lana para el frío. Lo llevamos encima de la camiseta.", "en": "sweater"}, {"word": "la chaqueta", "hint": "Es un abrigo ligero.", "en": "jacket"}, {"word": "las botas", "hint": "Las llevamos en los pies cuando hay lluvia o lodo.", "en": "boots"}, {"word": "la escuela", "hint": "Vamos allí para aprender. En septiembre volvemos.", "en": "school"}, {"word": "la mochila", "hint": "La llevamos en la espalda con los libros.", "en": "backpack"}, {"word": "el lápiz", "hint": "Escribimos con él. Tiene una goma de borrar.", "en": "pencil"}, {"word": "el cuaderno", "hint": "Tiene muchas hojas de papel para escribir.", "en": "notebook"}, {"word": "el maestro", "hint": "Trabaja en la escuela. Ayuda a los alumnos a aprender.", "en": "teacher"}, {"word": "el autobús escolar", "hint": "Es amarillo y grande. Lleva a los niños a la escuela.", "en": "school bus"}, {"word": "septiembre", "hint": "Es el noveno mes del año. Las clases empiezan.", "en": "September"}, {"word": "noviembre", "hint": "Es el undécimo mes del año.", "en": "November"}, {"word": "migrar", "hint": "Es un verbo. Algunos animales viajan muy lejos cuando hace frío.", "en": "to migrate"}, {"word": "el ganso", "hint": "Es un ave grande. Vuela al sur en forma de «V».", "en": "goose"}, {"word": "el hongo", "hint": "Crece en el bosque después de la lluvia. Algunos son venenosos.", "en": "mushroom"}, {"word": "el bosque", "hint": "Es un lugar con muchos árboles.", "en": "forest"}, {"word": "la cabaña", "hint": "Es una casa pequeña de madera en el bosque o cerca de un lago.", "en": "cabin"}, {"word": "la canela", "hint": "Es una especia. Huele muy bien en los postres de manzana.", "en": "cinnamon"}, {"word": "la sidra", "hint": "Es una bebida hecha con manzanas.", "en": "cider"}, {"word": "caer", "hint": "Es un verbo. Las hojas lo hacen en otoño.", "en": "to fall"}, {"word": "recoger", "hint": "Es un verbo. Tomamos las hojas o las frutas del suelo.", "en": "to pick up / gather"}, {"word": "el erizo", "hint": "Es un animal pequeño con espinas en la espalda.", "en": "hedgehog"}, {"word": "el oso", "hint": "Es un animal grande y fuerte. Le encanta la miel.", "en": "bear"}, {"word": "hibernar", "hint": "Es un verbo. Algunos animales duermen todo el invierno.", "en": "to hibernate"}, {"word": "la uva", "hint": "Es una fruta pequeña. Hacemos jugo con ella.", "en": "grape"}, {"word": "la pera", "hint": "Es una fruta verde o amarilla, con forma de guitarra.", "en": "pear"}, {"word": "el Día del Recuerdo", "hint": "Es el 11 de noviembre. Recordamos a los soldados.", "en": "Remembrance Day"}, {"word": "la amapola", "hint": "Es una flor roja. Es el símbolo del 11 de noviembre.", "en": "poppy"}, {"word": "el arce", "hint": "Es un árbol. Su hoja está en la bandera de Canadá.", "en": "maple tree"}]};</script>
+<script src="game.js"></script>
+</body>
+</html>

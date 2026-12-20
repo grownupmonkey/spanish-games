@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¡Felices Pascuas! · Juegos de temporada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="back" href="../seasonal.html">← Seasonal</a>
+  <div class="hint"><div class="card" id="hintCard" aria-live="polite"><div class="lbl" id="hintLbl"> </div><div class="txt" id="hintTxt">¡Prepárate!</div><button class="say" id="say" type="button" aria-label="Listen again" title="Listen again" hidden>🔊</button></div></div>
+  <div class="score"><span class="chip" id="qChip">0 / 20</span><span class="chip">★ <b id="ok">0</b></span></div>
+</header>
+
+<main id="board" aria-label="Words"></main>
+
+<div class="ov" id="start">
+  <div class="panel">
+    <div class="shapes" id="startShapes"></div>
+    <h1>¡Felices Pascuas!</h1>
+    <h2>La Pascua y la Semana Santa</h2>
+    <p><b>How to play:</b> a hint in Spanish pops up at the top of the screen. Find the word it describes and click it.</p>
+    <p>You get <b>one try</b> per hint. Right answers light up in colour. Wrong answers buzz and wiggle, and the right word glows so you can learn it.</p>
+    <p>20 hints, picked at random from 50 words. Every game is different.</p>
+    <button class="big" id="go" type="button">Empezar ▸</button>
+    <div class="opt"><label><input type="checkbox" id="voiceOn" checked> Read the hints aloud</label></div>
+  </div>
+</div>
+
+<div class="ov" id="end" hidden>
+  <div class="panel">
+    <h2>¡Terminaste!</h2>
+    <div class="res" id="res"></div>
+    <div class="stars" id="stars"></div>
+    <p id="msg"></p>
+    <div id="missWrap"></div>
+    <button class="big" id="again" type="button">Otra vez ↻</button>
+    <div><a class="sm" href="../seasonal.html">← Seasonal</a></div>
+  </div>
+</div>
+
+<script src="shapes.js"></script>
+<script>window.GAME = {"lang": "es", "locales": ["es-mx", "es-us", "es-419", "es-es"], "hintWord": "Pista", "doneLine": "¡Fin del juego!", "perfect": "¡Perfecto! No fallaste ninguna.", "msgs": ["¡Sigue practicando!", "¡Bien hecho!", "¡Muy bien!", "¡Excelente!"], "theme": "easter", "words": [{"word": "la Pascua", "hint": "Es una fiesta de primavera. Buscamos huevos de chocolate.", "en": "Easter"}, {"word": "la Semana Santa", "hint": "Es la semana antes del domingo de Pascua. En España hay procesiones.", "en": "Holy Week"}, {"word": "el huevo", "hint": "Es ovalado. La gallina lo pone.", "en": "egg"}, {"word": "el conejo", "hint": "Es un animal con orejas largas. Salta mucho.", "en": "rabbit / bunny"}, {"word": "el pollito", "hint": "Es un pájaro bebé, pequeño y amarillo.", "en": "chick"}, {"word": "la gallina", "hint": "Es un ave de la granja. Pone huevos.", "en": "hen"}, {"word": "el pato", "hint": "Es un ave. Nada en el agua y dice «cuac».", "en": "duck"}, {"word": "la canasta", "hint": "La usamos para llevar los huevos.", "en": "basket"}, {"word": "el chocolate", "hint": "Es dulce y marrón. Muchos huevos de Pascua son de esto.", "en": "chocolate"}, {"word": "los dulces", "hint": "Tienen mucho azúcar. A los niños les encantan.", "en": "candy / sweets"}, {"word": "la búsqueda de huevos", "hint": "Los niños corren por el jardín para encontrar huevos.", "en": "egg hunt"}, {"word": "pintar", "hint": "Es un verbo. Usamos un pincel y colores.", "en": "to paint"}, {"word": "el pincel", "hint": "Lo usamos para pintar.", "en": "paintbrush"}, {"word": "los colores", "hint": "Rojo, azul, amarillo y verde.", "en": "colours"}, {"word": "el cordero", "hint": "Es un animal bebé con lana blanca. Dice «bee».", "en": "lamb"}, {"word": "la oveja", "hint": "Es un animal grande con lana. Es la mamá del cordero.", "en": "sheep"}, {"word": "la flor", "hint": "Es bonita y huele bien. Crece en el jardín.", "en": "flower"}, {"word": "el tulipán", "hint": "Es una flor de Holanda. Tiene forma de copa.", "en": "tulip"}, {"word": "el lirio", "hint": "Es una flor blanca y grande. Es un símbolo de la Pascua.", "en": "lily"}, {"word": "la primavera", "hint": "Es la estación después del invierno.", "en": "spring"}, {"word": "el jardín", "hint": "Hay flores, plantas y árboles detrás de la casa.", "en": "garden / yard"}, {"word": "la hierba", "hint": "Es verde y crece en el suelo. La cortamos con una máquina.", "en": "grass"}, {"word": "el domingo", "hint": "Es el último día de la semana. La Pascua siempre es este día.", "en": "Sunday"}, {"word": "la iglesia", "hint": "Es un edificio. La gente va allí para rezar.", "en": "church"}, {"word": "la cruz", "hint": "Tiene dos líneas: una vertical y una horizontal.", "en": "cross"}, {"word": "la procesión", "hint": "Mucha gente camina despacio por la calle con estatuas.", "en": "procession"}, {"word": "el desayuno", "hint": "Es la primera comida del día.", "en": "breakfast"}, {"word": "el jamón", "hint": "Es carne de cerdo. Muchas familias lo comen en Pascua.", "en": "ham"}, {"word": "la rosca de Pascua", "hint": "Es un pan dulce en forma de anillo.", "en": "Easter ring bread"}, {"word": "la mona de Pascua", "hint": "Es un postre típico de Cataluña. Tiene un huevo de chocolate encima.", "en": "Catalan Easter cake"}, {"word": "la torrija", "hint": "Es pan con leche, huevo y azúcar. Se come en España en Semana Santa.", "en": "Spanish French toast"}, {"word": "el cascarón", "hint": "Es un huevo vacío lleno de confeti. ¡Lo rompemos en la cabeza!", "en": "confetti egg (Mexico)"}, {"word": "el confeti", "hint": "Son papelitos de colores para las fiestas.", "en": "confetti"}, {"word": "el sombrero", "hint": "Lo llevamos en la cabeza. En Pascua lo decoramos con flores.", "en": "hat"}, {"word": "el vestido", "hint": "Es ropa para niñas y mujeres. Es de una sola pieza.", "en": "dress"}, {"word": "los abuelos", "hint": "Son los padres de mis padres.", "en": "grandparents"}, {"word": "la mariposa", "hint": "Es un insecto con alas de muchos colores.", "en": "butterfly"}, {"word": "el nido", "hint": "Los pájaros lo hacen en el árbol. Allí ponen sus huevos.", "en": "nest"}, {"word": "la pluma", "hint": "El pájaro tiene muchas. Son suaves.", "en": "feather"}, {"word": "las orejas", "hint": "El conejo tiene dos muy largas.", "en": "ears"}, {"word": "la cola", "hint": "El conejo tiene una pequeña y redonda, como una bola de algodón.", "en": "tail"}, {"word": "saltar", "hint": "Es un verbo. El conejo lo hace con sus patas.", "en": "to jump / hop"}, {"word": "buscar", "hint": "Es un verbo. Miramos por todas partes para encontrar algo.", "en": "to look for"}, {"word": "esconder", "hint": "Es un verbo. Ponemos algo en un lugar secreto.", "en": "to hide"}, {"word": "encontrar", "hint": "Es un verbo. ¡Por fin! ¡Aquí está!", "en": "to find"}, {"word": "la zanahoria", "hint": "Es naranja y larga. ¡Al conejo le encanta!", "en": "carrot"}, {"word": "la sorpresa", "hint": "Es algo que no esperamos. ¡Oh!", "en": "surprise"}, {"word": "el pastel", "hint": "Es dulce. Lo comemos en los cumpleaños.", "en": "cake"}, {"word": "la granja", "hint": "Hay vacas, gallinas y cerdos.", "en": "farm"}, {"word": "el lazo", "hint": "Es una cinta bonita. Lo ponemos en el cuello del conejo.", "en": "bow"}]};</script>
+<script src="game.js"></script>
+</body>
+</html>

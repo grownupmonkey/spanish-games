@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¡Halloween! · Juegos de temporada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="back" href="../seasonal.html">← Seasonal</a>
+  <div class="hint"><div class="card" id="hintCard" aria-live="polite"><div class="lbl" id="hintLbl"> </div><div class="txt" id="hintTxt">¡Prepárate!</div><button class="say" id="say" type="button" aria-label="Listen again" title="Listen again" hidden>🔊</button></div></div>
+  <div class="score"><span class="chip" id="qChip">0 / 20</span><span class="chip">★ <b id="ok">0</b></span></div>
+</header>
+
+<main id="board" aria-label="Words"></main>
+
+<div class="ov" id="start">
+  <div class="panel">
+    <div class="shapes" id="startShapes"></div>
+    <h1>¡Halloween!</h1>
+    <h2>Halloween y el Día de Muertos</h2>
+    <p><b>How to play:</b> a hint in Spanish pops up at the top of the screen. Find the word it describes and click it.</p>
+    <p>You get <b>one try</b> per hint. Right answers light up in colour. Wrong answers buzz and wiggle, and the right word glows so you can learn it.</p>
+    <p>20 hints, picked at random from 50 words. Every game is different.</p>
+    <button class="big" id="go" type="button">Empezar ▸</button>
+    <div class="opt"><label><input type="checkbox" id="voiceOn" checked> Read the hints aloud</label></div>
+  </div>
+</div>
+
+<div class="ov" id="end" hidden>
+  <div class="panel">
+    <h2>¡Terminaste!</h2>
+    <div class="res" id="res"></div>
+    <div class="stars" id="stars"></div>
+    <p id="msg"></p>
+    <div id="missWrap"></div>
+    <button class="big" id="again" type="button">Otra vez ↻</button>
+    <div><a class="sm" href="../seasonal.html">← Seasonal</a></div>
+  </div>
+</div>
+
+<script src="shapes.js"></script>
+<script>window.GAME = {"lang": "es", "locales": ["es-mx", "es-us", "es-419", "es-es"], "hintWord": "Pista", "doneLine": "¡Fin del juego!", "perfect": "¡Perfecto! No fallaste ninguna.", "msgs": ["¡Sigue practicando!", "¡Bien hecho!", "¡Muy bien!", "¡Excelente!"], "theme": "halloween", "words": [{"word": "Halloween", "hint": "Es el 31 de octubre. Nos disfrazamos.", "en": "Halloween"}, {"word": "la calabaza", "hint": "Es grande y naranja. Le hacemos una cara.", "en": "pumpkin"}, {"word": "la bruja", "hint": "Es una mujer con sombrero negro. Vuela en una escoba.", "en": "witch"}, {"word": "la escoba", "hint": "La usamos para barrer. ¡La bruja vuela en ella!", "en": "broom"}, {"word": "el fantasma", "hint": "Es blanco y transparente. Dice «¡Buuu!».", "en": "ghost"}, {"word": "el murciélago", "hint": "Es un animal negro que vuela de noche. Duerme cabeza abajo.", "en": "bat"}, {"word": "la araña", "hint": "Tiene ocho patas. Hace telarañas.", "en": "spider"}, {"word": "la telaraña", "hint": "La araña la hace con hilos muy finos.", "en": "spider web"}, {"word": "el esqueleto", "hint": "Son todos los huesos del cuerpo.", "en": "skeleton"}, {"word": "el hueso", "hint": "Es duro y blanco. Está dentro del cuerpo. ¡Al perro le gusta!", "en": "bone"}, {"word": "la calavera", "hint": "Es la cabeza del esqueleto.", "en": "skull"}, {"word": "el vampiro", "hint": "Tiene colmillos largos. Duerme en un ataúd.", "en": "vampire"}, {"word": "el monstruo", "hint": "Es feo y da mucho miedo. Vive debajo de la cama.", "en": "monster"}, {"word": "la momia", "hint": "Está envuelta en vendas blancas. Viene de Egipto.", "en": "mummy"}, {"word": "el zombi", "hint": "Camina despacio con los brazos adelante. Está muerto, pero se mueve.", "en": "zombie"}, {"word": "el hombre lobo", "hint": "Es un hombre, pero con la luna llena se transforma en animal.", "en": "werewolf"}, {"word": "el gato negro", "hint": "Es un animal del color de la noche. ¡Da mala suerte!", "en": "black cat"}, {"word": "la luna llena", "hint": "Está en el cielo de noche. Es redonda y muy brillante.", "en": "full moon"}, {"word": "la noche", "hint": "No hay sol. Está oscuro y vemos las estrellas.", "en": "night"}, {"word": "el cementerio", "hint": "Es un lugar con muchas tumbas.", "en": "cemetery"}, {"word": "la tumba", "hint": "Es el lugar donde está una persona muerta.", "en": "grave"}, {"word": "la casa embrujada", "hint": "Es una casa vieja con fantasmas.", "en": "haunted house"}, {"word": "el castillo", "hint": "Es un edificio muy grande con torres. Drácula vive en uno.", "en": "castle"}, {"word": "el disfraz", "hint": "Lo llevamos el 31 de octubre para ser otro personaje.", "en": "costume"}, {"word": "la máscara", "hint": "La ponemos en la cara para esconderla.", "en": "mask"}, {"word": "los dulces", "hint": "Los niños los piden de casa en casa.", "en": "candy"}, {"word": "la bolsa", "hint": "La usamos para llevar los dulces.", "en": "bag"}, {"word": "¡Dulce o truco!", "hint": "Los niños lo dicen en la puerta el 31 de octubre.", "en": "Trick or treat!"}, {"word": "la vela", "hint": "La encendemos dentro de la calabaza.", "en": "candle"}, {"word": "el miedo", "hint": "Lo sentimos cuando algo nos asusta. ¡Ay!", "en": "fear"}, {"word": "asustar", "hint": "Es un verbo. ¡Buuu! Hago que una persona tenga miedo.", "en": "to scare"}, {"word": "gritar", "hint": "Es un verbo. Hablamos muy, muy fuerte: «¡Aaah!».", "en": "to scream"}, {"word": "la oscuridad", "hint": "No hay luz. No vemos nada.", "en": "darkness"}, {"word": "el búho", "hint": "Es un pájaro de la noche. Dice «uu, uu».", "en": "owl"}, {"word": "la rata", "hint": "Es un animal gris con una cola larga. Es más grande que un ratón.", "en": "rat"}, {"word": "el cuervo", "hint": "Es un pájaro grande y todo negro.", "en": "crow"}, {"word": "el caldero", "hint": "Es una olla grande y negra. La bruja cocina en él.", "en": "cauldron"}, {"word": "la poción", "hint": "Es una bebida mágica de la bruja.", "en": "potion"}, {"word": "la varita mágica", "hint": "Es un palo pequeño para hacer magia.", "en": "magic wand"}, {"word": "el otoño", "hint": "Es la estación de las hojas que caen.", "en": "fall / autumn"}, {"word": "octubre", "hint": "Es el décimo mes del año.", "en": "October"}, {"word": "el Día de Muertos", "hint": "En México, el 1 y el 2 de noviembre, recordamos a la familia que murió.", "en": "Day of the Dead"}, {"word": "la ofrenda", "hint": "Es un altar con fotos, flores y comida para los muertos.", "en": "altar / offering"}, {"word": "la calaverita de azúcar", "hint": "Es un dulce en forma de cráneo. Tiene un nombre escrito.", "en": "sugar skull"}, {"word": "el pan de muerto", "hint": "Es un pan dulce y redondo, con «huesos» encima.", "en": "bread of the dead"}, {"word": "el cempasúchil", "hint": "Es una flor naranja. Su olor guía a los muertos.", "en": "marigold"}, {"word": "la Catrina", "hint": "Es un esqueleto elegante: una señora con un sombrero grande.", "en": "La Catrina"}, {"word": "el ojo", "hint": "Lo usamos para ver. Tenemos dos.", "en": "eye"}, {"word": "la linterna", "hint": "La usamos para ver en la oscuridad. Funciona con pilas.", "en": "flashlight"}, {"word": "la sombra", "hint": "Es oscura. Me sigue cuando hay sol o luz.", "en": "shadow"}]};</script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¡Verano! · Juegos de temporada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="back" href="../seasonal.html">← Seasonal</a>
+  <div class="hint"><div class="card" id="hintCard" aria-live="polite"><div class="lbl" id="hintLbl"> </div><div class="txt" id="hintTxt">¡Prepárate!</div><button class="say" id="say" type="button" aria-label="Listen again" title="Listen again" hidden>🔊</button></div></div>
+  <div class="score"><span class="chip" id="qChip">0 / 20</span><span class="chip">★ <b id="ok">0</b></span></div>
+</header>
+
+<main id="board" aria-label="Words"></main>
+
+<div class="ov" id="start">
+  <div class="panel">
+    <div class="shapes" id="startShapes"></div>
+    <h1>¡Verano!</h1>
+    <h2>El verano</h2>
+    <p><b>How to play:</b> a hint in Spanish pops up at the top of the screen. Find the word it describes and click it.</p>
+    <p>You get <b>one try</b> per hint. Right answers light up in colour. Wrong answers buzz and wiggle, and the right word glows so you can learn it.</p>
+    <p>20 hints, picked at random from 50 words. Every game is different.</p>
+    <button class="big" id="go" type="button">Empezar ▸</button>
+    <div class="opt"><label><input type="checkbox" id="voiceOn" checked> Read the hints aloud</label></div>
+  </div>
+</div>
+
+<div class="ov" id="end" hidden>
+  <div class="panel">
+    <h2>¡Terminaste!</h2>
+    <div class="res" id="res"></div>
+    <div class="stars" id="stars"></div>
+    <p id="msg"></p>
+    <div id="missWrap"></div>
+    <button class="big" id="again" type="button">Otra vez ↻</button>
+    <div><a class="sm" href="../seasonal.html">← Seasonal</a></div>
+  </div>
+</div>
+
+<script src="shapes.js"></script>
+<script>window.GAME = {"lang": "es", "locales": ["es-mx", "es-us", "es-419", "es-es"], "hintWord": "Pista", "doneLine": "¡Fin del juego!", "perfect": "¡Perfecto! No fallaste ninguna.", "msgs": ["¡Sigue practicando!", "¡Bien hecho!", "¡Muy bien!", "¡Excelente!"], "theme": "summer", "words": [{"word": "el verano", "hint": "Es la estación más caliente del año.", "en": "summer"}, {"word": "la playa", "hint": "Hay arena, agua y sol. Nadamos allí.", "en": "beach"}, {"word": "el mar", "hint": "Es agua salada, muy grande y azul.", "en": "sea"}, {"word": "la arena", "hint": "Es amarilla y está en la playa. Hacemos castillos con ella.", "en": "sand"}, {"word": "el castillo de arena", "hint": "Lo hacemos en la playa con una cubeta y una pala.", "en": "sandcastle"}, {"word": "la ola", "hint": "El agua del mar sube y baja y llega a la playa.", "en": "wave"}, {"word": "el traje de baño", "hint": "Lo llevamos para nadar.", "en": "swimsuit"}, {"word": "los lentes de sol", "hint": "Los llevamos en los ojos cuando hay mucho sol.", "en": "sunglasses"}, {"word": "el protector solar", "hint": "Lo ponemos en la piel para no quemarnos.", "en": "sunscreen"}, {"word": "la toalla", "hint": "La usamos para secarnos después de nadar.", "en": "towel"}, {"word": "la sombrilla", "hint": "Es un paraguas grande para la playa. Nos da sombra.", "en": "beach umbrella"}, {"word": "la gorra", "hint": "La llevamos en la cabeza para el sol. Tiene visera.", "en": "cap"}, {"word": "las sandalias", "hint": "Son zapatos abiertos para el verano.", "en": "sandals"}, {"word": "la piscina", "hint": "Es un lugar con agua para nadar, en casa o en el hotel.", "en": "swimming pool"}, {"word": "nadar", "hint": "Es un verbo. Nos movemos en el agua con los brazos y las piernas.", "en": "to swim"}, {"word": "bucear", "hint": "Es un verbo. Nadamos debajo del agua.", "en": "to dive / snorkel"}, {"word": "el helado", "hint": "Es frío y dulce. Hay de chocolate, de vainilla, de fresa...", "en": "ice cream"}, {"word": "la paleta", "hint": "Es hielo de fruta con un palito.", "en": "popsicle"}, {"word": "la limonada", "hint": "Es una bebida fría con limón, agua y azúcar.", "en": "lemonade"}, {"word": "la sandía", "hint": "Es una fruta grande, verde por fuera y roja por dentro.", "en": "watermelon"}, {"word": "la fresa", "hint": "Es una fruta roja y pequeña con semillas por fuera.", "en": "strawberry"}, {"word": "la piña", "hint": "Es una fruta tropical, amarilla por dentro, con hojas arriba.", "en": "pineapple"}, {"word": "la parrillada", "hint": "Cocinamos carne afuera, sobre el fuego.", "en": "barbecue"}, {"word": "el campamento", "hint": "Muchos niños van allí en julio para hacer actividades al aire libre.", "en": "summer camp"}, {"word": "la tienda de campaña", "hint": "Es una casa de tela. Dormimos en ella en el bosque.", "en": "tent"}, {"word": "la fogata", "hint": "Es un fuego afuera. Cocinamos malvaviscos en ella.", "en": "campfire"}, {"word": "el malvavisco", "hint": "Es blanco, suave y dulce. Lo cocinamos en el fuego.", "en": "marshmallow"}, {"word": "el lago", "hint": "Es agua dulce. Es más pequeño que el mar.", "en": "lake"}, {"word": "la canoa", "hint": "Es un barco pequeño. Usamos un remo.", "en": "canoe"}, {"word": "el barco", "hint": "Va sobre el agua. Puede ser grande o pequeño.", "en": "boat"}, {"word": "el pez", "hint": "Vive en el agua y tiene aletas.", "en": "fish"}, {"word": "la concha", "hint": "La encontramos en la playa. Un animal del mar vivía dentro.", "en": "seashell"}, {"word": "el cangrejo", "hint": "Es un animal del mar. Camina de lado y tiene pinzas.", "en": "crab"}, {"word": "el tiburón", "hint": "Es un pez grande con muchos dientes.", "en": "shark"}, {"word": "el delfín", "hint": "Es un animal del mar muy inteligente. Salta y juega.", "en": "dolphin"}, {"word": "la gaviota", "hint": "Es un pájaro blanco de la playa.", "en": "seagull"}, {"word": "el calor", "hint": "Es lo contrario de «el frío». En verano tenemos mucho.", "en": "heat"}, {"word": "el sudor", "hint": "Es agua que sale de la piel cuando tenemos calor.", "en": "sweat"}, {"word": "las vacaciones", "hint": "No hay escuela. ¡Viajamos y descansamos!", "en": "vacation"}, {"word": "viajar", "hint": "Es un verbo. Vamos a otro país o a otra ciudad.", "en": "to travel"}, {"word": "el avión", "hint": "Vuela en el cielo con muchos pasajeros.", "en": "airplane"}, {"word": "la maleta", "hint": "Ponemos la ropa en ella para un viaje.", "en": "suitcase"}, {"word": "el pasaporte", "hint": "Es un documento para viajar a otro país.", "en": "passport"}, {"word": "los fuegos artificiales", "hint": "Explotan en el cielo de noche con muchos colores.", "en": "fireworks"}, {"word": "julio", "hint": "Es el séptimo mes del año.", "en": "July"}, {"word": "agosto", "hint": "Es el octavo mes del año.", "en": "August"}, {"word": "el mosquito", "hint": "Es un insecto pequeño. ¡Pica y da comezón!", "en": "mosquito"}, {"word": "el sol", "hint": "Es una estrella grande y caliente. Nos da luz.", "en": "sun"}, {"word": "el Día de Canadá", "hint": "Es el 1 de julio. Nos vestimos de rojo y blanco.", "en": "Canada Day"}, {"word": "la hamaca", "hint": "Es una cama de tela entre dos árboles.", "en": "hammock"}]};</script>
+<script src="game.js"></script>
+</body>
+</html>
