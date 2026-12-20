@@ -53,6 +53,14 @@ Interactive Spanish games for the Alberta Spanish classes (10-3Y, 20-3Y, 30-3Y).
 | Voluntarios (Galápagos, 2D) | `30-3y/voluntarios.html` | GitHub Pages only |
 | Como en casa (extra; Cartagena + San Basilio de Palenque; ported from the French site; source in `kit/30-3y/como-en-casa`, report id 40) | `30-3y/como-en-casa.html` | GitHub Pages only |
 
+## Seasonal
+
+`seasonal.html` is the Seasonal page, linked from the ❄ Seasonal button in the hub's top bar. Seasonal games live in `seasonal/`.
+
+| Game | File | Notes |
+|---|---|---|
+| ¡Navidad! (Christmas and winter vocabulary) | `seasonal/navidad.html` | Hint-and-find: 20 random hints from 50 words, one try each, score at the end. GitHub Pages only. |
+
 ## Rebuilding
 
 The source bundles are in `kit/` as base64-encoded gzip. The unpacking steps are in `kit/README.md`.

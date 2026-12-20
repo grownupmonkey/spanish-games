@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¡Navidad! · Juegos de temporada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root {
+  --night: #0F1A33; --night2: #1C2D52; --cream: #FBF3E4; --ink: #1A1F2E; --gold: #F2C14E;
+  --red: #E5484D; --green: #2E9E5B; --blue: #3E7BD9; --muted: #B9C4DD;
+  --disp: "Baloo 2", system-ui, sans-serif; --body: "Atkinson Hyperlegible", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body { font: 17px/1.45 var(--body); color: var(--cream); background: radial-gradient(120% 80% at 50% 0%, var(--night2), var(--night) 70%) fixed; overflow-x: hidden; }
+#snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+button { font: inherit; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+/* top bar */
+.top { position: sticky; top: 0; z-index: 20; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px;
+  padding: 10px clamp(12px, 2vw, 24px); background: rgba(15, 26, 51, .82); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(255,255,255,.12); }
+.back { color: var(--cream); text-decoration: none; font: 700 15px/1 var(--disp); padding: 8px 14px; border: 2px solid rgba(251,243,228,.5); border-radius: 999px; white-space: nowrap; }
+.back:hover { background: var(--cream); color: var(--night); }
+.hint { display: flex; align-items: center; gap: 12px; justify-content: center; min-height: 64px; }
+.hint .card { position: relative; max-width: 780px; width: 100%; background: var(--cream); color: var(--ink); border-radius: 16px; padding: 10px 54px 10px 18px;
+  box-shadow: 0 6px 0 rgba(0,0,0,.3); border: 3px solid var(--gold); }
+.hint .lbl { font: 800 13px/1 var(--disp); letter-spacing: .08em; text-transform: uppercase; color: #9B6B12; }
+.hint .txt { font: 700 clamp(17px, 2vw, 23px)/1.25 var(--body); margin-top: 3px; }
+.hint .say { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--ink); background: var(--gold); cursor: pointer; font-size: 18px; line-height: 1; }
+.hint .card.pop { animation: pop .35s ease-out; }
+@keyframes pop { 0% { transform: scale(.94); opacity: .3; } 100% { transform: none; opacity: 1; } }
+.score { display: flex; gap: 10px; align-items: center; font: 800 18px/1 var(--disp); white-space: nowrap; }
+.score .chip { padding: 8px 12px; border-radius: 999px; background: rgba(255,255,255,.1); }
+.score .chip b { color: var(--gold); }
+
+/* board */
+#board { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; padding: 10px clamp(8px, 1.5vw, 20px) 40px; max-width: 1700px; margin: 0 auto; }
+@media (max-width: 1200px) { #board { grid-template-columns: repeat(8, 1fr); } }
+@media (max-width: 900px) { #board { grid-template-columns: repeat(6, 1fr); } }
+@media (max-width: 620px) { #board { grid-template-columns: repeat(4, 1fr); } .top { grid-template-columns: 1fr auto; } .hint { grid-column: 1 / -1; order: 3; } }
+.cell { aspect-ratio: 1; display: grid; place-items: center; min-width: 0; pointer-events: none; }
+.tok { position: relative; width: 94%; aspect-ratio: 1; padding: 0; border: 0; background: none; cursor: pointer; color: var(--ink);
+  transform: translate(var(--dx), var(--dy)) rotate(var(--r)); transition: transform .2s; -webkit-tap-highlight-color: transparent; pointer-events: none; }
+.tok .body, .tok .lab { pointer-events: visiblePainted; }
+.tok:hover:not(:disabled) { z-index: 3; }
+.tok:hover:not(:disabled) { transform: translate(var(--dx), var(--dy)) rotate(var(--r)) scale(1.07); }
+.tok:disabled { cursor: default; }
+.tok svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 4px 0 rgba(0,0,0,.28)); }
+.tok .body, .tok .lab { fill: var(--cream); stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; transition: fill .45s; }
+.tok .ln { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.tok .dot { fill: var(--cream); stroke: var(--ink); stroke-width: 2; transition: fill .45s; }
+.tok .w { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; font: 800 16px/1.02 var(--disp);
+  word-break: normal; overflow-wrap: normal; hyphens: none; pointer-events: none; transition: color .3s; }
+/* won: fill with colour */
+.tok.won .body { fill: var(--c); }
+.tok.won .dot { fill: var(--gold); }
+.tok.won.k-star .body { fill: var(--gold); }
+.tok.won .w { color: var(--wt, #fff); text-shadow: 0 1px 0 rgba(0,0,0,.35); }
+.tok.won.k-star .w, .tok.won.k-gift .w { color: var(--ink); text-shadow: none; }
+.tok.won { animation: win .6s cubic-bezier(.2,1.6,.4,1); }
+@keyframes win { 0% { scale: 1; } 40% { scale: 1.22; } 100% { scale: 1; } }
+/* missed: greyed */
+.tok.gone { opacity: .38; }
+.tok.gone .body, .tok.gone .lab { fill: #8D96AD; }
+/* wrong: wiggle */
+.tok.wig { animation: wig .5s ease-in-out; }
+@keyframes wig { 0%,100% { translate: 0; } 15% { translate: -7px 0; rotate: -6deg; } 35% { translate: 7px 0; rotate: 5deg; } 55% { translate: -5px 0; rotate: -4deg; } 75% { translate: 4px 0; rotate: 2deg; } }
+.tok.wig .body, .tok.wig .lab { fill: #F6C4C6; }
+/* show the right answer after a miss */
+.tok.show { z-index: 5; animation: show 1.6s ease-in-out; }
+.tok.show svg { filter: drop-shadow(0 0 10px var(--gold)) drop-shadow(0 0 4px var(--gold)); }
+@keyframes show { 0%,100% { scale: 1; } 25%,75% { scale: 1.18; } 50% { scale: 1.1; } }
+body.wait .tok { pointer-events: none; }
+
+/* overlays */
+.ov { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px; background: rgba(8, 14, 30, .72); backdrop-filter: blur(4px); }
+.ov[hidden] { display: none; }
+.panel { width: min(640px, 100%); max-height: 92vh; overflow: auto; background: var(--cream); color: var(--ink); border-radius: 22px; padding: 26px 28px; border: 4px solid var(--gold); box-shadow: 0 10px 0 rgba(0,0,0,.35); text-align: center; }
+.panel h1 { margin: 0; font: 800 clamp(34px, 5vw, 52px)/1 var(--disp); color: var(--red); }
+.panel h2 { margin: 2px 0 12px; font: 800 20px/1.1 var(--disp); color: #9B6B12; }
+.panel p { margin: 8px 0; }
+.panel ul { text-align: left; margin: 10px 0; padding-left: 20px; }
+.panel li { margin: 5px 0; }
+.big { display: inline-block; margin-top: 14px; background: var(--red); color: #fff; border: 0; border-radius: 999px; padding: 12px 34px; font: 800 22px/1 var(--disp); cursor: pointer; box-shadow: 0 6px 0 #A82A2F; }
+.big:active { transform: translateY(4px); box-shadow: 0 2px 0 #A82A2F; }
+.sm { background: none; border: 2px solid var(--ink); border-radius: 999px; padding: 6px 14px; cursor: pointer; font-weight: 700; margin: 4px; color: var(--ink); text-decoration: none; display: inline-block; }
+.shapes { display: flex; justify-content: center; gap: 10px; margin: 6px 0 4px; }
+.shapes svg { width: 54px; height: 54px; overflow: visible; }
+.shapes .body, .shapes .lab { stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+.shapes .ln { fill: none; stroke: var(--ink); stroke-width: 2.4; }
+.shapes .dot { fill: var(--gold); stroke: var(--ink); stroke-width: 2; }
+.shapes svg:nth-child(1) .body { fill: var(--red); } .shapes svg:nth-child(2) .body { fill: var(--green); }
+.shapes svg:nth-child(3) .body { fill: var(--gold); } .shapes svg:nth-child(4) .body { fill: var(--blue); } .shapes .lab { fill: var(--cream); }
+.res { font: 800 clamp(54px, 9vw, 84px)/1 var(--disp); color: var(--green); margin: 4px 0; }
+.stars { font-size: 38px; letter-spacing: 6px; color: var(--gold); text-shadow: 0 2px 0 #9B6B12; }
+.stars .off { color: #D9CDB4; text-shadow: none; }
+.miss { background: #fff; border: 2px solid #E6D7BB; border-radius: 12px; padding: 8px 12px 8px 30px; }
+.miss b { color: var(--red); }
+.miss i { color: #6A6A78; }
+.opt { margin-top: 12px; font-size: 15px; }
+@media (prefers-reduced-motion: reduce) { .tok, .tok.won, .tok.wig, .tok.show, .hint .card.pop { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="back" href="../seasonal.html">← Seasonal</a>
+  <div class="hint"><div class="card" id="hintCard" aria-live="polite"><div class="lbl" id="hintLbl"> </div><div class="txt" id="hintTxt">¡Prepárate!</div><button class="say" id="say" type="button" aria-label="Listen again" title="Listen again" hidden>🔊</button></div></div>
+  <div class="score"><span class="chip" id="qChip">0 / 20</span><span class="chip">★ <b id="ok">0</b></span></div>
+</header>
+
+<main id="board" aria-label="Words"></main>
+
+<div class="ov" id="start">
+  <div class="panel">
+    <div class="shapes" id="startShapes"></div>
+    <h1>¡Navidad!</h1>
+    <h2>La Navidad y el invierno</h2>
+    <p><b>How to play:</b> a hint in Spanish pops up at the top of the screen. Find the word it describes and click it.</p>
+    <p>You get <b>one try</b> per hint. Right answers light up in colour. Wrong answers buzz and wiggle, and the right word glows so you can learn it.</p>
+    <p>20 hints, picked at random from 50 words. Every game is different.</p>
+    <button class="big" id="go" type="button">Empezar ▸</button>
+    <div class="opt"><label><input type="checkbox" id="voiceOn" checked> Read the hints aloud</label></div>
+  </div>
+</div>
+
+<div class="ov" id="end" hidden>
+  <div class="panel">
+    <h2>¡Terminaste!</h2>
+    <div class="res" id="res"></div>
+    <div class="stars" id="stars"></div>
+    <p id="msg"></p>
+    <div id="missWrap"></div>
+    <button class="big" id="again" type="button">Otra vez ↻</button>
+    <div><a class="sm" href="../seasonal.html">← Seasonal</a></div>
+  </div>
+</div>
+
+<script>
+(() => {
+'use strict';
+const CFG = {"lang": "es", "locales": ["es-mx", "es-us", "es-419", "es-es"], "hintWord": "Pista", "doneLine": "¡Fin del juego!", "perfect": "¡Perfecto! No fallaste ninguna.", "msgs": ["¡Sigue practicando!", "¡Bien hecho!", "¡Muy bien!", "¡Excelente!"], "words": [{"word": "la Navidad", "hint": "Es la gran fiesta del 25 de diciembre.", "en": "Christmas"}, {"word": "la Nochebuena", "hint": "Es la noche del 24 de diciembre.", "en": "Christmas Eve"}, {"word": "el árbol", "hint": "Es verde y grande. En diciembre lo decoramos con luces.", "en": "tree"}, {"word": "la estrella", "hint": "Brilla en el cielo de noche. La ponemos arriba del árbol.", "en": "star"}, {"word": "el regalo", "hint": "Lo damos a un amigo. Tiene papel y una cinta.", "en": "gift / present"}, {"word": "la nieve", "hint": "Es blanca y fría. Cae del cielo en invierno.", "en": "snow"}, {"word": "el muñeco de nieve", "hint": "Es blanco. Tiene una nariz de zanahoria y una bufanda.", "en": "snowman"}, {"word": "el invierno", "hint": "Es la estación fría: diciembre, enero y febrero.", "en": "winter"}, {"word": "el frío", "hint": "Es lo contrario de «el calor».", "en": "cold"}, {"word": "la bufanda", "hint": "La llevamos alrededor del cuello cuando hace frío.", "en": "scarf"}, {"word": "los guantes", "hint": "Los llevamos en las manos. Tienen cinco dedos.", "en": "gloves"}, {"word": "el gorro", "hint": "Lo llevamos en la cabeza cuando hace frío.", "en": "winter hat / toque"}, {"word": "el abrigo", "hint": "Lo llevamos encima de la ropa cuando hace frío.", "en": "coat"}, {"word": "las botas", "hint": "Las llevamos en los pies para caminar en la nieve.", "en": "boots"}, {"word": "el trineo", "hint": "Papá Noel viaja en él. Los renos lo jalan.", "en": "sleigh / sled"}, {"word": "los patines", "hint": "Los llevamos en los pies para deslizarnos sobre el hielo.", "en": "skates"}, {"word": "el reno", "hint": "Es un animal con cuernos grandes. Vuela en Nochebuena.", "en": "reindeer"}, {"word": "Papá Noel", "hint": "Es un señor con barba blanca y ropa roja.", "en": "Santa Claus"}, {"word": "los Reyes Magos", "hint": "Son tres hombres. Traen regalos el 6 de enero.", "en": "the Three Wise Men"}, {"word": "el ángel", "hint": "Tiene alas y una aureola.", "en": "angel"}, {"word": "la vela", "hint": "La encendemos. Da luz y se derrite.", "en": "candle"}, {"word": "las luces", "hint": "Brillan en el árbol y en la casa.", "en": "lights"}, {"word": "el adorno", "hint": "Es una decoración bonita para el árbol.", "en": "ornament"}, {"word": "la corona", "hint": "Es un círculo verde. La ponemos en la puerta.", "en": "wreath"}, {"word": "el villancico", "hint": "Es una canción de Navidad.", "en": "Christmas carol"}, {"word": "el calcetín", "hint": "Lo colgamos en la chimenea. Papá Noel lo llena.", "en": "stocking"}, {"word": "la chimenea", "hint": "Tiene fuego. Papá Noel baja por aquí.", "en": "fireplace / chimney"}, {"word": "el bastón de caramelo", "hint": "Es dulce, rojo y blanco. Tiene forma de «J».", "en": "candy cane"}, {"word": "las galletas", "hint": "Las comemos con un vaso de leche. A Papá Noel le gustan.", "en": "cookies"}, {"word": "el chocolate caliente", "hint": "Es una bebida dulce y caliente. La tomamos en invierno.", "en": "hot chocolate"}, {"word": "el pavo", "hint": "Es un pájaro grande. Lo comemos en la cena de Navidad.", "en": "turkey"}, {"word": "el turrón", "hint": "Es un dulce de almendras. Es típico de España.", "en": "nougat (Christmas candy)"}, {"word": "el copo de nieve", "hint": "Es pequeño, blanco y único. Cae del cielo.", "en": "snowflake"}, {"word": "el hielo", "hint": "Es agua muy fría y dura. Patinamos encima.", "en": "ice"}, {"word": "la campana", "hint": "Hace «din, don».", "en": "bell"}, {"word": "el belén", "hint": "Vemos al niño Jesús, a María, a José y a los animales.", "en": "nativity scene"}, {"word": "la tarjeta", "hint": "La escribimos y la enviamos a la familia en diciembre.", "en": "card"}, {"word": "la familia", "hint": "Mi mamá, mi papá, mis hermanos y mis hermanas.", "en": "family"}, {"word": "la fiesta", "hint": "Bailamos, comemos y nos divertimos con amigos.", "en": "party"}, {"word": "el duende", "hint": "Es el ayudante pequeño de Papá Noel. Hace juguetes.", "en": "elf"}, {"word": "la cinta", "hint": "La ponemos en un regalo. Hace un lazo bonito.", "en": "ribbon"}, {"word": "el papel de regalo", "hint": "Lo usamos para esconder un regalo.", "en": "wrapping paper"}, {"word": "el muérdago", "hint": "Es una planta verde con bolitas blancas.", "en": "mistletoe"}, {"word": "la Nochevieja", "hint": "Es la noche del 31 de diciembre.", "en": "New Year's Eve"}, {"word": "el Año Nuevo", "hint": "Es el 1 de enero.", "en": "New Year"}, {"word": "las uvas", "hint": "Son una fruta. En Nochevieja comemos doce.", "en": "grapes"}, {"word": "la ventisca", "hint": "Hay mucha nieve y mucho viento.", "en": "blizzard"}, {"word": "esquiar", "hint": "Es un verbo. Bajamos la montaña con dos tablas largas.", "en": "to ski"}, {"word": "nevar", "hint": "Es un verbo. ¡Mira afuera! Todo está blanco.", "en": "to snow"}, {"word": "los juguetes", "hint": "Los niños juegan con ellos. El duende los hace.", "en": "toys"}]};
+const N_ROUNDS = 20;
+const $ = id => document.getElementById(id);
+
+/* ---------- shapes (viewBox 0 0 100 100); box = text area in % ---------- */
+const STAR = (cx, cy, R, r) => Array.from({ length: 10 }, (_, i) => { const a = (-90 + i * 36) * Math.PI / 180, q = i % 2 ? r : R; return (cx + q * Math.cos(a)).toFixed(1) + ',' + (cy + q * Math.sin(a)).toFixed(1); }).join(' ');
+const zig = (y, hw) => { let d = `M${50 - hw} ${y}`; for (let i = 1; i <= 10; i++) d += ` L${(50 - hw + 2 * hw * i / 10).toFixed(1)} ${y + (i % 2 ? -2.6 : 2.6)}`; return d; };
+const TREE = [[0,.40],[.22,.15],[.14,.15],[.38,-.08],[.25,-.08],[.54,-.38],[-.54,-.38],[-.25,-.08],[-.38,-.08],[-.14,.15],[-.22,.15]].map(([x, y]) => (50 + x * 86).toFixed(1) + ',' + (48 - y * 86).toFixed(1)).join(' ');
+const SHAPES = {
+  ball: { c: ['#E5484D', '#3E7BD9', '#8E5BD6', '#E0773A'], box: [17, 40, 66, 33],
+    svg: `<circle class="ln" cx="50" cy="7" r="4"/><rect class="body" x="43" y="10" width="14" height="9" rx="2"/><circle class="body" cx="50" cy="56" r="38"/><path class="ln" d="${zig(32, 26)}"/><path class="ln" d="${zig(80, 26)}"/>` },
+  tree: { c: ['#2E9E5B', '#1F8A6E'], box: [24, 63, 52, 18],
+    svg: `<rect class="body" x="44" y="80" width="12" height="12" rx="1"/><polygon class="body" points="${TREE}"/><polygon class="body" style="fill:var(--gold)" points="${STAR(50, 11, 8, 3.8)}"/><circle class="dot" cx="43" cy="30" r="2.3"/><circle class="dot" cx="57" cy="26" r="2.3"/><circle class="dot" cx="36" cy="47" r="2.3"/><circle class="dot" cx="64" cy="45" r="2.3"/><circle class="dot" cx="51" cy="42" r="2.3"/>` },
+  star: { c: ['#F2C14E'], box: [27, 45, 46, 22],
+    svg: `<polygon class="body" points="${STAR(50, 54, 50, 26)}"/>` },
+  gift: { c: ['#E5484D', '#2E9E5B', '#3E7BD9'], box: [19, 52, 62, 27],
+    svg: `<path class="body" d="M50 28 C40 10 24 12 31 26 Z"/><path class="body" d="M50 28 C60 10 76 12 69 26 Z"/><rect class="body" x="12" y="38" width="76" height="54" rx="2"/><rect class="body" x="8" y="27" width="84" height="12" rx="2"/><rect class="ln" x="45" y="27" width="10" height="65"/><rect class="lab" x="16" y="50" width="68" height="31" rx="7"/>` }
+};
+const shapeSvg = k => `<svg viewBox="0 0 100 100" aria-hidden="true">${SHAPES[k].svg}</svg>`;
+$('startShapes').innerHTML = ['ball', 'tree', 'star', 'gift'].map(shapeSvg).join('');
+
+/* ---------- board ---------- */
+const board = $('board');
+let tiles = [];
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const rnd = (a, b) => a + Math.random() * (b - a);
+
+function buildBoard() {
+  board.innerHTML = ''; tiles = [];
+  // longest words go in the roomy shapes (balls and gifts), then stars; trees get the shortest
+  const kinds = shuffle(Array.from({ length: CFG.words.length }, (_, i) => ['ball', 'tree', 'star', 'gift'][i % 4]));
+  const byLen = shuffle(CFG.words.map((w, i) => ({ ...w, i }))).sort((p, q) => q.word.length - p.word.length);
+  const rank = { ball: 0, gift: 0, star: 1, tree: 2 };
+  const slots = kinds.map((k, s) => s).sort((p, q) => rank[kinds[p]] - rank[kinds[q]] || Math.random() - .5);
+  const slotWord = new Array(kinds.length);
+  slots.forEach((s, n) => slotWord[s] = byLen[n]);
+  kinds.forEach((k, s) => {
+    const w = slotWord[s], S = SHAPES[k];
+    const cell = document.createElement('div'); cell.className = 'cell';
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'tok k-' + k;
+    b.style.setProperty('--r', rnd(-16, 16).toFixed(1) + 'deg');
+    b.style.setProperty('--dx', rnd(-4, 4).toFixed(1) + '%'); b.style.setProperty('--dy', rnd(-4, 4).toFixed(1) + '%');
+    b.style.setProperty('--c', S.c[Math.random() * S.c.length | 0]);
+    b.setAttribute('aria-label', w.word);
+    b.innerHTML = shapeSvg(k);
+    const lab = document.createElement('span'); lab.className = 'w'; lab.textContent = w.word;
+    const [x, y, bw, bh] = S.box;
+    Object.assign(lab.style, { left: x + '%', top: y + '%', width: bw + '%', height: bh + '%' });
+    b.appendChild(lab);
+    b.addEventListener('click', () => pick(w.i, b));
+    cell.appendChild(b); board.appendChild(cell);
+    tiles[w.i] = b;
+  });
+  fitAll();
+}
+function fitAll() {
+  tiles.forEach(b => {
+    const lab = b.querySelector('.w'), w = lab.clientWidth, h = lab.clientHeight;
+    if (!w) return;
+    const fit = wrap => {
+      lab.style.whiteSpace = wrap ? 'normal' : 'nowrap';
+      let fs = Math.min(h * (wrap ? .78 : .9), 30);
+      lab.style.fontSize = fs + 'px';
+      while (fs > 7 && (lab.scrollWidth > w + 1 || lab.scrollHeight > h + 1)) { fs -= .5; lab.style.fontSize = fs + 'px'; }
+      return (lab.scrollWidth > w + 1 || lab.scrollHeight > h + 1) ? 0 : fs;
+    };
+    const one = fit(false);
+    if (/\s/.test(lab.textContent)) { const two = fit(true); if (one && two < one * 1.2) fit(false); }
+  });
+}
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(fitAll, 120); });
+if (document.fonts) document.fonts.ready.then(fitAll);
+
+/* ---------- sound + haptics ---------- */
+let ac;
+function audio() { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch (e) {} return ac; }
+function tone(freq, t0, dur, type, vol) {
+  const a = audio(); if (!a) return;
+  const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + t0;
+  o.type = type; o.frequency.setValueAtTime(freq, t);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + .05);
+}
+function chime() { [[1046.5, 0], [1318.5, .09], [1568, .18]].forEach(([f, d]) => { tone(f, d, .7, 'sine', .22); tone(f * 2, d, .3, 'sine', .05); }); }
+function buzz() { tone(110, 0, .42, 'sawtooth', .22); tone(116, 0, .42, 'square', .12); tone(82, .02, .4, 'square', .1); }
+function haptic() { try { if (navigator.vibrate) navigator.vibrate([90, 50, 120]); } catch (e) {} }
+
+/* ---------- voice: target language only, never an English voice ---------- */
+let voice = null;
+function chooseVoice() {
+  const vs = (speechSynthesis && speechSynthesis.getVoices()) || [];
+  const score = v => {
+    const L = v.lang.replace('_', '-').toLowerCase();
+    if (!L.startsWith(CFG.lang)) return -1;
+    let s = 0;
+    CFG.locales.forEach((loc, i) => { if (L === loc) s += (CFG.locales.length - i) * 10; });
+    if (/natural|online/i.test(v.name)) s += 100; else if (/google/i.test(v.name)) s += 50;
+    return s;
+  };
+  voice = vs.map(v => [score(v), v]).filter(p => p[0] >= 0).sort((a, b) => b[0] - a[0]).map(p => p[1])[0] || null;
+  $('say').hidden = !voice;
+}
+if ('speechSynthesis' in window) { chooseVoice(); speechSynthesis.onvoiceschanged = chooseVoice; }
+function speak(text) {
+  if (!voice || !$('voiceOn').checked) return;
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.voice = voice; u.lang = voice.lang; u.rate = .9; speechSynthesis.speak(u); } catch (e) {}
+}
+$('say').addEventListener('click', () => { if (cur) { const v = $('voiceOn'); const was = v.checked; v.checked = true; speak(cur.hint); v.checked = was; } });
+
+/* ---------- game ---------- */
+let queue = [], qi = 0, ok = 0, cur = null, missed = [];
+function start() {
+  audio(); $('start').hidden = true; $('end').hidden = true;
+  buildBoard();
+  queue = shuffle(CFG.words.map((_, i) => i)).slice(0, N_ROUNDS);
+  qi = 0; ok = 0; missed = [];
+  $('ok').textContent = '0';
+  next();
+}
+function next() {
+  document.body.classList.remove('wait');
+  if (qi >= queue.length) return finish();
+  cur = CFG.words[queue[qi]]; cur.i = queue[qi];
+  $('qChip').textContent = (qi + 1) + ' / ' + N_ROUNDS;
+  $('hintLbl').textContent = CFG.hintWord + ' ' + (qi + 1);
+  $('hintTxt').textContent = cur.hint;
+  const c = $('hintCard'); c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop');
+  speak(cur.hint);
+}
+function pick(i, b) {
+  if (!cur || document.body.classList.contains('wait') || b.disabled) return;
+  document.body.classList.add('wait');
+  const right = tiles[cur.i];
+  if (i === cur.i) {
+    ok++; $('ok').textContent = ok;
+    b.classList.add('won'); b.disabled = true; chime();
+    qi++; setTimeout(next, 750);
+  } else {
+    buzz(); haptic();
+    b.classList.remove('wig'); void b.offsetWidth; b.classList.add('wig');
+    missed.push(cur);
+    setTimeout(() => { b.classList.remove('wig'); right.classList.add('show'); }, 450);
+    setTimeout(() => { right.classList.remove('show'); right.classList.add('gone'); right.disabled = true; qi++; next(); }, 2200);
+  }
+}
+function finish() {
+  cur = null; document.body.classList.add('wait');
+  $('hintLbl').textContent = ' '; $('hintTxt').textContent = CFG.doneLine;
+  const pct = ok / N_ROUNDS, st = pct >= .9 ? 3 : pct >= .7 ? 2 : pct >= .5 ? 1 : 0;
+  $('res').textContent = ok + ' / ' + N_ROUNDS;
+  $('stars').innerHTML = [0, 1, 2].map(k => k < st ? '★' : '<span class="off">★</span>').join('');
+  $('msg').textContent = CFG.msgs[st];
+  $('missWrap').innerHTML = missed.length ? '<p><b>Words to review:</b></p><ul class="miss">' +
+    missed.map(m => `<li><b>${m.word}</b> <i>(${m.en})</i><br>${m.hint}</li>`).join('') + '</ul>' : '<p><b>' + CFG.perfect + '</b></p>';
+  $('end').hidden = false;
+  if (st >= 2) chime();
+}
+$('go').addEventListener('click', start);
+$('again').addEventListener('click', start);
+buildBoard();
+
+/* ---------- snow ---------- */
+const cv = $('snow'), cx = cv.getContext('2d'); let flakes = [];
+function sz() { cv.width = innerWidth; cv.height = innerHeight; flakes = Array.from({ length: Math.round(innerWidth / 18) }, () => ({ x: Math.random() * cv.width, y: Math.random() * cv.height, r: rnd(.8, 2.6), v: rnd(.3, 1), s: rnd(0, 6) })); }
+sz(); addEventListener('resize', sz);
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function loop(t) {
+  cx.clearRect(0, 0, cv.width, cv.height); cx.fillStyle = 'rgba(255,255,255,.75)';
+  for (const f of flakes) { if (!still) { f.y += f.v; f.x += Math.sin(t / 1400 + f.s) * .3; if (f.y > cv.height + 4) { f.y = -4; f.x = Math.random() * cv.width; } } cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 7); cx.fill(); }
+  if (!still) requestAnimationFrame(loop);
+})(0);
+})();
+</script>
+</body>
+</html>
