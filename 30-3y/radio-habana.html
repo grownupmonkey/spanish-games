@@ -680,11 +680,11 @@ function dressBox(parent, matrix, w, h, d, o = {}) {
 /* ---------- 6 · water: refraction of what lies below, depth absorption, sky reflection, glints and caustics ---------- */
 const CAUSTIC = `float sgCaustic(vec2 p, float t){ mat2 m = mat2(-.6667, -.3333, .6667, -.6667) * 1.6; float a = 1.; vec3 k = vec3(p, t * .5); for (int i = 0; i < 3; i++) { k.xy = m * k.xy + vec2(.31, -.17) * t * .3; k.z *= 1.17; vec2 f = fract(k.xy + .18 * sin(k.yx * 3.1 + k.z)) - .5; a = min(a, length(f)); } return pow(a * 1.75, 7.) * 9.; }`;
 const WAVE = `vec3 sgWave(vec2 p, float t, float s){ vec2 g = vec2(0.); float a = 1., f = 1.; vec2 d = vec2(.8, .6); for (int i = 0; i < 6; i++) { float ph = dot(p, d) * f + t * (1. + f * .35); g += d * cos(ph + sin(ph * .5)) * a; a *= .72; f *= 1.63; d = mat2(.31, .95, -.95, .31) * d; } return normalize(vec3(-g.x * s, 1., -g.y * s)); }`;
-function waterMaterial({ deep = '#0D3F63', shallow = '#4FB7B8', wave = .06, scale = .7, clarity = .5, foam = 0, refl = 1 }) {
+function waterMaterial({ deep = '#0D3F63', shallow = '#4FB7B8', wave = .06, scale = .7, clarity = .5, foam = 0, refl = 1, crest = 0 }) {
   return new T.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false,
-    uniforms: { tC: { value: null }, tD: { value: null }, uRes: { value: new T.Vector2() }, uInvP: { value: new T.Matrix4() }, uCamW: { value: new T.Matrix4() }, uT: time, uDeep: { value: new T.Color(deep).convertSRGBToLinear() }, uShal: { value: new T.Color(shallow).convertSRGBToLinear() }, uSky0: { value: new T.Color() }, uSky1: { value: new T.Color() }, uSunD: { value: new V3(0, 1, 0) }, uSunC: { value: new T.Color() }, uWave: { value: wave }, uScale: { value: scale }, uClar: { value: clarity }, uFoam: { value: foam }, uFogC: { value: new T.Color() }, uFog: { value: new T.Vector2(1e5, 2e5) }, uNaive: { value: 0 }, uRefl: { value: refl } },
+    uniforms: { tC: { value: null }, tD: { value: null }, uRes: { value: new T.Vector2() }, uInvP: { value: new T.Matrix4() }, uCamW: { value: new T.Matrix4() }, uT: time, uDeep: { value: new T.Color(deep).convertSRGBToLinear() }, uShal: { value: new T.Color(shallow).convertSRGBToLinear() }, uSky0: { value: new T.Color() }, uSky1: { value: new T.Color() }, uSunD: { value: new V3(0, 1, 0) }, uSunC: { value: new T.Color() }, uWave: { value: wave }, uScale: { value: scale }, uClar: { value: clarity }, uFoam: { value: foam }, uFogC: { value: new T.Color() }, uFog: { value: new T.Vector2(1e5, 2e5) }, uNaive: { value: 0 }, uRefl: { value: refl }, uCrest: { value: crest } },
     vertexShader: 'varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position, 1.); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
-    fragmentShader: `varying vec3 vW; uniform sampler2D tC, tD; uniform vec2 uRes, uFog; uniform mat4 uInvP, uCamW; uniform float uT, uWave, uScale, uClar, uFoam, uNaive, uRefl; uniform vec3 uDeep, uShal, uSky0, uSky1, uSunD, uSunC, uFogC;
+    fragmentShader: `varying vec3 vW; uniform sampler2D tC, tD; uniform vec2 uRes, uFog; uniform mat4 uInvP, uCamW; uniform float uT, uWave, uScale, uClar, uFoam, uNaive, uRefl, uCrest; uniform vec3 uDeep, uShal, uSky0, uSky1, uSunD, uSunC, uFogC;
       ${CAUSTIC}${WAVE}
       vec3 at(vec2 uv){ float z = texture2D(tD, uv).x; vec4 p = uInvP * vec4(vec3(uv, z) * 2. - 1., 1.); return (uCamW * vec4(p.xyz / p.w, 1.)).xyz; }
       void main(){ vec2 uv = gl_FragCoord.xy / uRes; vec3 V = normalize(cameraPosition - vW); float dist = length(cameraPosition - vW);
@@ -697,6 +697,7 @@ function waterMaterial({ deep = '#0D3F63', shallow = '#4FB7B8', wave = .06, scal
         float ab = 1. - exp(-depth * uClar); vec3 body = mix(bed * mix(vec3(1.), uShal * 1.6, min(1., depth * uClar)), mix(uShal * .5, uDeep, ab), ab);
         float fr = .02 + .98 * pow(1. - max(dot(n, V), 0.), 5.); vec3 r = reflect(-V, n); vec3 sky = mix(uSky1, uSky0, smoothstep(0., .55, abs(r.y))) * uRefl;
         vec3 c = mix(body, sky, clamp(fr, 0., .85)); vec3 h = normalize(uSunD + V); c += uSunC * (pow(max(dot(n, h), 0.), 420.) * 9. + pow(max(dot(r, uSunD), 0.), 24.) * .35);
+        c += uCrest * uShal * (smoothstep(.02, .2, n.z + n.x * .4) - .25) * smoothstep(320., 30., dist);
         c += uFoam * smoothstep(.35, .0, depth) * .5; c = mix(c, uFogC, smoothstep(uFog.x, uFog.y, dist)); if (uNaive > .5) c = pow(c, vec3(1. / 2.2)); gl_FragColor = vec4(c, 1.); }` });
 }
 
@@ -1874,7 +1875,7 @@ defineScene('malecon', {
     const land = mesh(new THREE.PlaneGeometry(400, 210), M(0xffffff, { map: pavingTex([120, 116, 124], 30) }), 0, 0, 98, g); land.rotation.x = -Math.PI / 2; land.castShadow = false;
     const walk = mesh(new THREE.PlaneGeometry(400, 6), M(0xCFC4B2), 0, .02, -4, g); walk.rotation.x = -Math.PI / 2; walk.castShadow = false;
     mesh(new THREE.BoxGeometry(400, 1.1, 1), M(0xE3D9C9), 0, .55, -7.5, g);
-    const sea = mesh(new THREE.PlaneGeometry(900, 500), M(0xffffff, { map: seaTex(), roughness: .2, metalness: .15 }), 0, -1, -258, g); sea.rotation.x = -Math.PI / 2; sea.castShadow = false; GFX.addWater(sea, { deep: '#071C38', shallow: '#1F6A80', wave: .14, scale: .32, clarity: .25, foam: .3, refl: .4, half: [450, 250], reach: 4 });
+    const sea = mesh(new THREE.PlaneGeometry(900, 500), M(0xffffff, { map: seaTex(), roughness: .2, metalness: .15 }), 0, -1, -258, g); sea.rotation.x = -Math.PI / 2; sea.castShadow = false; GFX.addWater(sea, { deep: '#0B3F78', shallow: '#3E9CC4', wave: .2, scale: .32, clarity: .25, foam: .3, refl: .12, crest: .2, half: [450, 250], reach: 4 });
     const M2 = morro(g, -150, -90, 1.1);
     const cab = new THREE.Group(); cab.position.set(-110, 0, -120); g.add(cab);
     mesh(new THREE.BoxGeometry(40, 5, 8), M(0xBFA47E), 0, 2.5, 0, cab); for (let i = -9; i <= 9; i++) mesh(new THREE.BoxGeometry(1.2, 1, 8.2), M(0xBFA47E), i * 2.1, 5.5, 0, cab);
@@ -1885,7 +1886,7 @@ defineScene('malecon', {
       for (let k = -2; k <= 2; k++) mesh(new THREE.CylinderGeometry(.3, .35, 4, 10), M(0xF2EADC), x + k * 2.6, 2, 18.6, g);
       mesh(new THREE.BoxGeometry(13, .5, 2.4), M(0xF2EADC), x, 4.2, 19.2, g);
     }
-    for (let i = 0; i < 14; i++) { const l = new THREE.Group(); l.position.set(-90 + i * 14, 0, -6.8); g.add(l); mesh(new THREE.CylinderGeometry(.1, .12, 5, 8), M(0x2B2B33), 0, 2.5, 0, l); GFX.addLamp(mesh(new THREE.SphereGeometry(.32, 10, 8), new THREE.MeshBasicMaterial({ color: 0xFFE7A8 }), 0, 5.1, 0, l), '#FFC27A', .035); }
+    for (let i = 0; i < 14; i++) { const l = new THREE.Group(); l.position.set(-90 + i * 14, 0, -6.8); g.add(l); mesh(new THREE.CylinderGeometry(.1, .12, 5, 8), M(0x2B2B33), 0, 2.5, 0, l); GFX.addLamp(mesh(new THREE.SphereGeometry(.32, 10, 8), new THREE.MeshBasicMaterial({ color: 0xFFE7A8 }), 0, 5.1, 0, l), '#FFC27A', .012); }
     [[22, 10, 0], [30, 11, 0], [38, 10, 0], [-30, 12, .1], [46, 11.5, 0]].forEach(([x, z, r], i) => car(g, CAR_COLS[(i + 2) % CAR_COLS.length], x, 0, z, r));
     for (let i = 0; i < 5; i++) palm(g, -70 + i * 35, -5.5);
     // the stage

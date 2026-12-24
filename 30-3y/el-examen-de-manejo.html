@@ -915,11 +915,11 @@ function dressBox(parent, matrix, w, h, d, o = {}) {
 /* ---------- 6 · water: refraction of what lies below, depth absorption, sky reflection, glints and caustics ---------- */
 const CAUSTIC = `float sgCaustic(vec2 p, float t){ mat2 m = mat2(-.6667, -.3333, .6667, -.6667) * 1.6; float a = 1.; vec3 k = vec3(p, t * .5); for (int i = 0; i < 3; i++) { k.xy = m * k.xy + vec2(.31, -.17) * t * .3; k.z *= 1.17; vec2 f = fract(k.xy + .18 * sin(k.yx * 3.1 + k.z)) - .5; a = min(a, length(f)); } return pow(a * 1.75, 7.) * 9.; }`;
 const WAVE = `vec3 sgWave(vec2 p, float t, float s){ vec2 g = vec2(0.); float a = 1., f = 1.; vec2 d = vec2(.8, .6); for (int i = 0; i < 6; i++) { float ph = dot(p, d) * f + t * (1. + f * .35); g += d * cos(ph + sin(ph * .5)) * a; a *= .72; f *= 1.63; d = mat2(.31, .95, -.95, .31) * d; } return normalize(vec3(-g.x * s, 1., -g.y * s)); }`;
-function waterMaterial({ deep = '#0D3F63', shallow = '#4FB7B8', wave = .06, scale = .7, clarity = .5, foam = 0, refl = 1 }) {
+function waterMaterial({ deep = '#0D3F63', shallow = '#4FB7B8', wave = .06, scale = .7, clarity = .5, foam = 0, refl = 1, crest = 0 }) {
   return new T.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false,
-    uniforms: { tC: { value: null }, tD: { value: null }, uRes: { value: new T.Vector2() }, uInvP: { value: new T.Matrix4() }, uCamW: { value: new T.Matrix4() }, uT: time, uDeep: { value: new T.Color(deep).convertSRGBToLinear() }, uShal: { value: new T.Color(shallow).convertSRGBToLinear() }, uSky0: { value: new T.Color() }, uSky1: { value: new T.Color() }, uSunD: { value: new V3(0, 1, 0) }, uSunC: { value: new T.Color() }, uWave: { value: wave }, uScale: { value: scale }, uClar: { value: clarity }, uFoam: { value: foam }, uFogC: { value: new T.Color() }, uFog: { value: new T.Vector2(1e5, 2e5) }, uNaive: { value: 0 }, uRefl: { value: refl } },
+    uniforms: { tC: { value: null }, tD: { value: null }, uRes: { value: new T.Vector2() }, uInvP: { value: new T.Matrix4() }, uCamW: { value: new T.Matrix4() }, uT: time, uDeep: { value: new T.Color(deep).convertSRGBToLinear() }, uShal: { value: new T.Color(shallow).convertSRGBToLinear() }, uSky0: { value: new T.Color() }, uSky1: { value: new T.Color() }, uSunD: { value: new V3(0, 1, 0) }, uSunC: { value: new T.Color() }, uWave: { value: wave }, uScale: { value: scale }, uClar: { value: clarity }, uFoam: { value: foam }, uFogC: { value: new T.Color() }, uFog: { value: new T.Vector2(1e5, 2e5) }, uNaive: { value: 0 }, uRefl: { value: refl }, uCrest: { value: crest } },
     vertexShader: 'varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position, 1.); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
-    fragmentShader: `varying vec3 vW; uniform sampler2D tC, tD; uniform vec2 uRes, uFog; uniform mat4 uInvP, uCamW; uniform float uT, uWave, uScale, uClar, uFoam, uNaive, uRefl; uniform vec3 uDeep, uShal, uSky0, uSky1, uSunD, uSunC, uFogC;
+    fragmentShader: `varying vec3 vW; uniform sampler2D tC, tD; uniform vec2 uRes, uFog; uniform mat4 uInvP, uCamW; uniform float uT, uWave, uScale, uClar, uFoam, uNaive, uRefl, uCrest; uniform vec3 uDeep, uShal, uSky0, uSky1, uSunD, uSunC, uFogC;
       ${CAUSTIC}${WAVE}
       vec3 at(vec2 uv){ float z = texture2D(tD, uv).x; vec4 p = uInvP * vec4(vec3(uv, z) * 2. - 1., 1.); return (uCamW * vec4(p.xyz / p.w, 1.)).xyz; }
       void main(){ vec2 uv = gl_FragCoord.xy / uRes; vec3 V = normalize(cameraPosition - vW); float dist = length(cameraPosition - vW);
@@ -932,6 +932,7 @@ function waterMaterial({ deep = '#0D3F63', shallow = '#4FB7B8', wave = .06, scal
         float ab = 1. - exp(-depth * uClar); vec3 body = mix(bed * mix(vec3(1.), uShal * 1.6, min(1., depth * uClar)), mix(uShal * .5, uDeep, ab), ab);
         float fr = .02 + .98 * pow(1. - max(dot(n, V), 0.), 5.); vec3 r = reflect(-V, n); vec3 sky = mix(uSky1, uSky0, smoothstep(0., .55, abs(r.y))) * uRefl;
         vec3 c = mix(body, sky, clamp(fr, 0., .85)); vec3 h = normalize(uSunD + V); c += uSunC * (pow(max(dot(n, h), 0.), 420.) * 9. + pow(max(dot(r, uSunD), 0.), 24.) * .35);
+        c += uCrest * uShal * (smoothstep(.02, .2, n.z + n.x * .4) - .25) * smoothstep(320., 30., dist);
         c += uFoam * smoothstep(.35, .0, depth) * .5; c = mix(c, uFogC, smoothstep(uFog.x, uFog.y, dist)); if (uNaive > .5) c = pow(c, vec3(1. / 2.2)); gl_FragColor = vec4(c, 1.); }` });
 }
 
