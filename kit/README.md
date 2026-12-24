@@ -1,5 +1,7 @@
 # Spanish games: starter kit and design guide
 
+**Graphics:** lighting, water, trees and façades come from `kit/gfx/` (see `kit/gfx/README.md`). After building any page, run `python3 kit/gfx/gfx_inject.py <page>`.
+
 This kit lets a new chat in this project keep building games that match the set. Start here.
 
 ## The games so far

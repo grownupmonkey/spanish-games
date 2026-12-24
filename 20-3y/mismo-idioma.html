@@ -552,16 +552,18 @@ function place(force) {   // keep the layer exactly over the scene
   const p = cur.parentElement, b = cur.getBoundingClientRect(), q = p.getBoundingClientRect(), k = [b.left - q.left - p.clientLeft + p.scrollLeft, b.top - q.top - p.clientTop + p.scrollTop, b.width, b.height].map(v => Math.round(v * 10) / 10), s = k.join();
   if (s === G.at && !force) return b; if (s !== G.at) { if (G.at) dirty = true; G.at = s; }
   ['left', 'top', 'width', 'height'].forEach((n, i) => cv.style[n] = k[i] + 'px'); cv.style.borderRadius = getComputedStyle(cur).borderRadius;
-  const d = mark.water ? Math.min(1.25, devicePixelRatio || 1) * (level > 1 ? 1 : .6) : .5; cv.width = Math.max(2, Math.round(Math.min(1400, b.width * d))); cv.height = Math.max(2, Math.round(cv.width * b.height / b.width)); G.need = true; return b;
+  const d = mark.water ? Math.min(1.25, devicePixelRatio || 1) * (level > 1 ? 1 : .6) : .5; cv.width = Math.max(2, Math.round(Math.min(1100, b.width * d))); cv.height = Math.max(2, Math.round(cv.width * b.height / b.width)); G.need = true; return b;
 }
 function find() {
   if (dead) return; let best = null, area = 2e4;
   document.querySelectorAll(PICK).forEach(s => { if (s.closest('[data-gfx-skip]')) return; const b = s.getBoundingClientRect(), a = b.width * b.height; if (b.width > 280 && b.height > 90 && a > area && getComputedStyle(s).visibility !== 'hidden') { area = a; best = s; } });
   if (best === cur && (!best || cv.parentElement === best.parentElement)) return;
-  if (best !== cur) { cur = best; if (cv) cv.style.visibility = 'hidden'; if (ob) ob.disconnect(); if (cur) { ob = ob || new MutationObserver(() => { dirty = true; }); ob.observe(cur, { childList: true, subtree: true, attributes: true, characterData: true }); } nextShot = performance.now() + 60; G.at = ''; }
+  if (best !== cur) { const swap = cv && best && G.host === best.parentElement && (!mark.water || best.querySelector('[data-gfx=water]')); cur = best; if (cv && !swap) cv.style.visibility = 'hidden';   // a redrawn scene keeps its light until the new picture is ready
+    if (ob) ob.disconnect(); if (cur) { ob = ob || new MutationObserver(() => { dirty = true; }); ob.observe(cur, { childList: true, subtree: true, attributes: true, characterData: true }); } nextShot = performance.now() + (swap ? 0 : 60); if (!swap) G.at = ''; }
   if (!cur) { cv && cv.remove(); return; }
   if (!cv) { setup(); if (dead) return; cv.style.visibility = 'hidden'; }
   const p = cur.parentElement; if (getComputedStyle(p).position === 'static') p.style.position = 'relative'; cur.after(cv); dirty = true;
+  if (G.host !== p) { G.host = p; if (G.po) G.po.disconnect(); (G.po = new MutationObserver(() => { if (!cv.isConnected || !cur || !cur.isConnected) { find(); G.need = true; } })).observe(p, { childList: true }); }
 }
 function tick(now) {
   if (dead) return; requestAnimationFrame(tick); const dt = now - last; last = now; if (document.hidden) return;
@@ -569,7 +571,7 @@ function tick(now) {
   if (!cur || !cur.isConnected) return; if (dirty && !busy && now > nextShot) shoot();
   if (!G.shots) return; const live = !still();
   G.t1 = G.t1 || now; if (live && dt < 400 && mode !== 'high' && now - G.t1 > 5000) { slow = slow * .97 + dt * .03; if (slow > 34 && now > (G.hold || 0)) { level--; slow = 16; G.hold = now + 4000; G.at = ''; if (!level) document.documentElement.classList.remove('sgfx-on'); } }
-  G.odd = !G.odd; if (live ? G.odd && dt < 24 : !G.need && fade >= 1) return;   // 30 pictures a second is plenty for slow light
+  G.beat = (G.beat || 0) + 1; if (live ? G.beat % (slow > 21 ? 3 : 2) : !G.need && fade >= 1) return;   // 30 pictures a second is plenty for slow light
   const b = place(); if (b.bottom < 0 || b.top > innerHeight) return; if (live) t0 = now / 1000; fade = live ? Math.min(1, fade + .08) : 1; G.need = false; draw(P2, cv.width, cv.height, b);
 }
 if (!dead) { const go = () => { addEventListener('resize', () => dirty = true); requestAnimationFrame(tick); }; document.readyState === 'loading' ? addEventListener('DOMContentLoaded', go) : go(); }

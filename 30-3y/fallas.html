@@ -1006,7 +1006,7 @@ scene.add(sun, sun.target);
 const rim = new THREE.DirectionalLight(0xC9DAFF, .45); rim.position.set(40, 30, -40); scene.add(rim);
 const GFX = SGFX3.create({ renderer, scene, camera, sun, cfg: { env: .4 } });
 const GRADE = { // how each time of day is lit: air (volumetric light), bloom, exposure and grade
-  day: { vol: .16, volMax: 150, exposure: .92, bloom: .35, threshold: 1.1, ao: 1.1, aoRadius: 2.2, vignette: .3, tintS: '#E9F0FF', tintH: '#FFF8EA' },
+  day: { vol: .04, volMax: 150, exposure: .86, bloom: .35, threshold: 1.1, ao: 1.1, aoRadius: 2.2, vignette: .3, tintS: '#E9F0FF', tintH: '#FFF8EA' },
   golden: { vol: .45, volMax: 140, exposure: .95, bloom: .55, threshold: .95, ao: 1.2, aoRadius: 2, vignette: .4, tintS: '#EDE6FF', tintH: '#FFF1DC' },
   dusk: { vol: .5, volMax: 120, exposure: 1.05, bloom: .7, threshold: .8, ao: 1.2, aoRadius: 1.4, vignette: .45, tintS: '#E6E4FF', tintH: '#FFF0E0' },
   night: { vol: .6, volMax: 130, exposure: 1.15, bloom: .8, threshold: .7, ao: 1, aoRadius: 2, vignette: .5, tintS: '#E2E6FF', tintH: '#FFF2E2' },
