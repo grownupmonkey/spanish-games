@@ -12,13 +12,13 @@ function sceneSVG() {
   const W = 1600, H = 900; SEED = 41;
   let s = `<defs>${lg('bsky', [[0, '#5E8FD0'], [.55, '#F7B98B'], [1, '#FFE2B0']])}${lg('bsea', [[0, '#3E86C2'], [1, '#2D6FA6']])}${lg('bwall', [[0, '#E9C9A0'], [1, '#D9B286']])}</defs>`;
   s += `<rect width="${W}" height="${H}" fill="url(#bsky)"/>`;
-  s += `<circle cx="1180" cy="330" r="70" fill="#FFF1C6" opacity=".9"/><circle cx="1180" cy="330" r="120" fill="#FFF1C6" opacity=".18"/>`;
+  s += `<circle data-gfx="sun" cx="1180" cy="330" r="70" fill="#FFF1C6" opacity=".9"/><circle cx="1180" cy="330" r="120" fill="#FFF1C6" opacity=".18"/>`;
   // Montjuïc hill and Collserola ridge
   s += `<path d="M0 470 Q 160 390 320 430 T 640 450 L 640 560 L 0 560Z" fill="#8FA7A0" opacity=".75"/><path d="M0 500 Q 120 455 250 470 Q 330 440 420 485 L 420 560 L0 560Z" fill="#7C9A8E"/>`;
   // sea and beach on the right
-  s += `<rect x="900" y="470" width="700" height="80" fill="url(#bsea)"/><path d="M900 470 h700" stroke="#FFE7C2" stroke-width="3" opacity=".7"/>`;
+  s += `<rect data-gfx="water" x="900" y="470" width="700" height="80" fill="url(#bsea)"/><path d="M900 470 h700" stroke="#FFE7C2" stroke-width="3" opacity=".7"/>`;
   s += `<path d="M960 548 Q 1200 528 1600 540 L1600 575 L 940 575Z" fill="#F3D8A5"/>`;
-  for (let i = 0; i < 9; i++) s += `<path d="M${1000 + i * 66} ${505 + (i % 3) * 9} q 10 -6 20 0" stroke="#fff" stroke-width="3" fill="none" opacity=".5"/>`;
+  for (let i = 0; i < 9; i++) s += `<path data-gfx="ripple" d="M${1000 + i * 66} ${505 + (i % 3) * 9} q 10 -6 20 0" stroke="#fff" stroke-width="3" fill="none" opacity=".5"/>`;
   // city blocks (Eixample): rows of buildings with small windows
   const cols = ['#E7C9A6', '#DDB894', '#EBD3B6', '#D7AE88', '#E4BE9C', '#CFA27E'];
   for (let row = 0; row < 2; row++) for (let x = -20; x < W; x += 52 + srnd() * 40) {

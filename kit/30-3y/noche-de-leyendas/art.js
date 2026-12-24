@@ -30,8 +30,8 @@ function skyLayer(t, rng) {
     for (let i = 0; i < 70; i++) s += `<circle class="twinkle" style="animation-delay:${(rng() * 4).toFixed(2)}s" cx="${(rng() * 1200).toFixed(0)}" cy="${(rng() * 300).toFixed(0)}" r="${(rng() * 1.4 + .4).toFixed(1)}" fill="#FFF6E0"/>`;
     s += '</g>';
   }
-  if (P.sun < 560) s += `<circle cx="300" cy="${P.sun}" r="170" fill="url(#${sg})"/>`;
-  if (t >= 3) s += `<g class="moon"><circle cx="1010" cy="96" r="30" fill="#FFF3D6" opacity=".95"/><circle cx="1022" cy="88" r="27" fill="${P.top}" opacity=".85"/><circle cx="1010" cy="96" r="60" fill="#FFF3D6" opacity=".07"/></g>`;
+  if (P.sun < 560) s += `<circle data-gfx="sun" cx="300" cy="${P.sun}" r="170" fill="url(#${sg})"/>`;
+  if (t >= 3) s += `<g class="moon"><circle data-gfx="sun" cx="1010" cy="96" r="30" fill="#FFF3D6" opacity=".95"/><circle cx="1022" cy="88" r="27" fill="${P.top}" opacity=".85"/><circle cx="1010" cy="96" r="60" fill="#FFF3D6" opacity=".07"/></g>`;
   s += `<g class="clouds" opacity="${.5 - t * .08}"><ellipse cx="200" cy="140" rx="160" ry="14" fill="${shade(P.hor, .2)}"/><ellipse cx="880" cy="210" rx="210" ry="12" fill="${shade(P.mid, .25)}"/></g>`;
   return s;
 }

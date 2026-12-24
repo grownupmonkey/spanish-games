@@ -73,7 +73,7 @@ function sceneCasa(pl){
  <!-- rocking chair -->
  ${shadow(620,432,50,5,.25,'blurS')}<path d="M590,430 Q620,440 650,430" stroke="url(#ctWood)" stroke-width="5" fill="none"/><path d="M596,428 L600,360 M644,428 L640,360 M600,394 H640 M600,360 H640" stroke="#5E3A1E" stroke-width="5"/>${Array.from({length:5},(_,i)=>`<path d="M${604+i*8},362 V392" stroke="#C9A86A" stroke-width="2"/>`).join('')}
  <!-- floor -->
- <rect y="430" width="960" height="110" fill="url(#ctTiles)"/><rect y="430" width="960" height="110" fill="#000" opacity=".06"/>
+ <rect data-gfx="gloss" y="430" width="960" height="110" fill="url(#ctTiles)"/><rect y="430" width="960" height="110" fill="#000" opacity=".06"/>
  ${npcFig('yolanda',{x:500,y:478,sc:1.02})}
  ${npcFig('vale',{x:760,y:490,sc:1})}
  ${ME(pl,{x:280,y:512,sc:1.1})}`;
@@ -158,7 +158,7 @@ function sceneCena(pl){
  ${bougainvillea(20,130,14,7)}
  <rect x="80" y="220" width="120" height="210" rx="4" fill="#173A32"/>
  <path d="M0,118 Q480,170 960,118" stroke="#1A1D26" stroke-width="1.2" fill="none"/>${bulbs}
- <rect y="430" width="960" height="110" fill="url(#ctTiles)"/><rect y="430" width="960" height="110" fill="#0E1630" opacity=".45"/>
+ <rect data-gfx="gloss" y="430" width="960" height="110" fill="url(#ctTiles)"/><rect y="430" width="960" height="110" fill="#0E1630" opacity=".45"/>
  <circle cx="480" cy="380" r="300" fill="url(#glow)" opacity=".6"/>
  ${npcFig('wilson',{x:250,y:450,sc:.95})}${npcFig('carmen',{x:360,y:446,sc:.92})}${npcFig('yolanda',{x:600,y:450,sc:.95})}${npcFig('samuel',{x:700,y:456,sc:.8})}
  <!-- table: fried fish, coconut rice, patacones -->

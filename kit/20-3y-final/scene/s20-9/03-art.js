@@ -158,7 +158,7 @@ function sky(top, mid, low, sun = true) {
   _defs.push(`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset=".6" stop-color="${mid}"/><stop offset="1" stop-color="${low}"/></linearGradient>`);
   let s = `<rect width="760" height="420" fill="url(#${id})"/>`;
   s += [[60, 30], [140, 60], [250, 24], [420, 40], [530, 18], [690, 52], [610, 30], [330, 70]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.2" fill="#FFF1D6" opacity=".7"/>`).join('');
-  if (sun) { const rid = 'sun' + (++_gid); _defs.push(`<radialGradient id="${rid}"><stop offset="0" stop-color="#FFE3A3"/><stop offset=".4" stop-color="#FFC27A" stop-opacity=".6"/><stop offset="1" stop-color="#FFC27A" stop-opacity="0"/></radialGradient>`); s += `<circle cx="110" cy="210" r="120" fill="url(#${rid})"/>`; }
+  if (sun) { const rid = 'sun' + (++_gid); _defs.push(`<radialGradient id="${rid}"><stop offset="0" stop-color="#FFE3A3"/><stop offset=".4" stop-color="#FFC27A" stop-opacity=".6"/><stop offset="1" stop-color="#FFC27A" stop-opacity="0"/></radialGradient>`); s += `<circle data-gfx="sun" cx="110" cy="210" r="120" fill="url(#${rid})"/>`; }
   return s;
 }
 function ground(c1, c2, y = 300, tiles = true) {
@@ -178,6 +178,7 @@ function building(x, y, w, h, c, { win = 'arch', rows = 2, cols = 3, roof = null
       : `<rect x="${wx}" y="${wy}" width="${ww}" height="${wh}" rx="1.5" fill="${lit ? '#FFC77A' : '#2A2152'}" opacity="${lit ? 0.85 : 1}"/>`;
     s += `<rect x="${wx - 1}" y="${wy + wh}" width="${ww + 2}" height="2" fill="${trim}" opacity=".7"/>`;
   }
+  if (window.SGFX2) s = shadowE(x + w / 2, y + h, w * 0.55, 5, 0.25) + SGFX2.facade(x, y, w, h, { wall: c, trim, floors: Math.max(2, rows), bays: Math.max(2, Math.min(4, Math.round(w / 34))), seed: Math.round(x + y), arch: win === 'arch', shutters: win === 'arch' ? '#3E7A6A' : '', lit: .6 });
   if (roof) s += `<path d="M${x - 6} ${y} L${x + w / 2} ${y - roof} L${x + w + 6} ${y} Z" fill="${G('#A8553A')}"/>`;
   return s;
 }
@@ -190,7 +191,7 @@ function palm(x, y, h = 120, lean = 8) {
   });
   return s;
 }
-function tree(x, y, r = 34, c = '#2E6B4E') { return shadowE(x, y, r * 0.8, 5) + `<rect x="${x - 4}" y="${y - r * 1.2}" width="8" height="${r * 1.2}" fill="${G('#6A4A30')}"/><circle cx="${x}" cy="${y - r * 1.5}" r="${r}" fill="${RG(c)}"/>`; }
+function tree(x, y, r = 34, c = '#2E6B4E') { if (window.SGFX2) return SGFX2.tree(x, y, r * 2.7, { seed: 1 + Math.abs(Math.round(x + y)) % 5, color: c, lit: -1 }); return shadowE(x, y, r * 0.8, 5) + `<rect x="${x - 4}" y="${y - r * 1.2}" width="8" height="${r * 1.2}" fill="${G('#6A4A30')}"/><circle cx="${x}" cy="${y - r * 1.5}" r="${r}" fill="${RG(c)}"/>`; }
 function mountain(pts, c) { return `<path d="M${pts}" fill="${G(c, 'd', [0.12, -0.25])}"/>`; }
 const sparkle = (x, y) => `<path class="spark" d="M${x} ${y - 6} L${x + 1.6} ${y - 1.6} L${x + 6} ${y} L${x + 1.6} ${y + 1.6} L${x} ${y + 6} L${x - 1.6} ${y + 1.6} L${x - 6} ${y} L${x - 1.6} ${y - 1.6} Z"/>`;
 function gemG(id, title, cx, cy, r, inner) { return `<g class="gem" data-gem="${id}" tabindex="0" role="button" aria-label="${esc(title)}"><circle class="ring" cx="${cx}" cy="${cy}" r="${r}"/>${inner}${sparkle(cx + r * 0.7, cy - r * 0.7)}</g>`; }

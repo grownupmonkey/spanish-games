@@ -35,7 +35,7 @@ const SCENES = {
     for (let i = 0; i < 9; i++) b += `<rect x="${i * 95 - 10}" y="0" width="16" height="300" fill="${G('#5E4030')}"/>`;
     b += `<rect x="0" y="40" width="760" height="18" fill="${G('#6A4A34', 'v')}"/>`;
     // round window with Lethbridge at dusk: the viaduct
-    b += `<circle cx="560" cy="150" r="78" fill="#2E1E14"/><clipPath id="win"><circle cx="560" cy="150" r="68"/></clipPath><g clip-path="url(#win)"><rect x="480" y="70" width="160" height="160" fill="url(#bandSky)"/><rect x="480" y="190" width="160" height="40" fill="#3A2D55"/><path d="M480 168 H640" stroke="#2A2152" stroke-width="4"/>${Array.from({ length: 11 }, (_, i) => `<path d="M${484 + i * 15} 168 L${480 + i * 15} 212 M${484 + i * 15} 168 L${488 + i * 15} 212" stroke="#2A2152" stroke-width="1.6"/>`).join('')}</g>`;
+    b += `<circle data-gfx="window" cx="560" cy="150" r="78" fill="#2E1E14"/><clipPath id="win"><circle cx="560" cy="150" r="68"/></clipPath><g clip-path="url(#win)"><rect x="480" y="70" width="160" height="160" fill="url(#bandSky)"/><rect x="480" y="190" width="160" height="40" fill="#3A2D55"/><path d="M480 168 H640" stroke="#2A2152" stroke-width="4"/>${Array.from({ length: 11 }, (_, i) => `<path d="M${484 + i * 15} 168 L${480 + i * 15} 212 M${484 + i * 15} 168 L${488 + i * 15} 212" stroke="#2A2152" stroke-width="1.6"/>`).join('')}</g>`;
     b += `<circle cx="560" cy="150" r="68" fill="none" stroke="${G('#8A6A4A')}" stroke-width="8"/><path d="M560 82 V218 M492 150 H628" stroke="#6A4A34" stroke-width="5"/>`;
     b += `<rect x="0" y="300" width="760" height="120" fill="${G('#6E4A30', 'v', [0.1, -0.3])}"/>` + Array.from({ length: 8 }, (_, i) => `<path d="M0 ${305 + i * 15} H760" stroke="#4A3020" stroke-width="1.5" opacity=".6"/>`).join('');
     // boxes and a lamp
@@ -112,7 +112,7 @@ const SCENES = {
 
   sanjuan() {
     let b = sky('#22285E', '#5A5A9A', '#F09A80');
-    b += `<rect x="0" y="230" width="760" height="70" fill="${G('#2E8AB0', 'v')}"/><path d="M0 246 H760 M0 264 H760" stroke="#9FE4EC" stroke-width="1.2" opacity=".35"/>`;
+    b += `<rect data-gfx="water" x="0" y="230" width="760" height="70" fill="${G('#2E8AB0', 'v')}"/><path data-gfx="ripple" d="M0 246 H760 M0 264 H760" stroke="#9FE4EC" stroke-width="1.2" opacity=".35"/>`;
     // El Morro walls
     b += shadowE(560, 290, 220, 8) + `<path d="M330 300 L360 236 H760 V300 Z" fill="${G('#C49A62')}"/><path d="M360 236 H760" stroke="#E8C88A" stroke-width="3"/>` + Array.from({ length: 10 }, (_, i) => `<rect x="${370 + i * 40}" y="226" width="22" height="12" fill="${G('#B88A52')}"/>`).join('');
     // kites (chiringas)
@@ -223,7 +223,7 @@ const SCENES = {
 
   puertoviejo() {
     let b = sky('#20306A', '#6A5AA0', '#FFB08A');
-    b += `<rect x="0" y="232" width="760" height="78" fill="${G('#2FA0B0', 'v')}"/><path d="M0 250 H760 M0 272 H760 M0 292 H760" stroke="#BFF4F0" stroke-width="1.2" opacity=".3"/>`;
+    b += `<rect data-gfx="water" x="0" y="232" width="760" height="78" fill="${G('#2FA0B0', 'v')}"/><path data-gfx="ripple" d="M0 250 H760 M0 272 H760 M0 292 H760" stroke="#BFF4F0" stroke-width="1.2" opacity=".3"/>`;
     b += `<path d="M420 244 Q440 230 462 242 Z" fill="#2E5A4A"/><path d="M432 236 q4 -10 10 -12" stroke="#2E5A4A" stroke-width="2" fill="none"/>`;
     // wooden Caribbean house on stilts
     b += shadowE(110, 304, 100, 6) + [40, 90, 140, 180].map(x => `<rect x="${x}" y="250" width="6" height="56" fill="#5A3A22"/>`).join('') + `<rect x="30" y="170" width="160" height="84" fill="${G('#5FC8B8')}"/>` + Array.from({ length: 10 }, (_, i) => `<path d="M30 ${176 + i * 8} H190" stroke="#3E9A8A" stroke-width="1"/>`).join('') + `<path d="M20 172 L110 120 L200 172 Z" fill="${G('#E8505B')}"/><rect x="60" y="196" width="26" height="30" fill="#FFC77A" opacity=".85"/><rect x="128" y="196" width="26" height="30" fill="#2A2152"/>`;
@@ -241,12 +241,12 @@ const SCENES = {
 
   habana() {
     let b = sky('#22285E', '#7A4A86', '#F4A078');
-    b += `<rect x="300" y="236" width="460" height="64" fill="${G('#2E7AB0', 'v')}"/><path d="M300 254 H760 M300 276 H760" stroke="#9FE4EC" stroke-width="1.2" opacity=".35"/>`;
+    b += `<rect data-gfx="water" x="300" y="236" width="460" height="64" fill="${G('#2E7AB0', 'v')}"/><path data-gfx="ripple" d="M300 254 H760 M300 276 H760" stroke="#9FE4EC" stroke-width="1.2" opacity=".35"/>`;
     // El Morro + lighthouse across the bay
     b += `<path d="M560 240 L590 210 H700 L730 240 Z" fill="${G('#B89A72')}"/><rect x="640" y="150" width="18" height="62" fill="${G('#E8DCC8')}"/><rect x="636" y="140" width="26" height="12" fill="#5A4A44"/><circle cx="649" cy="136" r="22" fill="#FFE7A8" opacity=".3" filter="url(#soft)"/>`;
     // colonial buildings with balconies
     [[0, 160, 110, '#F4A6B8'], [110, 176, 100, '#7FD6C8'], [210, 166, 100, '#FBD98C']].forEach(([x, y, w, c]) => {
-      b += building(x, y, w, 300 - y, c, { rows: 3, cols: 2, trim: '#F4F1EA' }) + `<rect x="${x + 8}" y="${y + 70}" width="${w - 16}" height="4" fill="#2B2D42"/>` + Array.from({ length: Math.floor((w - 16) / 7) }, (_, i) => `<rect x="${x + 10 + i * 7}" y="${y + 74}" width="1.6" height="12" fill="#2B2D42"/>`).join('');
+      b += building(x, y, w, 300 - y, c, { rows: 3, cols: 2, trim: '#F4F1EA' }) + (window.SGFX2 ? '' : `<rect x="${x + 8}" y="${y + 70}" width="${w - 16}" height="4" fill="#2B2D42"/>` + Array.from({ length: Math.floor((w - 16) / 7) }, (_, i) => `<rect x="${x + 10 + i * 7}" y="${y + 74}" width="1.6" height="12" fill="#2B2D42"/>`).join(''));
     });
     // the Malecón wall
     b += `<rect x="300" y="290" width="460" height="16" fill="${G('#C9C3B8', 'v')}"/>`;

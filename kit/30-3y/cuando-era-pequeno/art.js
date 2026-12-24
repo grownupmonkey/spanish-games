@@ -30,8 +30,8 @@ function skyLayer(t, rng) {
     for (let i = 0; i < 70; i++) s += `<circle class="twinkle" style="animation-delay:${(rng() * 4).toFixed(2)}s" cx="${(rng() * 1200).toFixed(0)}" cy="${(rng() * 300).toFixed(0)}" r="${(rng() * 1.4 + .4).toFixed(1)}" fill="#FFF6E0"/>`;
     s += '</g>';
   }
-  if (P.sun < 560) s += `<circle cx="300" cy="${P.sun}" r="170" fill="url(#${sg})"/>`;
-  if (t >= 3) s += `<g class="moon"><circle cx="1010" cy="96" r="30" fill="#FFF3D6" opacity=".95"/><circle cx="1022" cy="88" r="27" fill="${P.top}" opacity=".85"/><circle cx="1010" cy="96" r="60" fill="#FFF3D6" opacity=".07"/></g>`;
+  if (P.sun < 560) s += `<circle data-gfx="sun" cx="300" cy="${P.sun}" r="170" fill="url(#${sg})"/>`;
+  if (t >= 3) s += `<g class="moon"><circle data-gfx="sun" cx="1010" cy="96" r="30" fill="#FFF3D6" opacity=".95"/><circle cx="1022" cy="88" r="27" fill="${P.top}" opacity=".85"/><circle cx="1010" cy="96" r="60" fill="#FFF3D6" opacity=".07"/></g>`;
   s += `<g class="clouds" opacity="${.5 - t * .08}"><ellipse cx="200" cy="140" rx="160" ry="14" fill="${shade(P.hor, .2)}"/><ellipse cx="880" cy="210" rx="210" ry="12" fill="${shade(P.mid, .25)}"/></g>`;
   return s;
 }
@@ -55,8 +55,8 @@ function salvoFacade(cx, base, k, t, tall = 1) {
 function cityLayer(t) {
   const P = SKY[t], g = uid('cg');
   let s = `<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(P.hor, -.05)}"/><stop offset="1" stop-color="${shade(P.mid, -.35)}"/></linearGradient></defs>`;
-  s += `<rect x="-10" y="452" width="1220" height="90" fill="url(#${g})"/>`;
-  for (let i = 0; i < 9; i++) s += `<path class="water" d="M${120 + i * 125} ${470 + (i % 3) * 16} h${60 + (i % 4) * 14}" stroke="${shade(P.hor, .25)}" stroke-width="3" opacity=".4"/>`;
+  s += `<rect data-gfx="water" x="-10" y="452" width="1220" height="90" fill="url(#${g})"/>`;
+  for (let i = 0; i < 9; i++) s += `<path data-gfx="ripple" class="water" d="M${120 + i * 125} ${470 + (i % 3) * 16} h${60 + (i % 4) * 14}" stroke="${shade(P.hor, .25)}" stroke-width="3" opacity=".4"/>`;
   // El Cerro across the bay (left) with its small fortress
   s += `<path d="M-20 470 Q40 420 120 408 Q170 400 230 430 Q290 455 330 470 Z" fill="${shade(P.volc, -.1)}"/><rect x="132" y="388" width="46" height="18" fill="${shade(P.volc, -.2)}"/><rect x="140" y="378" width="8" height="12" fill="${shade(P.volc, -.2)}"/><rect x="162" y="378" width="8" height="12" fill="${shade(P.volc, -.2)}"/>`;
   // skyline + port cranes (right)
@@ -136,6 +136,7 @@ function streetFront(t) {
 }
 function tree(x, y, r, t, col = '#2E5A40') {
   const P = SKY[t];
+  if (window.SGFX2) return SGFX2.tree(x, 606, 606 - y + r * 1.05, { seed: 1 + x % 7, color: shade(col, .06 - P.dark), wood: shade('#4A3426', -P.dark), spread: .34, trunk: .36, lit: x > 300 ? -1 : 1 });
   return `<rect x="${x - 6}" y="${y}" width="12" height="${600 - y}" fill="${shade('#4A3426', -P.dark)}"/><circle cx="${x}" cy="${y}" r="${r}" fill="${shade(col, -P.dark)}"/><circle cx="${x - r * .4}" cy="${y - r * .3}" r="${r * .62}" fill="${shade(col, .08 - P.dark)}" opacity=".7"/>`;
 }
 function lamp(x, y, t) {
@@ -182,7 +183,7 @@ function propPark(t) {
   for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6, x = cx + R * Math.cos(a), y = cy + R * Math.sin(a); s += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(0)}" y2="${y.toFixed(0)}" stroke="${shade('#9A92A8', -P.dark)}" stroke-width="3"/><rect class="winglow" x="${(x - 8).toFixed(0)}" y="${(y - 6).toFixed(0)}" width="16" height="14" rx="3" fill="${['#FF9A6B', '#5FE0C8', '#F28FAD', '#F2C14E'][i % 4]}"/>`; }
   s += `<path d="M${cx - 60} 600 L${cx} ${cy} L${cx + 60} 600" stroke="${shade('#9A92A8', -P.dark)}" stroke-width="6" fill="none"/></g>`;
   s += tree(120, 410, 120, t) + tree(430, 440, 86, t) + tree(1100, 420, 110, t) + lamp(560, 450, t) + bench(200, 575, t);
-  s += `<ellipse cx="700" cy="610" rx="150" ry="22" fill="${shade('#6A6280', -P.dark)}"/><ellipse cx="700" cy="602" rx="142" ry="18" fill="${shade('#3E6E9E', -P.dark)}" opacity=".9"/><rect x="688" y="530" width="24" height="76" fill="${shade('#9A92A8', -P.dark)}"/><g class="water"><path d="M700 520 q-24 24 -48 50 M700 520 q24 24 48 50" stroke="#9FD3F0" stroke-width="3" fill="none" opacity=".6"/></g>`;
+  s += `<ellipse cx="700" cy="610" rx="150" ry="22" fill="${shade('#6A6280', -P.dark)}"/><ellipse data-gfx="water" cx="700" cy="602" rx="142" ry="18" fill="${shade('#3E6E9E', -P.dark)}" opacity=".9"/><rect x="688" y="530" width="24" height="76" fill="${shade('#9A92A8', -P.dark)}"/><g class="water"><path d="M700 520 q-24 24 -48 50 M700 520 q24 24 48 50" stroke="#9FD3F0" stroke-width="3" fill="none" opacity=".6"/></g>`;
   return s;
 }
 function propKiosco(t) {

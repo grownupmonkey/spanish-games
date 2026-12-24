@@ -87,9 +87,9 @@ function tortoise(x, y, s = 1, flip = 1, id = '') {
 
 /* ---------- 1 · the station deck ---------- */
 function estacionSVG(team, speaking) {
-  SEED = 11; let s = `<rect width="${W}" height="${H}" fill="url(#sky)"/><circle cx="980" cy="250" r="120" fill="url(#sunG)"/>`;
+  SEED = 11; let s = `<rect width="${W}" height="${H}" fill="url(#sky)"/><circle data-gfx="sun" cx="980" cy="250" r="120" fill="url(#sunG)"/>`;
   s += `<path d="M0 300 Q160 280 300 296 Q420 270 560 292 L560 320 L0 320 Z" fill="#6A7FA8" opacity=".6"/><path d="M700 300 Q820 276 960 292 Q1080 282 1200 298 L1200 320 L700 320 Z" fill="#7A8CB0" opacity=".55"/>`;
-  s += `<rect y="300" width="${W}" height="120" fill="url(#sea)"/>${Array.from({ length: 16 }, () => `<path d="M${srnd() * W} ${310 + srnd() * 90} q12 -4 24 0" stroke="#BFE3F2" stroke-width="2" opacity=".45" fill="none"/>`).join('')}`;
+  s += `<rect data-gfx="water" y="300" width="${W}" height="120" fill="url(#sea)"/>${Array.from({ length: 16 }, () => `<path data-gfx="ripple" d="M${srnd() * W} ${310 + srnd() * 90} q12 -4 24 0" stroke="#BFE3F2" stroke-width="2" opacity=".45" fill="none"/>`).join('')}`;
   s += frigate(380, 120, 1.2) + frigate(470, 90, .8) + frigate(820, 140, .9);
   /* the station building */
   s += `<g>${shadow(170, 380, 190, 18)}<rect x="10" y="190" width="320" height="190" fill="url(#wall)"/><path d="M0 196 L170 120 L340 196 Z" fill="url(#roof)"/><path d="M0 196 L170 120 L180 126 L14 200 Z" fill="#B7C6D3" opacity=".6"/>
@@ -116,7 +116,7 @@ function puertoSVG(mode, found = new Set()) {
   s += `<g class="zone" data-zone="cerro"><path d="M560 300 Q700 120 860 150 Q1000 120 1200 230 L1200 320 L560 320 Z" fill="url(#${old ? 'hillDry' : 'hillGreen'})"/><path d="M640 250 Q720 170 830 168" stroke="#fff" stroke-width="6" opacity=".18" fill="none"/>
     ${old ? [[760, 210], [830, 196], [905, 222], [980, 210]].map(([x, y]) => `<g transform="translate(${x} ${y})">${shadow(0, 8, 14, 3)}<rect x="-12" y="-10" width="24" height="12" rx="5" fill="#F2EEE6"/><rect x="-10" y="0" width="3" height="9" fill="#5A4A3A"/><rect x="7" y="0" width="3" height="9" fill="#5A4A3A"/><circle cx="14" cy="-12" r="6" fill="#E8E2D6"/><path d="M12 -18 l-3 -6 M17 -18 l2 -6" stroke="#7A6A55" stroke-width="2"/></g>`).join('')
       : Array.from({ length: 14 }, () => { const x = 620 + srnd() * 560, y = 200 + srnd() * 90; return `<ellipse cx="${x}" cy="${y}" rx="${18 + srnd() * 14}" ry="${10 + srnd() * 6}" fill="#3E7A32" opacity=".7"/>`; }).join('')}</g>`;
-  s += `<rect y="300" width="${W}" height="110" fill="url(#sea)"/>${Array.from({ length: 14 }, () => `<path d="M${srnd() * W} ${312 + srnd() * 80} q12 -4 24 0" stroke="#BFE3F2" stroke-width="2" opacity=".45" fill="none"/>`).join('')}`;
+  s += `<rect data-gfx="water" y="300" width="${W}" height="110" fill="url(#sea)"/>${Array.from({ length: 14 }, () => `<path data-gfx="ripple" d="M${srnd() * W} ${312 + srnd() * 80} q12 -4 24 0" stroke="#BFE3F2" stroke-width="2" opacity=".45" fill="none"/>`).join('')}`;
   s += `<path d="M0 296 H540 Q590 330 560 412 H0 Z" fill="url(#sand)"/><path d="M0 298 H540" stroke="#FFF0CC" stroke-width="3" opacity=".5"/>`;
   /* houses → hotels */
   s += `<g class="zone" data-zone="casas">${old ? [[40, 70], [140, 60], [230, 74], [330, 64]].map(([x, w]) => `<g>${shadow(x + w / 2, 312, w * .6, 5)}<rect x="${x}" y="262" width="${w}" height="50" fill="url(#deck)"/><path d="M${x - 6} 264 L${x + w / 2} 236 L${x + w + 6} 264 Z" fill="#7A6A55"/><rect x="${x + w * .4}" y="282" width="14" height="30" fill="#4A2F18"/></g>`).join('')
@@ -151,8 +151,8 @@ const ITEM_ART = {
   pajita: `<rect x="-2" y="-28" width="4" height="30" rx="2" fill="#F06C8E" transform="rotate(30)"/><rect x="-2" y="-28" width="2" height="30" fill="#fff" opacity=".4" transform="rotate(30)"/>`,
 };
 function playaSVG(placed) {
-  SEED = 33; let s = `<rect width="${W}" height="${H}" fill="url(#sky)"/><circle cx="1050" cy="110" r="100" fill="url(#sunG)"/>`;
-  s += `<rect y="250" width="${W}" height="140" fill="url(#sea)"/>${Array.from({ length: 16 }, () => `<path d="M${srnd() * W} ${262 + srnd() * 110} q12 -4 24 0" stroke="#BFE3F2" stroke-width="2" opacity=".45" fill="none"/>`).join('')}`;
+  SEED = 33; let s = `<rect width="${W}" height="${H}" fill="url(#sky)"/><circle data-gfx="sun" cx="1050" cy="110" r="100" fill="url(#sunG)"/>`;
+  s += `<rect data-gfx="water" y="250" width="${W}" height="140" fill="url(#sea)"/>${Array.from({ length: 16 }, () => `<path data-gfx="ripple" d="M${srnd() * W} ${262 + srnd() * 110} q12 -4 24 0" stroke="#BFE3F2" stroke-width="2" opacity=".45" fill="none"/>`).join('')}`;
   s += frigate(300, 90, 1.1) + frigate(620, 130, .8);
   s += `<path d="M0 380 Q300 360 600 372 Q900 360 1200 380 L1200 ${H} L0 ${H} Z" fill="url(#sand)"/><path d="M0 470 Q300 456 600 466 Q900 456 1200 470 L1200 520 Q900 506 600 516 Q300 506 0 520 Z" fill="url(#wetsand)" opacity=".7"/><path d="M0 520 Q300 506 600 516 Q900 506 1200 520 L1200 ${H} L0 ${H} Z" fill="#7FC8E8" opacity=".45"/>`;
   s += `<g>${shadow(200, 420, 150, 14)}<path d="M60 420 Q80 340 180 336 Q300 330 340 420 Z" fill="url(#lava)"/><path d="M90 400 Q120 352 190 346" stroke="#7A7480" stroke-width="4" fill="none" opacity=".55"/></g>`;
