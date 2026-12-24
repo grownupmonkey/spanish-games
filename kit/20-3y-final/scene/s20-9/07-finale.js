@@ -225,12 +225,12 @@ function svgScene(C) {
   return { beat(k) { if (k >= 4) C.querySelector('#cmap').setAttribute('opacity', '1'); }, stop() {} };
 }
 function threeScene(C) {
-  const T = window.THREE;
+  const T = window.THREE; if (window.__sgfx3) __sgfx3();
   const canvas = document.createElement('canvas'); C.prepend(canvas);
   const W = C.clientWidth || 760, H = Math.round(W * 9 / 16);
   const R = new T.WebGLRenderer({ canvas, antialias: true });
   R.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); R.setSize(W, H, false);
-  R.outputEncoding = T.sRGBEncoding; R.shadowMap.enabled = true;
+  R.outputEncoding = T.sRGBEncoding; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
   const scene = new T.Scene();
   scene.fog = new T.Fog(0x2A1E4A, 30, 90);
   const cam = new T.PerspectiveCamera(50, 16 / 9, 0.1, 200);
@@ -241,6 +241,8 @@ function threeScene(C) {
   scene.add(new T.HemisphereLight(0xFFD9B0, 0x2A1E4A, 0.55));
   const sun = new T.DirectionalLight(0xFFC27A, 1.0); sun.position.set(-20, 30, 15); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
   Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30 }); scene.add(sun);
+  sun.shadow.bias = -0.0008; scene.add(sun.target);
+  const GFX = window.SGFX3 && SGFX3.create({ renderer: R, scene, camera: cam, sun, cfg: { env: .3, vol: .8, volMax: 40, exposure: .8, bloom: .5, threshold: .85, ao: 1.2, aoRadius: .9, vignette: .45, detail: .6, big: 2, tintS: '#E6E0FF', tintH: '#FFF0DC' } });
   const marble = new T.MeshStandardMaterial({ color: 0xE8D8BE, roughness: 0.55 });
   const floor = new T.Mesh(new T.PlaneGeometry(80, 80), new T.MeshStandardMaterial({ color: 0xC8B090, roughness: 0.8 }));
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
@@ -276,6 +278,12 @@ function threeScene(C) {
   }
   const basin = new T.Mesh(new T.CylinderGeometry(2.2, 2.4, 0.4, 40), marble); basin.position.y = 1.1; basin.castShadow = true; scene.add(basin);
   const bowl = new T.Mesh(new T.CylinderGeometry(1.0, 0.3, 0.5, 32), marble); bowl.position.y = 1.9; scene.add(bowl);
+  if (GFX) { // water in the basin, orange trees in the corners, light in the air around the lit windows
+    const rim = new T.Mesh(new T.TorusGeometry(2.2, 0.13, 10, 48), marble); rim.rotation.x = Math.PI / 2; rim.position.y = 1.42; rim.castShadow = true; scene.add(rim);
+    const w = new T.Mesh(new T.CircleGeometry(2.15, 48).rotateX(-Math.PI / 2), marble); w.position.y = 1.4; scene.add(w); GFX.addWater(w, { deep: '#1B5E86', shallow: '#7FD0D8', wave: 0.1, scale: 2.4, clarity: 1.2, half: [1.5, 1.5], reach: 3.5 });
+    [[-6.5, -7.5], [6.5, -7.5], [-11, -1], [11, -3]].forEach(([x, z]) => GFX.tree(scene, x, 0, z, 1.35, { species: 'orange', color: '#5A9446' }));
+    arch.traverse(o => { if (o.material === glowM) GFX.addLamp(o, '#FFB566', 0.02); });
+  }
   // Elena's medallion
   const goldM = new T.MeshStandardMaterial({ color: 0xE9A93A, metalness: 0.9, roughness: 0.25, emissive: 0x3A2000 });
   const medal = new T.Group();
@@ -307,7 +315,7 @@ function threeScene(C) {
       stars3.forEach((m, k) => { const show = k < 7 ? k0 > k * 0.5 : beat >= 5; if (show) { m.visible = true; m.position.lerp(targets[k], 0.04); m.scale.setScalar(1 + Math.sin(t * 3 + k) * 0.15); } });
       line.material.opacity += ((beat >= 5 ? 0.9 : 0.4) - line.material.opacity) * 0.03;
     }
-    R.render(scene, cam);
+    if (GFX) GFX.render(); else R.render(scene, cam);
     requestAnimationFrame(loop);
   };
   requestAnimationFrame(loop);

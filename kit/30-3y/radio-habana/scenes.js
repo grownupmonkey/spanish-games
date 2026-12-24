@@ -1,8 +1,8 @@
 /* ===================== SCENES: the radio studio and a concert on the Malecón ===================== */
 /* (shared city helpers are in common.js: facadeTex, block, pavingTex, ground, crowd, person, textPlane) */
 
-LOOKS.studio = { sky: 'dusk', fog: 0x3A2852, near: 60, far: 260, hemi: [0xC9B8F0, 0x5A3A30, .62], sun: [0xFFB27A, 1.1, [-18, 14, -60]], rim: .35 };
-LOOKS.concert = { sky: 'night', fog: 0x1A1436, near: 70, far: 300, hemi: [0x6A6FB0, 0x201420, .5], sun: [0xB0B8FF, .25, [40, 60, -30]], rim: .3 };
+LOOKS.studio = { sky: 'dusk', fog: 0x3A2852, near: 60, far: 260, hemi: [0xC9B8F0, 0x5A3A30, .62], sun: [0xFFB27A, 1.1, [-18, 14, -60]], rim: .35, grade: 'golden', ao: .5, gfx: { vol: 2.4, volMax: 12, bloom: .5, exposure: 1.05 } };
+LOOKS.concert = { sky: 'night', fog: 0x1A1436, near: 70, far: 300, hemi: [0x6A6FB0, 0x201420, .5], sun: [0xB0B8FF, .25, [40, 60, -30]], rim: .3, grade: 'night', gfx: { vol: .3, exposure: 1.25 } };
 
 /* ---------- synthesized son: clave, bass tumbao, piano montuno, bongos (generic patterns, no real songs) ---------- */
 const MUSIC = (() => {
@@ -72,6 +72,7 @@ function seaTex() {
   t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(30, 30); return t;
 }
 function palm(parent, x, z, y = 0, h = 6) {
+  GFX.tree(parent, x, y, z, h * 1.15, { species: 'palm', color: pick(['#4E9A4A', '#5DA653', '#46904E']) }); if (GFX) return null;
   const p = new THREE.Group(); p.position.set(x, y, z); parent.add(p);
   for (let i = 0; i < 6; i++) mesh(new THREE.CylinderGeometry(.22 - i * .015, .25 - i * .015, h / 6, 8), M(0x8A6A4A), Math.sin(i * .5) * .25, h / 12 + i * h / 6, 0, p);
   for (let k = 0; k < 7; k++) { const a = k / 7 * Math.PI * 2, l = mesh(new THREE.SphereGeometry(1.4, 10, 6), M(0x3E8E5E), Math.cos(a) * 1.3, h, Math.sin(a) * 1.3, p); l.scale.set(1.3, .12, .45); l.rotation.y = -a; l.rotation.z = -.4; }
@@ -120,7 +121,7 @@ defineScene('estudio', {
     const road = mesh(new THREE.PlaneGeometry(400, 10), M(0x3A3742), 0, 0, -11, out); road.rotation.x = -Math.PI / 2; road.castShadow = false;
     const walk = mesh(new THREE.PlaneGeometry(400, 4), M(0xBDB2A2), 0, .05, -17.5, out); walk.rotation.x = -Math.PI / 2; walk.castShadow = false;
     mesh(new THREE.BoxGeometry(400, 1.2, .9), M(0xD9CFC0), 0, .6, -19.8, out);
-    const sea = mesh(new THREE.PlaneGeometry(900, 500), M(0xffffff, { map: seaTex(), roughness: .25, metalness: .1 }), 0, -.6, -270, out); sea.rotation.x = -Math.PI / 2; sea.castShadow = false;
+    const sea = mesh(new THREE.PlaneGeometry(900, 500), M(0xffffff, { map: seaTex(), roughness: .25, metalness: .1 }), 0, -.6, -270, out); sea.rotation.x = -Math.PI / 2; sea.castShadow = false; GFX.addWater(sea, { deep: '#123F63', shallow: '#3E9AA8', wave: .13, scale: .35, clarity: .25, foam: .3, half: [450, 250], reach: 4, scale2: .3 });
     const sun = mesh(new THREE.SphereGeometry(10, 24, 16), new THREE.MeshBasicMaterial({ color: 0xFFB070, fog: false }), -60, 8, -330, out);
     const M2 = morro(out, -120, -170, .9);
     for (let i = 0; i < 10; i++) { const l = new THREE.Group(); l.position.set(-60 + i * 13, 0, -18.6); out.add(l); mesh(new THREE.CylinderGeometry(.08, .1, 4.5, 8), M(0x2B2B33), 0, 2.25, 0, l); mesh(new THREE.SphereGeometry(.28, 10, 8), new THREE.MeshBasicMaterial({ color: 0xFFE7A8 }), 0, 4.6, 0, l); }
@@ -197,7 +198,6 @@ defineScene('estudio', {
     let air = false, ringing = false, spinning = false;
     const anims = [(t, dt) => {
       cars.forEach(o => { o.c.position.x += o.v * dt; if (o.c.position.x > 80) o.c.position.x = -80; if (o.c.position.x < -80) o.c.position.x = 80; });
-      sea.material.map.offset.y = t * .01; sea.material.map.offset.x = Math.sin(t * .2) * .01;
       M2.piv.rotation.y = t * .8;
       const beat = MUSIC.beat();
       vus.forEach((v, i) => { const lvl = air ? (spinning ? .4 + .6 * Math.abs(Math.sin(beat * Math.PI + i * .7)) : .2 + .3 * Math.abs(Math.sin(t * 7 + i))) : .05; v.scale.y = lvl; });
@@ -230,7 +230,7 @@ defineScene('malecon', {
     const land = mesh(new THREE.PlaneGeometry(400, 210), M(0xffffff, { map: pavingTex([120, 116, 124], 30) }), 0, 0, 98, g); land.rotation.x = -Math.PI / 2; land.castShadow = false;
     const walk = mesh(new THREE.PlaneGeometry(400, 6), M(0xCFC4B2), 0, .02, -4, g); walk.rotation.x = -Math.PI / 2; walk.castShadow = false;
     mesh(new THREE.BoxGeometry(400, 1.1, 1), M(0xE3D9C9), 0, .55, -7.5, g);
-    const sea = mesh(new THREE.PlaneGeometry(900, 500), M(0xffffff, { map: seaTex(), roughness: .2, metalness: .15 }), 0, -1, -258, g); sea.rotation.x = -Math.PI / 2; sea.castShadow = false;
+    const sea = mesh(new THREE.PlaneGeometry(900, 500), M(0xffffff, { map: seaTex(), roughness: .2, metalness: .15 }), 0, -1, -258, g); sea.rotation.x = -Math.PI / 2; sea.castShadow = false; GFX.addWater(sea, { deep: '#071C38', shallow: '#1F6A80', wave: .14, scale: .32, clarity: .25, foam: .3, refl: .4, half: [450, 250], reach: 4 });
     const M2 = morro(g, -150, -90, 1.1);
     const cab = new THREE.Group(); cab.position.set(-110, 0, -120); g.add(cab);
     mesh(new THREE.BoxGeometry(40, 5, 8), M(0xBFA47E), 0, 2.5, 0, cab); for (let i = -9; i <= 9; i++) mesh(new THREE.BoxGeometry(1.2, 1, 8.2), M(0xBFA47E), i * 2.1, 5.5, 0, cab);
@@ -241,7 +241,7 @@ defineScene('malecon', {
       for (let k = -2; k <= 2; k++) mesh(new THREE.CylinderGeometry(.3, .35, 4, 10), M(0xF2EADC), x + k * 2.6, 2, 18.6, g);
       mesh(new THREE.BoxGeometry(13, .5, 2.4), M(0xF2EADC), x, 4.2, 19.2, g);
     }
-    for (let i = 0; i < 14; i++) { const l = new THREE.Group(); l.position.set(-90 + i * 14, 0, -6.8); g.add(l); mesh(new THREE.CylinderGeometry(.1, .12, 5, 8), M(0x2B2B33), 0, 2.5, 0, l); mesh(new THREE.SphereGeometry(.32, 10, 8), new THREE.MeshBasicMaterial({ color: 0xFFE7A8 }), 0, 5.1, 0, l); }
+    for (let i = 0; i < 14; i++) { const l = new THREE.Group(); l.position.set(-90 + i * 14, 0, -6.8); g.add(l); mesh(new THREE.CylinderGeometry(.1, .12, 5, 8), M(0x2B2B33), 0, 2.5, 0, l); GFX.addLamp(mesh(new THREE.SphereGeometry(.32, 10, 8), new THREE.MeshBasicMaterial({ color: 0xFFE7A8 }), 0, 5.1, 0, l), '#FFC27A', .035); }
     [[22, 10, 0], [30, 11, 0], [38, 10, 0], [-30, 12, .1], [46, 11.5, 0]].forEach(([x, z, r], i) => car(g, CAR_COLS[(i + 2) % CAR_COLS.length], x, 0, z, r));
     for (let i = 0; i < 5; i++) palm(g, -70 + i * 35, -5.5);
     // the stage
@@ -268,7 +268,7 @@ defineScene('malecon', {
     for (let i = 0; i < 4; i++) { const c = new THREE.Group(); c.position.set(rnd(-4, 10), 0, rnd(0, 9)); g.add(c); const a = person({ skirt: true, pose: 'cheer' }, .2), b = person({ skirt: false, pose: 'cheer' }, .2); a.position.x = -.6; b.position.x = .6; b.rotation.y = Math.PI; c.add(a, b); couples.push(c); }
     let playing = false, soloOn = false, coro = false;
     const anims = [(t, dt) => {
-      sea.material.map.offset.y = t * .012; M2.piv.rotation.y = t * .8; canonFlash.intensity *= .9;
+      M2.piv.rotation.y = t * .8; canonFlash.intensity *= .9;
       const beat = MUSIC.beat(), b = Math.abs(Math.sin(beat * Math.PI));
       cr.excite = playing ? (coro ? 1 : .55) : .05; cr.update(t);
       band.forEach((m, i) => { m.n.position.y = m.base.y + (playing ? b * .12 : 0); m.n.rotation.y = playing ? Math.sin(beat * Math.PI * .5 + i) * .25 : 0; if (m.role === 'trumpet') m.n.position.z = m.base.z + (soloOn ? 2 : 0); });

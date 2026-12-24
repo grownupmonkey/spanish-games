@@ -21,11 +21,11 @@ function facadeTex(base, accent, floors, cols, lit) {
 }
 function block(parent, x, z, w, d, h, rotY, lit) {
   const [b, a] = pick(PALETTE), floors = Math.max(3, Math.round(h / 3.4)), cols = Math.max(2, Math.round(w / 3.2));
-  const { map, emis } = facadeTex(b, a, floors, cols, lit);
-  const face = M(0xffffff, { map }); if (lit) { face.emissiveMap = emis; face.emissive = new THREE.Color(0xffffff); face.emissiveIntensity = .9; }
   const side = M(b), roof = M(0xA4553A);
-  const m = mesh(new THREE.BoxGeometry(w, h, d), [side, side, roof, side, face, face], x, h / 2, z, parent); m.rotation.y = rotY;
-  mesh(new THREE.BoxGeometry(w + .6, .5, d + .6), M(a), 0, h / 2, 0, m).castShadow = false;
+  const m = mesh(new THREE.BoxGeometry(w, h, d), [side, side, roof, side, side, side], x, h / 2, z, parent); m.rotation.y = rotY;
+  // shape grammar: base, floors, bays, windows, balconies and cornice, all instanced (see kit/gfx)
+  GFX.dressBox(parent, new THREE.Matrix4().makeRotationY(rotY).setPosition(x, 0, z), w, h, d, { style: 'habana', trim: a, wall: b, lit: lit ? .5 : 0 });
+  mesh(new THREE.BoxGeometry(w + .6, .5, d + .6), M(0x8A6A55), 0, h / 2 + .35, 0, m).castShadow = false;
   return m;
 }
 function pavingTex(base = [190, 176, 158], rep = 14) {

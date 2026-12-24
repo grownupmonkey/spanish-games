@@ -26,11 +26,11 @@ function facadeTex(base, accent, floors, cols, lit) {
 }
 function block(parent, x, z, w, d, h, rotY, lit) {
   const [b, a] = pick(PALETTE), floors = Math.max(3, Math.round(h / 3.4)), cols = Math.max(2, Math.round(w / 3.2));
-  const { map, emis } = facadeTex(b, a, floors, cols, lit);
-  const face = M(0xffffff, { map }); if (lit) { face.emissiveMap = emis; face.emissive = new THREE.Color(0xffffff); face.emissiveIntensity = .9; }
   const side = M(b), roof = M(0xA4553A);
-  const m = mesh(new THREE.BoxGeometry(w, h, d), [side, side, roof, side, face, face], x, h / 2, z, parent); m.rotation.y = rotY;
-  mesh(new THREE.BoxGeometry(w + .6, .5, d + .6), M(a), 0, h / 2, 0, m).castShadow = false;
+  const m = mesh(new THREE.BoxGeometry(w, h, d), [side, side, roof, side, side, side], x, h / 2, z, parent); m.rotation.y = rotY;
+  // shape grammar: base, floors, bays, windows, balconies and cornice, all instanced (see kit/gfx)
+  GFX.dressBox(parent, new THREE.Matrix4().makeRotationY(rotY).setPosition(x, 0, z), w, h, d, { style: 'valencia', trim: a, wall: b, lit: lit ? .5 : 0 });
+  mesh(new THREE.BoxGeometry(w + .6, .5, d + .6), M(0xA4553A), 0, h / 2 + .35, 0, m).castShadow = false;
   return m;
 }
 function pavingTex(base = [190, 176, 158], rep = 14) {
@@ -84,9 +84,11 @@ function plazaWorld(g, night) {
   }
   const town = new THREE.Group(); town.position.set(0, 0, -58); g.add(town);
   const stone = M(0xE3CBA7), stoneD = M(0xC9AE88), slate = M(0x5C6E7E, { roughness: .5 });
-  const tf = facadeTex('#E3CBA7', '#F7EAD5', 4, 9, night), tface = M(0xffffff, { map: tf.map });
-  if (night) { tface.emissiveMap = tf.emis; tface.emissive = new THREE.Color(0xffffff); tface.emissiveIntensity = 1; stone.emissive = new THREE.Color(0x3A2A18); }
-  mesh(new THREE.BoxGeometry(46, 20, 14), [stone, stone, stoneD, stone, tface, stone], 0, 10, 0, town);
+  if (night) stone.emissive = new THREE.Color(0x3A2A18);
+  mesh(new THREE.BoxGeometry(46, 20, 14), [stone, stone, stoneD, stone, stone, stone], 0, 10, 0, town);
+  [-1, 1].forEach(s => GFX.facade(town, new THREE.Matrix4().makeTranslation(s * 15, 0, 7), 16, 20, { style: 'valencia', trim: '#F7EAD5', wall: '#C9AE88', lit: night ? .8 : 0, shops: false }));
+  // orange trees around the square, grown by space colonization
+  for (let i = 0; i < 26; i++) { const a = (i + .5) / 26 * Math.PI * 2; if (Math.sin(a) < -.72) continue; GFX.tree(g, Math.cos(a) * 49.5, 0, Math.sin(a) * 49.5, rnd(1.9, 2.4), { species: 'orange', color: pick(['#4F8A3C', '#5E9A45', '#467D38']) }); }
   mesh(new THREE.BoxGeometry(14, 30, 15), stone, 0, 15, 1, town);
   mesh(new THREE.BoxGeometry(15, 1, 16), stoneD, 0, 30.5, 1, town);
   mesh(new THREE.CylinderGeometry(4.2, 5.2, 8, 8), stone, 0, 35, 1, town);

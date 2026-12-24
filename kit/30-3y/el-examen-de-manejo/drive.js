@@ -38,6 +38,8 @@ const hemi = new THREE.HemisphereLight(0xD6E6FF, 0xA88466, .72); scene.add(hemi)
 const sun = new THREE.DirectionalLight(0xFFE2B8, 1.3); sun.castShadow = true;
 sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -70, right: 70, top: 70, bottom: -70, near: 10, far: 260 }); sun.shadow.bias = -.0005;
 scene.add(sun, sun.target);
+const GFX = SGFX3.create({ renderer, scene, camera, sun, cfg: { env: .45, shared: true, vol: .22, volMax: 160, exposure: .95, bloom: .3, threshold: 1.1, ao: 1.1, aoRadius: 1.5, vignette: .3, tintS: '#E9EEFF', tintH: '#FFF6E8' } });
+hemi.intensity *= .8;
 function resize() { const w = view.clientWidth || 800, h = view.clientHeight || 500; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
 window.addEventListener('resize', resize); setTimeout(resize, 0);
 
@@ -56,13 +58,13 @@ const SKY = { sun: skyTex('sun'), rain: skyTex('rain') };
 let WEATHER = 'sun';
 function setWeather(w) {
   WEATHER = w; scene.background = SKY[w];
-  if (w === 'rain') { scene.fog.color.set(0xB8BEC8).convertSRGBToLinear(); scene.fog.near = 60; scene.fog.far = 300; hemi.intensity = .78; sun.intensity = .55; ROAD_MAT.roughness = .35; ROAD_MAT.metalness = .1; }
-  else { scene.fog.color.set(0xE8D2C2).convertSRGBToLinear(); scene.fog.near = 120; scene.fog.far = 420; hemi.intensity = .72; sun.intensity = 1.3; ROAD_MAT.roughness = .92; ROAD_MAT.metalness = 0; }
+  if (w === 'rain') { scene.fog.color.set(0xB8BEC8).convertSRGBToLinear(); scene.fog.near = 60; scene.fog.far = 300; hemi.intensity = .62; sun.intensity = .5; Object.assign(GFX.cfg, { vol: .12, vignette: .42, tintH: '#F2F6FF', sat: .95 }); ROAD_MAT.roughness = .35; ROAD_MAT.metalness = .1; }
+  else { scene.fog.color.set(0xE8D2C2).convertSRGBToLinear(); scene.fog.near = 120; scene.fog.far = 420; hemi.intensity = .58; sun.intensity = 1.3; Object.assign(GFX.cfg, { vol: .22, vignette: .3, tintH: '#FFF6E8', sat: 1.06 }); ROAD_MAT.roughness = .92; ROAD_MAT.metalness = 0; }
   rain.visible = w === 'rain';
 }
 
 /* ---------- the city (built once) ---------- */
-const ROAD_MAT = new THREE.MeshStandardMaterial({ color: 0x3B3D48, roughness: .92 }); ROAD_MAT.color.convertSRGBToLinear();
+const ROAD_MAT = new THREE.MeshStandardMaterial({ color: 0x3B3D48, roughness: .92 }); ROAD_MAT.color.convertSRGBToLinear(); GFX.patch(ROAD_MAT, { kind: 'asphalt', scale: .45, amount: .7 });
 const city = new THREE.Group(); scene.add(city);
 mesh(new THREE.PlaneGeometry(1600, 1600).rotateX(-Math.PI / 2), M('#8C8F86'), 88, -.05, -88, city, false);
 const lo = -B, hi = (GN - 1) * B + B;
@@ -86,9 +88,12 @@ for (let i = 0; i < GN; i++) for (let j = 0; j < GN; j++) {
   const ring = new THREE.Mesh(new THREE.RingGeometry(6.5, 15.5, 48).rotateX(-Math.PI / 2), ROAD_MAT); ring.position.set(c.x, .03, c.z); ring.receiveShadow = true; city.add(ring);
   mesh(new THREE.CylinderGeometry(6.5, 6.8, .5, 40), M('#C9C2B2'), c.x, .25, c.z, city);
   mesh(new THREE.CylinderGeometry(6, 6, .55, 40), M('#5E9A4E'), c.x, .3, c.z, city);
+  // the fountain: refractive water with caustics on the bottom and on the monument
+  mesh(new THREE.CylinderGeometry(3.3, 3.4, .8, 40, 1, true), M('#D8D0BE', { side: 2 }), c.x, .75, c.z, city); mesh(new THREE.TorusGeometry(3.32, .14, 8, 40).rotateX(Math.PI / 2), M('#E6DECC'), c.x, 1.15, c.z, city); mesh(new THREE.CylinderGeometry(3.3, 3.3, .04, 40), M('#8FC3C6'), c.x, .6, c.z, city, false);
+  GFX.addWater(mesh(new THREE.CircleGeometry(3.28, 40).rotateX(-Math.PI / 2), M('#4FA3C0'), c.x, 1.02, c.z, city, false), { deep: '#1D6A86', shallow: '#7FD6D8', wave: .10, scale: 1.6, clarity: .5, half: [2.3, 2.3], reach: 4, scale2: .6 });
   mesh(new THREE.CylinderGeometry(1.1, 1.4, 5, 12), M('#D8D0BE'), c.x, 2.8, c.z, city);
   mesh(new THREE.SphereGeometry(1.2, 16, 12), M('#B8893E', { metalness: .5, roughness: .4 }), c.x, 6.1, c.z, city);
-  for (let a = 0; a < 6; a++) mesh(new THREE.ConeGeometry(.9, 2.4, 7), M('#3F7F3A'), c.x + Math.cos(a) * 4, 1.6, c.z + Math.sin(a) * 4, city);
+  for (let a = 0; a < 6; a++) GFX.tree(city, c.x + Math.cos(a * 1.047) * 4.8, .55, c.z + Math.sin(a * 1.047) * 4.8, .75, { species: 'orange', color: '#4F8A3F' });
 }
 /* sidewalks and buildings */
 const FACADES = ['#E6D3B3', '#D9B98F', '#EFE5D2', '#C9A27E', '#B8C2C9', '#E2C9A6', '#D7CFC4', '#A9B4BE', '#E8D9C0'];
@@ -98,18 +103,19 @@ const CORNER = {};   // corner buildings, keyed by world quadrant
 for (let bi = -1; bi < GN; bi++) for (let bj = -1; bj < GN; bj++) {
   const x0 = bi * B + RW / 2, x1 = (bi + 1) * B - RW / 2, z0 = -bj * B - RW / 2, z1 = -(bj + 1) * B + RW / 2;
   mesh(box(x1 - x0, .28, z0 - z1), M('#C8C3B8'), (x0 + x1) / 2, .14, (z0 + z1) / 2, city, false);
+  const blockG = new THREE.Group(); city.add(blockG);
   const inset = 2.6, gx0 = x0 + inset, gx1 = x1 - inset, gz0 = z0 - inset, gz1 = z1 + inset, mx = (gx0 + gx1) / 2, mz = (gz0 + gz1) / 2;
   for (const [ax, bx] of [[gx0, mx - .6], [mx + .6, gx1]]) for (const [az, bz] of [[gz0, mz + .6], [mz - .6, gz1]]) {
     const w = bx - ax, d = az - bz, h = rnd(9, bi === 1 && bj === 1 ? 34 : 24), col = FACADES[Math.floor(Math.random() * FACADES.length)];
-    const t = winTex.clone(); t.needsUpdate = true; t.repeat.set(Math.max(1, Math.round(w / 4)), Math.max(1, Math.round(h / 4)));
-    const mat = new THREE.MeshStandardMaterial({ color: col, map: t, roughness: .86 }); mat.color.convertSRGBToLinear();
-    const b = mesh(box(w, h, d), mat, (ax + bx) / 2, h / 2 + .28, (az + bz) / 2, city);
+    const b = mesh(box(w, h, d), M(col, { roughness: .86, side: 0 }), (ax + bx) / 2, h / 2 + .28, (az + bz) / 2, city);
+    // façades from the shape grammar on the two street sides; one instanced batch per city block, so blocks behind the camera cost nothing
+    GFX.dressBox(blockG, new THREE.Matrix4().makeTranslation((ax + bx) / 2, .28, (az + bz) / 2), w, h, d, { style: 'santiago', trim: '#EFE8DA', wall: '#8E8A82', sides: (ax === gx0 ? 'W' : 'E') + (az === gz0 ? 'S' : 'N') });
     mesh(box(w + .4, .5, d + .4), M('#8E8A82'), b.position.x, h + .5, b.position.z, city);
     CORNER[`${Math.round((ax + bx) / 2)},${Math.round((az + bz) / 2)}`] = b;
   }
   for (let k = 0; k < 4; k++) { const tx = x0 + 1.2 + Math.random() * (x1 - x0 - 2.4), tz = Math.random() < .5 ? z0 - 1.2 : z1 + 1.2; tree(tx, tz, city); }
 }
-function tree(x, z, parent) { mesh(new THREE.CylinderGeometry(.18, .24, 2.2, 7), M('#6B4B32'), x, 1.4, z, parent); mesh(new THREE.SphereGeometry(1.5, 10, 8), M('#4F8A45'), x, 3.4, z, parent); mesh(new THREE.SphereGeometry(1.05, 10, 8), M('#64A257'), x - .4, 3.9, z + .3, parent); }
+function tree(x, z, parent) { if (GFX) return GFX.tree(parent, x, .28, z, rnd(1.15, 1.6), { species: ['round', 'tall', 'wide'][Math.floor(Math.random() * 3)], color: ['#5C9A4A', '#6BA653', '#4F8A45', '#86A648'][Math.floor(Math.random() * 4)] }); mesh(new THREE.CylinderGeometry(.18, .24, 2.2, 7), M('#6B4B32'), x, 1.4, z, parent); mesh(new THREE.SphereGeometry(1.5, 10, 8), M('#4F8A45'), x, 3.4, z, parent); mesh(new THREE.SphereGeometry(1.05, 10, 8), M('#64A257'), x - .4, 3.9, z + .3, parent); }
 /* the Andes to the east, with snow */
 { const g = new THREE.Group();
   for (let k = 0; k < 16; k++) { const h = rnd(90, 170), r = rnd(70, 120), x = 500 + rnd(-30, 80), z = -460 + k * 62 + rnd(-20, 20);
@@ -420,7 +426,7 @@ function frame(now) {
   camera.position.copy(camPos); if (shake > 0) { shake -= dt; camera.position.x += rnd(-.25, .25) * shake * 3; camera.position.y += rnd(-.2, .2) * shake * 3; }
   camera.lookAt(camLook);
   sun.position.set(car.position.x - 40, 70, car.position.z + 30); sun.target.position.copy(car.position);
-  frameN++; if (!window.__renderEvery || frameN % window.__renderEvery === 0) renderer.render(scene, camera);
+  frameN++; if (!window.__renderEvery || frameN % window.__renderEvery === 0) GFX.render();
   requestAnimationFrame(frame);
 }
 function stepCar(dt) {

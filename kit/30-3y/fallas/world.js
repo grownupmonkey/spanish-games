@@ -20,6 +20,13 @@ const sun = new THREE.DirectionalLight(0xFFE2B8, 1.35); sun.castShadow = true;
 sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -70, right: 70, top: 70, bottom: -70, near: 10, far: 200 }); sun.shadow.bias = -.0006;
 scene.add(sun, sun.target);
 const rim = new THREE.DirectionalLight(0xC9DAFF, .45); rim.position.set(40, 30, -40); scene.add(rim);
+const GFX = SGFX3.create({ renderer, scene, camera, sun, cfg: { env: .4 } });
+const GRADE = { // how each time of day is lit: air (volumetric light), bloom, exposure and grade
+  day: { vol: .16, volMax: 150, exposure: .92, bloom: .35, threshold: 1.1, ao: 1.1, aoRadius: 2.2, vignette: .3, tintS: '#E9F0FF', tintH: '#FFF8EA' },
+  golden: { vol: .45, volMax: 140, exposure: .95, bloom: .55, threshold: .95, ao: 1.2, aoRadius: 2, vignette: .4, tintS: '#EDE6FF', tintH: '#FFF1DC' },
+  dusk: { vol: .5, volMax: 120, exposure: 1.05, bloom: .7, threshold: .8, ao: 1.2, aoRadius: 1.4, vignette: .45, tintS: '#E6E4FF', tintH: '#FFF0E0' },
+  night: { vol: .6, volMax: 130, exposure: 1.15, bloom: .8, threshold: .7, ao: 1, aoRadius: 2, vignette: .5, tintS: '#E2E6FF', tintH: '#FFF2E2' },
+};
 
 function canvasTex(w, h, draw) {
   const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
@@ -56,6 +63,7 @@ function setLook(k) {
   scene.fog.color.set(L.fog).convertSRGBToLinear(); scene.fog.near = L.near; scene.fog.far = L.far;
   hemi.color.set(L.hemi[0]); hemi.groundColor.set(L.hemi[1]); hemi.intensity = L.hemi[2];
   sun.color.set(L.sun[0]); sun.intensity = L.sun[1]; sun.position.set(...L.sun[2]); rim.intensity = L.rim;
+  hemi.intensity *= .78; Object.assign(GFX.cfg, GRADE[L.grade || k] || GRADE.dusk, { kind: null, aoRadius: L.ao || (GRADE[L.grade || k] || GRADE.dusk).aoRadius }, L.gfx || {});
 }
 
 /* ---------- particle sprites (smoke, flashes, fire, sparks) ---------- */
@@ -190,6 +198,6 @@ function frame() {
   camera.lookAt(orbit.target);
   if (CUR) { CUR.anims.forEach(f => f(t, dt)); CUR.gems.forEach((g, i) => { const k = 2.3 + Math.sin(t * 3 + i) * .35; g.sprite.scale.set(k, k, 1); }); }
   stepParts(dt);
-  renderer.render(scene, camera);
+  GFX.render();
   requestAnimationFrame(frame);
 }
